@@ -355,6 +355,16 @@ CREATE TABLE IF NOT EXISTS menu_icons (
   value TEXT NOT NULL,
   updated_at TEXT
 );
+CREATE TABLE IF NOT EXISTS messages (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  sender_id INTEGER NOT NULL REFERENCES users(id),
+  recipient_id INTEGER NOT NULL REFERENCES users(id),
+  body TEXT NOT NULL,
+  created_at TEXT NOT NULL,
+  read_at TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_messages_pair ON messages(sender_id, recipient_id, id);
+CREATE INDEX IF NOT EXISTS idx_messages_recipient_read ON messages(recipient_id, read_at, id);
 CREATE INDEX IF NOT EXISTS idx_error_log_user_due ON error_log(user_id, review_due, resolved);
 CREATE INDEX IF NOT EXISTS idx_sessions_user_date ON sessions(user_id, date);
 CREATE INDEX IF NOT EXISTS idx_mock_tests_user_kind ON mock_tests(user_id, kind);
@@ -657,6 +667,99 @@ function countAdmins() {
 /** So admin DANG HOAT DONG — dung cho guard khoa tai khoan (khong duoc khoa admin cuoi cung). */
 function countActiveAdmins() {
   return db.prepare("SELECT COUNT(*) AS c FROM users WHERE role = 'admin' AND is_active = 1").get().c;
+}
+
+/* ---------------- nhan tin 1-1 (chat) ----------------
+ * Chi 1 bang `messages`; danh sach hoi thoai suy ra bang cach group
+ * theo doi phuong. Tin nhan la du lieu nguoi dung (USER_DATA_TABLES)
+ * nen duoc backup/khoi phuc nhu attempts — khong seed dong mac dinh. */
+
+/** Ten hien thi cua 1 user (giong toPublicUser): ten, thieu thi phan truoc @. */
+function chatDisplayName(row) {
+  if (!row) return 'Tài khoản';
+  return row.name && row.name.trim() ? row.name.trim() : String(row.email || '').split('@')[0];
+}
+
+/** Danh sach tai khoan co the nhan (tru chinh minh + tai khoan bi khoa). */
+function listChatUsers(exceptId) {
+  return db
+    .prepare(
+      'SELECT id, name, email, avatar_url FROM users WHERE id != ? AND (is_active IS NULL OR is_active = 1) ORDER BY name COLLATE NOCASE, email'
+    )
+    .all(exceptId)
+    .map((r) => ({ id: r.id, name: chatDisplayName(r), avatarUrl: r.avatar_url || null }));
+}
+
+/** Gui 1 tin nhan; tra ve row vua chen. */
+function addMessage(senderId, recipientId, body) {
+  const info = db
+    .prepare('INSERT INTO messages (sender_id, recipient_id, body, created_at, read_at) VALUES (?, ?, ?, ?, NULL)')
+    .run(senderId, recipientId, body, nowIso());
+  return db.prepare('SELECT * FROM messages WHERE id = ?').get(Number(info.lastInsertRowid));
+}
+
+/** Lich su tin nhan giua 2 user: moi nhat truoc, phan trang bang before=id.
+ * Tra ve theo thu tu cu -> moi de hien thi. */
+function listMessages(userId, peerId, beforeId, limit) {
+  const rows = beforeId
+    ? db
+        .prepare(
+          'SELECT * FROM messages WHERE ((sender_id = ? AND recipient_id = ?) OR (sender_id = ? AND recipient_id = ?)) AND id < ? ORDER BY id DESC LIMIT ?'
+        )
+        .all(userId, peerId, peerId, userId, beforeId, limit)
+    : db
+        .prepare(
+          'SELECT * FROM messages WHERE (sender_id = ? AND recipient_id = ?) OR (sender_id = ? AND recipient_id = ?) ORDER BY id DESC LIMIT ?'
+        )
+        .all(userId, peerId, peerId, userId, limit);
+  return rows.reverse();
+}
+
+/** Danh sach hoi thoai cua 1 user: moi doi phuong 1 dong (tin cuoi + so chua doc). */
+function listConversations(userId) {
+  const rows = db
+    .prepare('SELECT * FROM messages WHERE sender_id = ? OR recipient_id = ? ORDER BY id DESC')
+    .all(userId, userId);
+  const byPeer = new Map();
+  for (const m of rows) {
+    const peerId = m.sender_id === userId ? m.recipient_id : m.sender_id;
+    let conv = byPeer.get(peerId);
+    if (!conv) {
+      conv = { peerId, lastMessage: m, unread: 0 };
+      byPeer.set(peerId, conv);
+    }
+    if (m.recipient_id === userId && !m.read_at) conv.unread += 1;
+  }
+  const out = [];
+  for (const conv of byPeer.values()) {
+    const peer = findUserById(conv.peerId);
+    if (!peer) continue;
+    out.push({
+      peerId: conv.peerId,
+      peerName: chatDisplayName(peer),
+      peerAvatarUrl: peer.avatar_url || null,
+      lastBody: conv.lastMessage.body,
+      lastAt: conv.lastMessage.created_at,
+      lastFromMe: conv.lastMessage.sender_id === userId,
+      unread: conv.unread,
+    });
+  }
+  return out;
+}
+
+/** Tong so tin chua doc cua 1 user (badge tren nav). */
+function countTotalUnread(userId) {
+  return db
+    .prepare('SELECT COUNT(*) AS c FROM messages WHERE recipient_id = ? AND read_at IS NULL')
+    .get(userId).c;
+}
+
+/** Danh dau da doc toan bo tin peerId gui cho userId; tra ve so tin doi. */
+function markMessagesRead(userId, peerId) {
+  const info = db
+    .prepare('UPDATE messages SET read_at = ? WHERE recipient_id = ? AND sender_id = ? AND read_at IS NULL')
+    .run(nowIso(), userId, peerId);
+  return info.changes || 0;
 }
 
 /** Admin cap nhat tai khoan: ten, quyen, target_score, an tren bang xep hang, trang thai hoat dong. */
@@ -2981,6 +3084,7 @@ const USER_DATA_TABLES = [
   'app_settings',
   'brand_settings',
   'menu_icons',
+  'messages',
 ];
 
 /** Cac bang co cot id AUTOINCREMENT — sau restore phai sua lai
@@ -2997,6 +3101,7 @@ const AUTOINCREMENT_TABLES = [
   'plan',
   'writing_submissions',
   'speaking_recordings',
+  'messages',
 ];
 
 /** Cot bat buoc phai co trong moi dong khi khoi phuc (validate truoc khi
@@ -3022,6 +3127,7 @@ const USER_DATA_REQUIRED_COLUMNS = {
   app_settings: ['key', 'value'],
   brand_settings: ['key', 'value'],
   menu_icons: ['key', 'value'],
+  messages: ['id', 'sender_id', 'recipient_id', 'body'],
 };
 
 /** Doc toan bo du lieu nguoi dung: { ten_bang: [row, ...] } (row dang tho,
@@ -3138,6 +3244,13 @@ module.exports = {
   linkGoogleAccount,
   countUsers,
   countAdmins,
+  // chat 1-1
+  listChatUsers,
+  addMessage,
+  listMessages,
+  listConversations,
+  countTotalUnread,
+  markMessagesRead,
   countActiveAdmins,
   adminUpdateUser,
   deleteUser,

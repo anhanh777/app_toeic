@@ -26,7 +26,9 @@ import Stats from './pages/Stats';
 import Leaderboard from './pages/Leaderboard';
 import Settings from './pages/Settings';
 import Privacy from './pages/Privacy';
+import Chat from './pages/Chat';
 import type { ReactNode } from 'react';
+import { api } from './api';
 
 function RequireAuth({ children }: { children: ReactNode }) {
   const { user, loading } = useAuth();
@@ -170,6 +172,7 @@ const NAV_ITEMS: NavItem[] = [
   { path: '/ielts/writing', label: 'Viết', icon: '✍️', ieltsOnly: true, menuKey: 'writing' },
   { path: '/ielts/speaking', label: 'Nói', icon: '🎤', ieltsOnly: true, menuKey: 'speaking' },
   { path: '/vocabulary', label: 'Từ vựng', icon: '📖', menuKey: 'vocabulary' },
+  { path: '/chat', label: 'Tin nhắn', icon: '💬' },
   { path: '/stats', label: 'Thống kê', icon: '📊', menuKey: 'stats' },
   { path: '/leaderboard', label: 'Xếp hạng', icon: '🏆', menuKey: 'leaderboard' },
   { path: '/settings', label: 'Cài đặt', icon: '⚙️', menuKey: 'settings' },
@@ -194,6 +197,36 @@ function useNavPins() {
     try { localStorage.setItem(NAV_PINS_KEY, JSON.stringify(next)); } catch { /* bỏ qua */ }
   };
   return { pins, save };
+}
+
+/* Nút 💬 trên topbar (cạnh nút cỡ chữ): sang trang Tin nhắn, kèm badge
+   tổng tin chưa đọc — poll GET /api/chat/unread mỗi 30s khi đã đăng
+   nhập; badge ẩn khi = 0, hiện "99+" khi > 99. */
+function ChatNavButton() {
+  const nav = useNavigate();
+  const loc = useLocation();
+  const [unread, setUnread] = useState(0);
+  useEffect(() => {
+    let alive = true;
+    const fetchUnread = async () => {
+      try {
+        const total = await api.chatUnread();
+        if (alive) setUnread(total);
+      } catch { /* badge lỗi thì ẩn lặng, lần poll sau thử lại */ }
+    };
+    void fetchUnread();
+    const t = window.setInterval(() => { void fetchUnread(); }, 30_000);
+    return () => { alive = false; window.clearInterval(t); };
+  }, [loc.pathname]);
+  return (
+    <button type="button" className="icon-btn chat-nav-btn" aria-label={unread > 0 ? `Tin nhắn (${unread} chưa đọc)` : 'Tin nhắn'}
+      title="Tin nhắn" onClick={() => nav('/chat')}>
+      💬
+      {unread > 0 && (
+        <span className="chat-nav-badge" aria-hidden>{unread > 99 ? '99+' : unread}</span>
+      )}
+    </button>
+  );
 }
 
 function Layout() {
@@ -310,6 +343,7 @@ function Layout() {
         )}
         {user && (
           <div className="topbar-actions">
+            <ChatNavButton />
             <TextSizeMenu />
             {exam && (
               <button type="button" className="icon-btn" aria-label="Đổi bài thi" title="Đổi bài thi"
@@ -374,6 +408,7 @@ function Layout() {
             <Route path="/result/:id" element={<RequireAuth><Result /></RequireAuth>} />
             <Route path="/wrong" element={<RequireAuth><WrongQuestions /></RequireAuth>} />
             <Route path="/vocabulary" element={<RequireAuth><Vocabulary /></RequireAuth>} />
+            <Route path="/chat" element={<RequireAuth><Chat /></RequireAuth>} />
             <Route path="/stats" element={<RequireAuth><Stats /></RequireAuth>} />
             <Route path="/leaderboard" element={<RequireAuth><Leaderboard /></RequireAuth>} />
             <Route path="/settings" element={<RequireAuth><Settings /></RequireAuth>} />
