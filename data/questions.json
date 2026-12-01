@@ -170787,7 +170787,8 @@
   "explanation": "",
   "difficulty": "medium",
   "topic": null,
-  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1796094094/toeic/images/lbmipy2gxghpdrkkouyd.png"
+  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1796094094/toeic/images/lbmipy2gxghpdrkkouyd.png",
+  "script": "(A) A woman is standing near a desk.\n(B) A woman is climbing some stairs.\n(C) A woman is entering a building.\n(D) A woman is looking at a map."
  },
  {
   "id": "TS-074-P1-002",
@@ -170816,7 +170817,8 @@
   "explanation": "",
   "difficulty": "medium",
   "topic": null,
-  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1796094095/toeic/images/iyqngqvhdqhx9ru2oa2i.png"
+  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1796094095/toeic/images/iyqngqvhdqhx9ru2oa2i.png",
+  "script": "(A) She's swimming in the water.\n(B) She's jogging near the ocean.\n(C) Chairs are set up on the beach.\n(D) A hat is lying on the sand."
  },
  {
   "id": "TS-074-P1-003",
@@ -170845,7 +170847,8 @@
   "explanation": "",
   "difficulty": "medium",
   "topic": null,
-  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1796094098/toeic/images/iapjss4ku8a4pqelp4cl.png"
+  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1796094098/toeic/images/iapjss4ku8a4pqelp4cl.png",
+  "script": "(A) She's reaching for an item from a display case.\n(B) She's holding on to a shopping cart.\n(C) Some goods are being arranged on shelves.\n(D) Some merchandise has fallen on the floor."
  },
  {
   "id": "TS-074-P1-004",
@@ -170874,7 +170877,8 @@
   "explanation": "",
   "difficulty": "medium",
   "topic": null,
-  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1796094100/toeic/images/li980siuuae0khd8evaf.png"
+  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1796094100/toeic/images/li980siuuae0khd8evaf.png",
+  "script": "(A) A fence is being painted in a park.\n(B) One of the women is putting on a jacket.\n(C) Some people are working in a garden.\n(D) Some people are looking up at the trees."
  },
  {
   "id": "TS-074-P1-005",
@@ -170903,7 +170907,8 @@
   "explanation": "",
   "difficulty": "medium",
   "topic": null,
-  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1796094102/toeic/images/cssa1oz9vpogtmvrb9v9.png"
+  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1796094102/toeic/images/cssa1oz9vpogtmvrb9v9.png",
+  "script": "(A) A carpet is being rolled up.\n(B) Some curtains have been closed.\n(C) Some cushions are piled on the floor.\n(D) Some reading materials have been placed in front of a sofa."
  },
  {
   "id": "TS-074-P1-006",
@@ -170932,7 +170937,8 @@
   "explanation": "",
   "difficulty": "medium",
   "topic": null,
-  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1796094105/toeic/images/jaulayw8vix4v1g5x2e2.png"
+  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1796094105/toeic/images/jaulayw8vix4v1g5x2e2.png",
+  "script": "(A) Some musicians are performing on a porch.\n(B) Some steps are being repaired.\n(C) Some music stands are being folded up.\n(D) Some instruments have been placed in their cases."
  },
  {
   "id": "TS-074-P2-001",
@@ -170956,7 +170962,8 @@
   "correct": "B",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "What type of food does that store sell?\n(A) What a delicious recipe.\n(B) They have all kinds of cheese.\n(C) With a new jacket."
  },
  {
   "id": "TS-074-P2-002",
@@ -170980,7 +170987,8 @@
   "correct": "A",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "When should we leave for the airport?\n(A) This afternoon at two o'clock.\n(B) I prefer an aisle seat.\n(C) Mr. Choi traveled there last year."
  },
  {
   "id": "TS-074-P2-003",
@@ -171004,7 +171012,8 @@
   "correct": "B",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "Where's the hiring event being held?\n(A) She sent it to a colleague.\n(B) In the main conference room,\n(C) If they open on time."
  },
  {
   "id": "TS-074-P2-004",
@@ -171028,7 +171037,8 @@
   "correct": "C",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "Why is the budget being updated?\n(A) When we rented the building.\n(B) With the new designs.\n(C) Because new sales figures came in."
  },
  {
   "id": "TS-074-P2-005",
@@ -171052,7 +171062,8 @@
   "correct": "A",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "Can you cover my shift at work tomorrow?\n(A) No, I'm taking the day off.\n(B) Before he updated the Web site.\n(C) It's on the agenda for Tuesday."
  },
  {
   "id": "TS-074-P2-006",
@@ -171076,7 +171087,8 @@
   "correct": "B",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "Who ordered these vegetables?\n(A) All of it.\n(B) I believe Luis did.\n(C) It was excellent, thanks."
  },
  {
   "id": "TS-074-P2-007",
@@ -171100,7 +171112,8 @@
   "correct": "A",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "How often should I mail the notices?\n(A) Once a month.\n(B) After three o'clock.\n(C) About half of them."
  },
  {
   "id": "TS-074-P2-008",
@@ -171124,7 +171137,8 @@
   "correct": "C",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "Which folder are the documents in?\n(A) We agreed on the deadline.\n(B) Sure, I'll take a look.\n(C) Let me show you."
  },
  {
   "id": "TS-074-P2-009",
@@ -171148,7 +171162,8 @@
   "correct": "A",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "Did you end up going to a movie or to the concert last night?\n(A) I saw the new action film.\n(B) It just ended.\n(C) Just a couple of my friends."
  },
  {
   "id": "TS-074-P2-010",
@@ -171172,7 +171187,8 @@
   "correct": "C",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "We'll take the company bus to the conference center.\n(A) I'm sure it's not.\n(B) Maybe we did.\n(C) That's a good plan."
  },
  {
   "id": "TS-074-P2-011",
@@ -171196,7 +171212,8 @@
   "correct": "B",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "What should we put in the introduction to the report?\n(A) After the summary.\n(B) The research highlights.\n(C) I met him yesterday."
  },
  {
   "id": "TS-074-P2-012",
@@ -171220,7 +171237,8 @@
   "correct": "B",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "We should have a new logo designed.\n(A) They're about five miles from here.\n(B) I know a good graphic artist.\n(C) An order for some new calendars."
  },
  {
   "id": "TS-074-P2-013",
@@ -171244,7 +171262,8 @@
   "correct": "C",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "Did you select a site for the new headquarters?\n(A) Is that so?\n(B) No one can attend the training.\n(C) Yes, in the center of town."
  },
  {
   "id": "TS-074-P2-014",
@@ -171268,7 +171287,8 @@
   "correct": "A",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "Who's going to cancel the meeting?\n(A) Martin is the most senior team member.\n(B) Josie's chair is broken.\n(C) The client signed the contract."
  },
  {
   "id": "TS-074-P2-015",
@@ -171292,7 +171312,8 @@
   "correct": "C",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "How was your business trip?\n(A) They found some just in time.\n(B) I like that idea.\n(C) It was very productive."
  },
  {
   "id": "TS-074-P2-016",
@@ -171316,7 +171337,8 @@
   "correct": "C",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "Why did Chae-Won hire an assistant?\n(A) She will submit an estimate in September.\n(B) Anyway, they thought I was late.\n(C) Haven't you noticed how busy she is?"
  },
  {
   "id": "TS-074-P2-017",
@@ -171340,7 +171362,8 @@
   "correct": "B",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "Would you mind showing me the new office space?\n(A) I think that's correct.\n(B) Sure—it won't take long.\n(C) Everyone available participated."
  },
  {
   "id": "TS-074-P2-018",
@@ -171364,7 +171387,8 @@
   "correct": "A",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "We're trying to decide where to order from for lunch.\n(A) I loved those sandwiches from Gino's last week.\n(B) My brother's friend was there.\n(C) I remember that song very well."
  },
  {
   "id": "TS-074-P2-019",
@@ -171388,7 +171412,8 @@
   "correct": "B",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "When do you plan to finish the advertising campaign?\n(A) Next to Irina's office.\n(B) By Monday morning at the latest.\n(C) Because it didn't make sense to me."
  },
  {
   "id": "TS-074-P2-020",
@@ -171412,7 +171437,8 @@
   "correct": "A",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "Where will the guest speaker be joining us from?\n(A) Nobody shared the details with me.\n(B) He wasn't gone too long.\n(C) First thing in the morning, I believe."
  },
  {
   "id": "TS-074-P2-021",
@@ -171436,7 +171462,8 @@
   "correct": "C",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "Wouldn't you prefer that Mi-Sun lead the training?\n(A) No, I filed it three months ago.\n(B) I just gave them to the director.\n(C) I don't think she works here anymore."
  },
  {
   "id": "TS-074-P2-022",
@@ -171460,7 +171487,8 @@
   "correct": "A",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "We should get some feedback on this book cover design.\n(A) Ahmed has a visual arts degree.\n(B) They probably skipped a week.\n(C) It was really hard to hear."
  },
  {
   "id": "TS-074-P2-023",
@@ -171484,7 +171512,8 @@
   "correct": "C",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "Would you be able to delay the meeting?\n(A) How much storage does it have?\n(B) Most people seemed to enjoy it.\n(C) Tatyana needs to leave for the airport in an hour."
  },
  {
   "id": "TS-074-P2-024",
@@ -171508,7 +171537,8 @@
   "correct": "B",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "Will you rent a car or take the train while you're visiting?\n(A) They found some near the coast.\n(B) I don't like driving in the city.\n(C) Mostly some old desks."
  },
  {
   "id": "TS-074-P2-025",
@@ -171532,7 +171562,8 @@
   "correct": "B",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "Seven thirty at night is rather late for a meeting, isn't it?\n(A) If people agree on it, I will.\n(B) I promise I'll keep it short.\n(C) I am not sure who he meant."
  },
  {
   "id": "TS-074-P3-001",
@@ -176479,7 +176510,8 @@
   "explanation": "",
   "difficulty": "medium",
   "topic": null,
-  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1796098960/toeic/images/th5g5ebrpudzve4rkwia.png"
+  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1796098960/toeic/images/th5g5ebrpudzve4rkwia.png",
+  "script": "(A) A woman is holding a power tool.\n(B) A woman is opening a drawer.\n(C) A printer is being unplugged.\n(D) Office supplies are being put into a box."
  },
  {
   "id": "TS-075-P1-002",
@@ -176508,7 +176540,8 @@
   "explanation": "",
   "difficulty": "medium",
   "topic": null,
-  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1796098963/toeic/images/jepqro6vl3ugagtczwhc.png"
+  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1796098963/toeic/images/jepqro6vl3ugagtczwhc.png",
+  "script": "(A) Plants are on top of a cart.\n(B) A watering can is next to some trees.\n(C) A man is digging in a garden.\n(D) A man is near a display of potted plants."
  },
  {
   "id": "TS-075-P1-003",
@@ -176537,7 +176570,8 @@
   "explanation": "",
   "difficulty": "medium",
   "topic": null,
-  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1796098964/toeic/images/nhmg4wt8t5ay6kxfnebs.png"
+  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1796098964/toeic/images/nhmg4wt8t5ay6kxfnebs.png",
+  "script": "(A) The man is fixing a machine.\n(B) The man is buying some equipment.\n(C) The man is lifting a weight.\n(D) The man is looking at the ceiling."
  },
  {
   "id": "TS-075-P1-004",
@@ -176566,7 +176600,8 @@
   "explanation": "",
   "difficulty": "medium",
   "topic": null,
-  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1796098966/toeic/images/yiniopxg3jsgzivmbbuf.png"
+  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1796098966/toeic/images/yiniopxg3jsgzivmbbuf.png",
+  "script": "(A) A wall is decorated with various items.\n(B) Two chairs are blocking a doorway.\n(C) A door has been propped open with a statue.\n(D) A painting is hanging next to a window."
  },
  {
   "id": "TS-075-P1-005",
@@ -176595,7 +176630,8 @@
   "explanation": "",
   "difficulty": "medium",
   "topic": null,
-  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1796098967/toeic/images/wb7s9awcuxyymhzjjmbm.png"
+  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1796098967/toeic/images/wb7s9awcuxyymhzjjmbm.png",
+  "script": "(A) Some people are browsing in a shop.\n(B) Some people are exchanging gifts.\n(C) A customer is paying for some goods.\n(D) Some salespeople are preparing a display."
  },
  {
   "id": "TS-075-P1-006",
@@ -176624,7 +176660,8 @@
   "explanation": "",
   "difficulty": "medium",
   "topic": null,
-  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1796098969/toeic/images/dkb7br226s6xzui45sxq.png"
+  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1796098969/toeic/images/dkb7br226s6xzui45sxq.png",
+  "script": "(A) Cones are blocking access to a road.\n(B) Some soil is in a pile on the ground.\n(C) Some bushes have been planted in front of a building.\n(D) A tree is lying in the roadway."
  },
  {
   "id": "TS-075-P2-001",
@@ -176648,7 +176685,8 @@
   "correct": "C",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "Who's responsible for hiring at our fitness center?\n(A) Mr. Gonzalez is going to get a membership.\n(B) I forgot to sign in at reception.\n(C) Mr. Lin and Ms. Weiss are."
  },
  {
   "id": "TS-075-P2-002",
@@ -176672,7 +176710,8 @@
   "correct": "B",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "Where do you usually purchase office supplies?\n(A) We put them in the hallway cabinets.\n(B) At the store on Maple Avenue.\n(C) A manager's approval."
  },
  {
   "id": "TS-075-P2-003",
@@ -176696,7 +176735,8 @@
   "correct": "A",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "What time does Mr. Park usually leave?\n(A) Around six o'clock in the evening.\n(B) He left everything we need.\n(C) We've had many interns over the years."
  },
  {
   "id": "TS-075-P2-004",
@@ -176720,7 +176760,8 @@
   "correct": "B",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "Do you want to present your research to the marketing team?\n(A) That's what I've heard as well.\n(B) If we can find the time for it.\n(C) Yes, I received the gift."
  },
  {
   "id": "TS-075-P2-005",
@@ -176744,7 +176785,8 @@
   "correct": "C",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "Our company picnic is on Friday, isn't it?\n(A) Those times are both booked.\n(B) Only if you can find them easily.\n(C) Right—in two days."
  },
  {
   "id": "TS-075-P2-006",
@@ -176768,7 +176810,8 @@
   "correct": "A",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "Isn't the bus supposed to stop here?\n(A) Yes, according to the schedule.\n(B) I'm on my way now.\n(C) It listed several potential clients."
  },
  {
   "id": "TS-075-P2-007",
@@ -176792,7 +176835,8 @@
   "correct": "B",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "We should fill this order quickly, shouldn't we?\n(A) No, I haven't yet.\n(B) Yes, it's for an important client.\n(C) Try using this key."
  },
  {
   "id": "TS-075-P2-008",
@@ -176816,7 +176860,8 @@
   "correct": "A",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "How do you like your new job?\n(A) I can work from home quite often.\n(B) A career in electrical engineering.\n(C) My sister helped me apply."
  },
  {
   "id": "TS-075-P2-009",
@@ -176840,7 +176885,8 @@
   "correct": "C",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "Let's go to the cafeteria for lunch today.\n(A) There should be one in the filing cabinet.\n(B) Which local restaurant do you prefer?\n(C) I don't think I can take a break."
  },
  {
   "id": "TS-075-P2-010",
@@ -176864,7 +176910,8 @@
   "correct": "A",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "When will we hire the new interns?\n(A) Mr. Wyeth is handling that.\n(B) With more time to spare than usual.\n(C) The highest available salary."
  },
  {
   "id": "TS-075-P2-011",
@@ -176888,7 +176935,8 @@
   "correct": "C",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "How often should I mail these statements?\n(A) Yes, you can buy one online.\n(B) The post office on Grant Street.\n(C) We send them out once a month."
  },
  {
   "id": "TS-075-P2-012",
@@ -176912,7 +176960,8 @@
   "correct": "B",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "Why did you put that food in the freezer?\n(A) It's not working well currently.\n(B) I meant to put it in the refrigerator.\n(C) Let's start making dinner soon."
  },
  {
   "id": "TS-075-P2-013",
@@ -176936,7 +176985,8 @@
   "correct": "A",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "Could you print the agenda for the meeting?\n(A) It's already on your desk.\n(B) No, the other printer.\n(C) Was that a client?"
  },
  {
   "id": "TS-075-P2-014",
@@ -176960,7 +177010,8 @@
   "correct": "A",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "How far are you from the clinic?\n(A) I'm close enough to walk.\n(B) I need to see the doctor.\n(C) It's a well-known clinic."
  },
  {
   "id": "TS-075-P2-015",
@@ -176984,7 +177035,8 @@
   "correct": "B",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "Didn't you get a printout of the company newsletter from Emiko?\n(A) She started working here three years ago.\n(B) I was out of town last week.\n(C) Yes, I do like to write."
  },
  {
   "id": "TS-075-P2-016",
@@ -177008,7 +177060,8 @@
   "correct": "C",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "When do you need to renew your passport?\n(A) Be careful not to lose your tickets.\n(B) A brand-new type of microchip.\n(C) Soon, because it's about to expire."
  },
  {
   "id": "TS-075-P2-017",
@@ -177032,7 +177085,8 @@
   "correct": "B",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "Who can help me find replacement parts for my computer?\n(A) Here are all the latest statements.\n(B) I can help you look through the inventory.\n(C) Put these on that shelf."
  },
  {
   "id": "TS-075-P2-018",
@@ -177056,7 +177110,8 @@
   "correct": "A",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "I can't make it to the company dinner tonight.\n(A) Managers expect everyone to be there.\n(B) A buffet-style restaurant.\n(C) A meeting once a week."
  },
  {
   "id": "TS-075-P2-019",
@@ -177080,7 +177135,8 @@
   "correct": "B",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "Do you work in this neighborhood?\n(A) Yes, I'd like to.\n(B) No, my office isn't nearby.\n(C) There aren't any of those here."
  },
  {
   "id": "TS-075-P2-020",
@@ -177104,7 +177160,8 @@
   "correct": "A",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "It's time for our quarterly earnings report, isn't it?\n(A) Was there an e-mail reminder about it?\n(B) To pay for a new advertising campaign.\n(C) No, a different pair of earrings."
  },
  {
   "id": "TS-075-P2-021",
@@ -177128,7 +177185,8 @@
   "correct": "B",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "What did you do with the guest list that I sent you?\n(A) After everyone received it.\n(B) I passed it along to everyone who needed it,\n(C) We're supposed to leave soon."
  },
  {
   "id": "TS-075-P2-022",
@@ -177152,7 +177210,8 @@
   "correct": "C",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "Did you see the announcement about Emily's promotion?\n(A) All the technology's been upgraded.\n(B) Perhaps a good career counselor.\n(C) I've been busy all morning."
  },
  {
   "id": "TS-075-P2-023",
@@ -177176,7 +177235,8 @@
   "correct": "B",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "Let's try our best to finish the project on time.\n(A) All except the first one.\n(B) We may need a few more days.\n(C) I think over time it will."
  },
  {
   "id": "TS-075-P2-024",
@@ -177200,7 +177260,8 @@
   "correct": "C",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "Where's the store manager?\n(A) A recent hiring decision.\n(B) I enjoy shopping at that store.\n(C) She went out for lunch."
  },
  {
   "id": "TS-075-P2-025",
@@ -177224,7 +177285,8 @@
   "correct": "B",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "The software you're using isn't very reliable.\n(A) These chairs aren't very comfortable.\n(B) I've been using it for years with no problems.\n(C) I saw that computer at the store."
  },
  {
   "id": "TS-075-P3-001",
@@ -182186,7 +182248,8 @@
   "explanation": "",
   "difficulty": "medium",
   "topic": null,
-  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1796101384/toeic/images/jbn5qnfdlahkjsxua6my.png"
+  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1796101384/toeic/images/jbn5qnfdlahkjsxua6my.png",
+  "script": "(A) A man is standing in a road.\n(B) A man is wearing a coat.\n(C) A man with tools is bending over.\n(D) A man is putting on a hat."
  },
  {
   "id": "TS-076-P1-002",
@@ -182215,7 +182278,8 @@
   "explanation": "",
   "difficulty": "medium",
   "topic": null,
-  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1796101386/toeic/images/y0nr1x1zlhjsuhfmvb5n.png"
+  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1796101386/toeic/images/y0nr1x1zlhjsuhfmvb5n.png",
+  "script": "(A) There's long grass behind a fence.\n(B) There's a door open beneath a light.\n(C) There's a pot with flowers by the door.\n(D) There's a window overlooking a garden."
  },
  {
   "id": "TS-076-P1-003",
@@ -182244,7 +182308,8 @@
   "explanation": "",
   "difficulty": "medium",
   "topic": null,
-  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1796101388/toeic/images/r24rquw9acipzxuwjhpg.png"
+  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1796101388/toeic/images/r24rquw9acipzxuwjhpg.png",
+  "script": "(A) A man is looking in a mirror.\n(B) A man is using an exercise machine.\n(C) A stairway is being cleaned.\n(D) A basket is hanging from the ceiling."
  },
  {
   "id": "TS-076-P1-004",
@@ -182273,7 +182338,8 @@
   "explanation": "",
   "difficulty": "medium",
   "topic": null,
-  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1796101389/toeic/images/wmfoblnrfcgdrh3egcrz.png"
+  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1796101389/toeic/images/wmfoblnrfcgdrh3egcrz.png",
+  "script": "(A) A woman is cleaning the floor.\n(B) Bottles are being placed on shelves.\n(C) A woman is holding a bowl.\n(D) A customer is reading a menu."
  },
  {
   "id": "TS-076-P1-005",
@@ -182302,7 +182368,8 @@
   "explanation": "",
   "difficulty": "medium",
   "topic": null,
-  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1796101391/toeic/images/gslu7p8rzh8at4ntbygb.png"
+  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1796101391/toeic/images/gslu7p8rzh8at4ntbygb.png",
+  "script": "(A) A tablecloth is folded on a chair.\n(B) A dining area is prepared for a meal.\n(C) Some chairs are being moved to a different room.\n(D) Cups and plates are being filled."
  },
  {
   "id": "TS-076-P1-006",
@@ -182331,7 +182398,8 @@
   "explanation": "",
   "difficulty": "medium",
   "topic": null,
-  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1796101392/toeic/images/l7znnjtp7j5ysim6x4zt.png"
+  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1796101392/toeic/images/l7znnjtp7j5ysim6x4zt.png",
+  "script": "(A) Some people have gathered in an outdoor seating area.\n(B) Umbrellas are covering a buffet counter.\n(C) Some chairs are stacked on the lawn.\n(D) Some people are laughing at a performance."
  },
  {
   "id": "TS-076-P2-001",
@@ -182355,7 +182423,8 @@
   "correct": "B",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "How was the security audit today?\n(A) I can secure them.\n(B) Very productive.\n(C) If you like."
  },
  {
   "id": "TS-076-P2-002",
@@ -182379,7 +182448,8 @@
   "correct": "A",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "What dinner specials do you have today?\n(A) We have baked salmon.\n(B) For the first time.\n(C) No, I haven't."
  },
  {
   "id": "TS-076-P2-003",
@@ -182403,7 +182473,8 @@
   "correct": "A",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "When will the order be delivered?\n(A) Not until Wednesday afternoon.\n(B) It's time to put them away.\n(C) The light is on in the mail room."
  },
  {
   "id": "TS-076-P2-004",
@@ -182427,7 +182498,8 @@
   "correct": "A",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "What's the monthly membership fee for that service?\n(A) Twenty euros.\n(B) Next month.\n(C) Don't let me forget."
  },
  {
   "id": "TS-076-P2-005",
@@ -182451,7 +182523,8 @@
   "correct": "C",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "Did you receive the e-mail I sent?\n(A) I need a receipt for that.\n(B) Call a delivery service.\n(C) I haven't looked at my computer today."
  },
  {
   "id": "TS-076-P2-006",
@@ -182475,7 +182548,8 @@
   "correct": "C",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "Why don't you have the meeting this afternoon?\n(A) Just past the library and across the street.\n(B) Otherwise, I think it's fine.\n(C) Because we have a lot to do today."
  },
  {
   "id": "TS-076-P2-007",
@@ -182499,7 +182573,8 @@
   "correct": "A",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "Where did you post the schedule?\n(A) I hung a copy on the conference room door.\n(B) In a few hours.\n(C) Are you sure you submitted it?"
  },
  {
   "id": "TS-076-P2-008",
@@ -182523,7 +182598,8 @@
   "correct": "B",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "Who is leading the safety seminar?\n(A) That's what he said.\n(B) Elizabeth will do it.\n(C) Whenever management prefers."
  },
  {
   "id": "TS-076-P2-009",
@@ -182547,7 +182623,8 @@
   "correct": "B",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "Could you please fill out your time sheet by 3 p.m. today?\n(A) How much time do you have?\n(B) OK, I'll make a note to do that.\n(C) I will place the order as soon as possible."
  },
  {
   "id": "TS-076-P2-010",
@@ -182571,7 +182648,8 @@
   "correct": "C",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "When is the electrician supposed to get here?\n(A) The package got here last night.\n(B) I didn't drive to work today.\n(C) She just let me know she's running late."
  },
  {
   "id": "TS-076-P2-011",
@@ -182595,7 +182673,8 @@
   "correct": "C",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "I'd like to schedule your performance review meeting.\n(A) That is a high-performing team.\n(B) The food here is very good.\n(C) OK, let me look at my calendar."
  },
  {
   "id": "TS-076-P2-012",
@@ -182619,7 +182698,8 @@
   "correct": "C",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "Haven't you been trained to use this machine?\n(A) I can get them to take a look.\n(B) We need to finish before noon.\n(C) I use it all the time."
  },
  {
   "id": "TS-076-P2-013",
@@ -182643,7 +182723,8 @@
   "correct": "B",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "Did you bring your computer home or leave it at work?\n(A) Yes, last week.\n(B) I left it at the office.\n(C) In ten minutes."
  },
  {
   "id": "TS-076-P2-014",
@@ -182667,7 +182748,8 @@
   "correct": "C",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "Why don't we create a video tour of the convention space?\n(A) I lost it yesterday.\n(B) That film has been very popular.\n(C) I thought you already did that."
  },
  {
   "id": "TS-076-P2-015",
@@ -182691,7 +182773,8 @@
   "correct": "A",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "Isn't the food usually served at this time?\n(A) There's been a schedule change.\n(B) The reviews of that product have been negative.\n(C) I'll go tomorrow instead."
  },
  {
   "id": "TS-076-P2-016",
@@ -182715,7 +182798,8 @@
   "correct": "B",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "Do you take the bus or train to work?\n(A) I love to travel.\n(B) I prefer to drive.\n(C) I only work on Tuesdays."
  },
  {
   "id": "TS-076-P2-017",
@@ -182739,7 +182823,8 @@
   "correct": "C",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "Would you like me to make the reservation for you?\n(A) The hotel has a fitness club.\n(B) No, I haven't heard of it.\n(C) Sure, let me find the form."
  },
  {
   "id": "TS-076-P2-018",
@@ -182763,7 +182848,8 @@
   "correct": "C",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "Why are you cleaning the laboratory?\n(A) Just stack the books against the wall.\n(B) I will attend if I have to.\n(C) Haven't you seen the inspection report?"
  },
  {
   "id": "TS-076-P2-019",
@@ -182787,7 +182873,8 @@
   "correct": "A",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "What do you think of the highlighted paragraphs in this document?\n(A) I think they need further revisions.\n(B) There's some storage space upstairs.\n(C) This room has very good lighting."
  },
  {
   "id": "TS-076-P2-020",
@@ -182811,7 +182898,8 @@
   "correct": "B",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "Who's going to receive the final delivery?\n(A) When everyone leaves the office.\n(B) I can wait for it.\n(C) Yes, but only on Fridays."
  },
  {
   "id": "TS-076-P2-021",
@@ -182835,7 +182923,8 @@
   "correct": "B",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "I could book our flights now, right?\n(A) It's a long flight.\n(B) The trade show hasn't been confirmed.\n(C) It's in the other room."
  },
  {
   "id": "TS-076-P2-022",
@@ -182859,7 +182948,8 @@
   "correct": "C",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "Why do we have to reschedule this event?\n(A) This weekend or maybe early next week.\n(B) I will do it as soon as possible.\n(C) My doctor's appointment couldn't be moved."
  },
  {
   "id": "TS-076-P2-023",
@@ -182883,7 +182973,8 @@
   "correct": "A",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "We should really consider expanding our storefront.\n(A) Didn't you see the contract for the work?\n(B) I don't know how far it is.\n(C) We could borrow one for you."
  },
  {
   "id": "TS-076-P2-024",
@@ -182907,7 +182998,8 @@
   "correct": "B",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "Do you know whose jacket that is in the conference room?\n(A) Sure, if they're already planning to go.\n(B) A few people have blue ones like that.\n(C) Yes, Janelle usually orders them for us."
  },
  {
   "id": "TS-076-P2-025",
@@ -182931,7 +183023,8 @@
   "correct": "C",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "When do you usually exercise?\n(A) Fitness is important for everyone.\n(B) An affordable machine.\n(C) My doctor has suggested that I stop for a while."
  },
  {
   "id": "TS-076-P3-001",
