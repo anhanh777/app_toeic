@@ -73609,7 +73609,8 @@
   "explanation": "",
   "difficulty": "medium",
   "topic": null,
-  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1794489255/toeic/images/tirfsh1zxcakifn9ybc4.png"
+  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1794489255/toeic/images/tirfsh1zxcakifn9ybc4.png",
+  "script": "(A) She's crossing a busy street.\n(B) She's removing her eyeglasses.\n(C) She's standing next to a bin.\n(D) She's getting into a taxicab."
  },
  {
   "id": "TS-017-P1-002",
@@ -73638,7 +73639,8 @@
   "explanation": "",
   "difficulty": "medium",
   "topic": null,
-  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1794489256/toeic/images/umz6bejc6ka3nclmjfbs.png"
+  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1794489256/toeic/images/umz6bejc6ka3nclmjfbs.png",
+  "script": "(A) Some trucks have stopped at a traffic signal.\n(B) Some lights are being installed above a garage door.\n(C) A garden is being planted along a fence.\n(D) Several vehicles are parked outside a building."
  },
  {
   "id": "TS-017-P1-003",
@@ -73667,7 +73669,8 @@
   "explanation": "",
   "difficulty": "medium",
   "topic": null,
-  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1794489258/toeic/images/n6yi3zht5rr8psumlnoz.png"
+  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1794489258/toeic/images/n6yi3zht5rr8psumlnoz.png",
+  "script": "(A) A woman is following a man down a corridor.\n(B) A woman is putting together some cardboard boxes.\n(C) A man is emptying a large container.\n(D) A man is climbing up a ladder."
  },
  {
   "id": "TS-017-P1-004",
@@ -73696,7 +73699,8 @@
   "explanation": "",
   "difficulty": "medium",
   "topic": null,
-  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1794489260/toeic/images/itylq2eqij11jncsvmpe.png"
+  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1794489260/toeic/images/itylq2eqij11jncsvmpe.png",
+  "script": "(A) He's clearing some snow off a path.\n(B) He's pulling a cart on a walkway.\n(C) He's leaning over to tie his shoe.\n(D) He's taking some items out of a basket."
  },
  {
   "id": "TS-017-P1-005",
@@ -73725,7 +73729,8 @@
   "explanation": "",
   "difficulty": "medium",
   "topic": null,
-  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1794489262/toeic/images/ijtqdpago5wntpmkwoge.png"
+  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1794489262/toeic/images/ijtqdpago5wntpmkwoge.png",
+  "script": "(A) One of the women is carrying a bag on her shoulder.\n(B) One of the women is placing her luggage on a scale.\n(C) Some suitcases have been lined up against the wall.\n(D) Some clothes are being packed in a bag."
  },
  {
   "id": "TS-017-P1-006",
@@ -73754,7 +73759,8 @@
   "explanation": "",
   "difficulty": "medium",
   "topic": null,
-  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1794489263/toeic/images/et9hp5tes0adeaoqkxq6.png"
+  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1794489263/toeic/images/et9hp5tes0adeaoqkxq6.png",
+  "script": "(A) Some customers are drinking from coffee cups.\n(B) Some coffee cups have been placed on a counter.\n(C) Some aprons are hanging from hooks.\n(D) One of the workers is wiping down a counter."
  },
  {
   "id": "TS-017-P2-001",
@@ -73778,7 +73784,8 @@
   "correct": "C",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "Will you let me know when the catering order arrives?\n(A) A reservation for two.\n(B) The front office.\n(C) Sure, I'll text you."
  },
  {
   "id": "TS-017-P2-002",
@@ -73802,7 +73809,8 @@
   "correct": "C",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "Why is the manager being replaced?\n(A) Let's do that.\n(B) I prefer working with a team.\n(C) Because she's leaving the company."
  },
  {
   "id": "TS-017-P2-003",
@@ -73826,7 +73834,8 @@
   "correct": "C",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "Ms. Cho should close the store early on Friday.\n(A) I prefer a salad.\n(B) Cash register four.\n(C) Yes, I agree."
  },
  {
   "id": "TS-017-P2-004",
@@ -73850,7 +73859,8 @@
   "correct": "B",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "Why did you decide to become a pilot?\n(A) Is there free Internet access?\n(B) I enjoy traveling.\n(C) He's on vacation in Argentina."
  },
  {
   "id": "TS-017-P2-005",
@@ -73874,7 +73884,8 @@
   "correct": "C",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "Have you always commuted by train?\n(A) The training starts at two o'clock.\n(B) I think the station is on Mulberry Avenue.\n(C) Yes, because I don't have a car."
  },
  {
   "id": "TS-017-P2-006",
@@ -73898,7 +73909,8 @@
   "correct": "A",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "When does your manager usually come in?\n(A) Early in the morning.\n(B) No, I just left it there.\n(C) I haven't—thanks."
  },
  {
   "id": "TS-017-P2-007",
@@ -73922,7 +73934,8 @@
   "correct": "A",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "Isn't there a discount on this computer monitor?\n(A) Yes, a ten percent discount.\n(B) An inventory check.\n(C) Mine is broken."
  },
  {
   "id": "TS-017-P2-008",
@@ -73946,7 +73959,8 @@
   "correct": "B",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "How is the new group of interns doing?\n(A) No, we have five people in total.\n(B) I haven't heard any negative feedback at all.\n(C) Let's pose for a group photo over there."
  },
  {
   "id": "TS-017-P2-009",
@@ -73970,7 +73984,8 @@
   "correct": "C",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "They're carrying those boxes to the storage room.\n(A) That's a good price.\n(B) No, the store opens at noon today.\n(C) I'll go with them."
  },
  {
   "id": "TS-017-P2-010",
@@ -73994,7 +74009,8 @@
   "correct": "A",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "Where can I send the money?\n(A) To my bank account.\n(B) I think that's expensive, too.\n(C) By next Tuesday."
  },
  {
   "id": "TS-017-P2-011",
@@ -74018,7 +74034,8 @@
   "correct": "A",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "Who's coming in tomorrow to help us prepare for the grand opening?\n(A) Rebecca and Malik.\n(B) An online job posting.\n(C) Some sales data."
  },
  {
   "id": "TS-017-P2-012",
@@ -74042,7 +74059,8 @@
   "correct": "B",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "How often does the bus stop at this location?\n(A) I'll be visiting the office.\n(B) About every twenty minutes.\n(C) A city council meeting."
  },
  {
   "id": "TS-017-P2-013",
@@ -74066,7 +74084,8 @@
   "correct": "A",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "What's the candidate review process?\n(A) We review the résumés first.\n(B) A few good reviews.\n(C) OK—I'll just follow them."
  },
  {
   "id": "TS-017-P2-014",
@@ -74090,7 +74109,8 @@
   "correct": "C",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "There's coffee in the break room, right?\n(A) That shift starts at noon.\n(B) We decided to paint this room gray.\n(C) Yes—I just made a fresh pot."
  },
  {
   "id": "TS-017-P2-015",
@@ -74114,7 +74134,8 @@
   "correct": "B",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "Who's going to the company picnic today?\n(A) About two hours long.\n(B) I'm leaving in a few minutes.\n(C) A two-year maintenance contract."
  },
  {
   "id": "TS-017-P2-016",
@@ -74138,7 +74159,8 @@
   "correct": "A",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "Will the bakery be open tomorrow?\n(A) No, it's closed until mid-August.\n(B) Have you checked the oven?\n(C) The pound cake is delicious."
  },
  {
   "id": "TS-017-P2-017",
@@ -74162,7 +74184,8 @@
   "correct": "B",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "Are you installing the new software on Monday or Tuesday?\n(A) Thanks, but they already have one.\n(B) I'll be out of the office all week.\n(C) It was an older model laptop."
  },
  {
   "id": "TS-017-P2-018",
@@ -74186,7 +74209,8 @@
   "correct": "C",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "Let me find a sales associate to help you.\n(A) At the top of the list.\n(B) My article is ready to be uploaded.\n(C) I just found what I'm looking for."
  },
  {
   "id": "TS-017-P2-019",
@@ -74210,7 +74234,8 @@
   "correct": "B",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "You're offering discounts to students, right?\n(A) No, that's not my wallet.\n(B) You'll need valid identification.\n(C) I'm doing inventory this weekend."
  },
  {
   "id": "TS-017-P2-020",
@@ -74234,7 +74259,8 @@
   "correct": "A",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "The sales department posted an advertisement for an assistant.\n(A) I didn't know they were hiring.\n(B) An additional charge for shipping.\n(C) No, I haven't been there."
  },
  {
   "id": "TS-017-P2-021",
@@ -74258,7 +74284,8 @@
   "correct": "A",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "Does the new accounting software work well?\n(A) I haven't downloaded it yet.\n(B) We're not offering a discount.\n(C) That was my reaction too."
  },
  {
   "id": "TS-017-P2-022",
@@ -74282,7 +74309,8 @@
   "correct": "A",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "When's the finance department going to confirm our first-quarter budget?\n(A) Their deadline is next week.\n(B) Yes, I'll be there.\n(C) In the mail room."
  },
  {
   "id": "TS-017-P2-023",
@@ -74306,7 +74334,8 @@
   "correct": "B",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "Who canceled the conference call?\n(A) The upstairs conference room.\n(B) It's been rescheduled.\n(C) Yes, you can."
  },
  {
   "id": "TS-017-P2-024",
@@ -74330,7 +74359,8 @@
   "correct": "C",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "Can you please transfer the service to my new phone?\n(A) Let's put it in the backseat.\n(B) At the Maple Street station.\n(C) There is a processing fee."
  },
  {
   "id": "TS-017-P2-025",
@@ -74354,7 +74384,8 @@
   "correct": "B",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "How was today's manufacturing seminar?\n(A) A new pair of shoes.\n(B) We didn't get there in time.\n(C) There's a user's manual in the drawer."
  },
  {
   "id": "TS-017-P3-001",
@@ -74382,7 +74413,8 @@
   "correct": "C",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "W-Am Good morning. Thanks for coming to tour this apartment building.\nM-Au I'm glad I could visit in person. I've always wanted to live in this neighborhood—it's so beautiful. This building is brand-new, isn't it?\nW-Am Yes. In fact, you'd be among the very first tenants if you decide to move here. Before you look at some apartments, would you please sign your name here in our guest book?\nM-Au Oh, of course."
  },
  {
   "id": "TS-017-P3-002",
@@ -74410,7 +74442,8 @@
   "correct": "A",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "W-Am Good morning. Thanks for coming to tour this apartment building.\nM-Au I'm glad I could visit in person. I've always wanted to live in this neighborhood—it's so beautiful. This building is brand-new, isn't it?\nW-Am Yes. In fact, you'd be among the very first tenants if you decide to move here. Before you look at some apartments, would you please sign your name here in our guest book?\nM-Au Oh, of course."
  },
  {
   "id": "TS-017-P3-003",
@@ -74438,7 +74471,8 @@
   "correct": "C",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "W-Am Good morning. Thanks for coming to tour this apartment building.\nM-Au I'm glad I could visit in person. I've always wanted to live in this neighborhood—it's so beautiful. This building is brand-new, isn't it?\nW-Am Yes. In fact, you'd be among the very first tenants if you decide to move here. Before you look at some apartments, would you please sign your name here in our guest book?\nM-Au Oh, of course."
  },
  {
   "id": "TS-017-P3-004",
@@ -74466,7 +74500,8 @@
   "correct": "D",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "W-Am Chen, I hope all is going well on your first day. I saw you have some scheduled seafood deliveries across the bay in the Morgan District. Why haven't you left yet?\nM-Cn I wasn't going to head over to that particular area for another hour. Do the restaurants in the Morgan District want their deliveries earlier than scheduled?\nW-Am No, but I'm concerned about Bay Bridge traffic. It's routinely congested with vehicles. So you should always add at least an extra hour to your trip out there.\nM-Cn Thanks for the tip. I'll also check traffic Webcams on the highway agency's Web site."
  },
  {
   "id": "TS-017-P3-005",
@@ -74494,7 +74529,8 @@
   "correct": "C",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "W-Am Chen, I hope all is going well on your first day. I saw you have some scheduled seafood deliveries across the bay in the Morgan District. Why haven't you left yet?\nM-Cn I wasn't going to head over to that particular area for another hour. Do the restaurants in the Morgan District want their deliveries earlier than scheduled?\nW-Am No, but I'm concerned about Bay Bridge traffic. It's routinely congested with vehicles. So you should always add at least an extra hour to your trip out there.\nM-Cn Thanks for the tip. I'll also check traffic Webcams on the highway agency's Web site."
  },
  {
   "id": "TS-017-P3-006",
@@ -74522,7 +74558,8 @@
   "correct": "A",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "W-Am Chen, I hope all is going well on your first day. I saw you have some scheduled seafood deliveries across the bay in the Morgan District. Why haven't you left yet?\nM-Cn I wasn't going to head over to that particular area for another hour. Do the restaurants in the Morgan District want their deliveries earlier than scheduled?\nW-Am No, but I'm concerned about Bay Bridge traffic. It's routinely congested with vehicles. So you should always add at least an extra hour to your trip out there.\nM-Cn Thanks for the tip. I'll also check traffic Webcams on the highway agency's Web site."
  },
  {
   "id": "TS-017-P3-007",
@@ -74550,7 +74587,8 @@
   "correct": "B",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "M-Au This morning I got an e-mail from Pelicon, a local producer of beauty products. They're interested in purchasing lanolin from us to use in their new line of all-natural makeup.\nW-Br I'm not sure about that. We're a fairly small farm, and we already sell lanolin to another local business. I'm worried that we don't produce enough lanolin to meet the demand of another client. I don't want to expand and take on more wool production.\nM-Au But our contract with the business we currently supply lanolin to has almost expired—there's no guarantee it will be renewed. I think you should at least read Pelican's proposal.\nW-Br Sure. Can you forward me the e-mail?"
  },
  {
   "id": "TS-017-P3-008",
@@ -74578,7 +74616,8 @@
   "correct": "D",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "M-Au This morning I got an e-mail from Pelicon, a local producer of beauty products. They're interested in purchasing lanolin from us to use in their new line of all-natural makeup.\nW-Br I'm not sure about that. We're a fairly small farm, and we already sell lanolin to another local business. I'm worried that we don't produce enough lanolin to meet the demand of another client. I don't want to expand and take on more wool production.\nM-Au But our contract with the business we currently supply lanolin to has almost expired—there's no guarantee it will be renewed. I think you should at least read Pelican's proposal.\nW-Br Sure. Can you forward me the e-mail?"
  },
  {
   "id": "TS-017-P3-009",
@@ -74606,7 +74645,8 @@
   "correct": "A",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "M-Au This morning I got an e-mail from Pelicon, a local producer of beauty products. They're interested in purchasing lanolin from us to use in their new line of all-natural makeup.\nW-Br I'm not sure about that. We're a fairly small farm, and we already sell lanolin to another local business. I'm worried that we don't produce enough lanolin to meet the demand of another client. I don't want to expand and take on more wool production.\nM-Au But our contract with the business we currently supply lanolin to has almost expired—there's no guarantee it will be renewed. I think you should at least read Pelican's proposal.\nW-Br Sure. Can you forward me the e-mail?"
  },
  {
   "id": "TS-017-P3-010",
@@ -74634,7 +74674,8 @@
   "correct": "C",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "M-Cn Nisreen? This is Lewis. I heard you're going to be working for our company overseas, in the New Zealand office. What a great opportunity!\nW-Am Yes, thank you. I start next month, and I'm really excited.\nM-Cn I'm calling to touch base with you about some of our vendor contracts. It's time to renew the contracts, and I wanted to ask you to take care of that before you left.\nW-Am No problem. I know where those files are located on our shared computer drive. I'll just need the password to access them."
  },
  {
   "id": "TS-017-P3-011",
@@ -74662,7 +74703,8 @@
   "correct": "A",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "M-Cn Nisreen? This is Lewis. I heard you're going to be working for our company overseas, in the New Zealand office. What a great opportunity!\nW-Am Yes, thank you. I start next month, and I'm really excited.\nM-Cn I'm calling to touch base with you about some of our vendor contracts. It's time to renew the contracts, and I wanted to ask you to take care of that before you left.\nW-Am No problem. I know where those files are located on our shared computer drive. I'll just need the password to access them."
  },
  {
   "id": "TS-017-P3-012",
@@ -74690,7 +74732,8 @@
   "correct": "C",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "M-Cn Nisreen? This is Lewis. I heard you're going to be working for our company overseas, in the New Zealand office. What a great opportunity!\nW-Am Yes, thank you. I start next month, and I'm really excited.\nM-Cn I'm calling to touch base with you about some of our vendor contracts. It's time to renew the contracts, and I wanted to ask you to take care of that before you left.\nW-Am No problem. I know where those files are located on our shared computer drive. I'll just need the password to access them."
  },
  {
   "id": "TS-017-P3-013",
@@ -74718,7 +74761,8 @@
   "correct": "B",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "W-Br Hi. This is Giovanni Marino's agent. I'm calling to reschedule his planned appearance on the Sunday Morning Show.\nM-Cn Right. We have him booked to appear on the show in July to promote his new movie.\nW-Br Unfortunately, the movie he's acting in is behind schedule, and he'll now be on location through the end of August.\nM-Cn Hmm, I see. Let me look at our guest calendar. I have a slot I'm looking to fill on September fourteenth—would that work?\nW-Br Yes, that would be great, thanks.\nM-Cn All right. I'll update the contract with the new date and e-mail it to you."
  },
  {
   "id": "TS-017-P3-014",
@@ -74746,7 +74790,8 @@
   "correct": "A",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "W-Br Hi. This is Giovanni Marino's agent. I'm calling to reschedule his planned appearance on the Sunday Morning Show.\nM-Cn Right. We have him booked to appear on the show in July to promote his new movie.\nW-Br Unfortunately, the movie he's acting in is behind schedule, and he'll now be on location through the end of August.\nM-Cn Hmm, I see. Let me look at our guest calendar. I have a slot I'm looking to fill on September fourteenth—would that work?\nW-Br Yes, that would be great, thanks.\nM-Cn All right. I'll update the contract with the new date and e-mail it to you."
  },
  {
   "id": "TS-017-P3-015",
@@ -74774,7 +74819,8 @@
   "correct": "A",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "W-Br Hi. This is Giovanni Marino's agent. I'm calling to reschedule his planned appearance on the Sunday Morning Show.\nM-Cn Right. We have him booked to appear on the show in July to promote his new movie.\nW-Br Unfortunately, the movie he's acting in is behind schedule, and he'll now be on location through the end of August.\nM-Cn Hmm, I see. Let me look at our guest calendar. I have a slot I'm looking to fill on September fourteenth—would that work?\nW-Br Yes, that would be great, thanks.\nM-Cn All right. I'll update the contract with the new date and e-mail it to you."
  },
  {
   "id": "TS-017-P3-016",
@@ -74802,7 +74848,8 @@
   "correct": "B",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "M-Cn Hello, Usha. Hi, Pablo.\nW-Br Hey, Konstantin. We're talking about our thoughts on the new company policy for remote workers. On the days I have to come into the office, I always worry about finding an appropriate workstation.\nM-Au Yeah, I don't like the unpredictability either. Why can't we just sign up for our workstation sometime in advance? What do you think about it?\nM-Cn These are good points. Let's all go to the director to discuss this with her.\nM-Au I believe she's in her office, so now's a good time.\nW-Br Oh, I can't go now. I have a report to finalize by noon."
  },
  {
   "id": "TS-017-P3-017",
@@ -74830,7 +74877,8 @@
   "correct": "C",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "M-Cn Hello, Usha. Hi, Pablo.\nW-Br Hey, Konstantin. We're talking about our thoughts on the new company policy for remote workers. On the days I have to come into the office, I always worry about finding an appropriate workstation.\nM-Au Yeah, I don't like the unpredictability either. Why can't we just sign up for our workstation sometime in advance? What do you think about it?\nM-Cn These are good points. Let's all go to the director to discuss this with her.\nM-Au I believe she's in her office, so now's a good time.\nW-Br Oh, I can't go now. I have a report to finalize by noon."
  },
  {
   "id": "TS-017-P3-018",
@@ -74858,7 +74906,8 @@
   "correct": "A",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "M-Cn Hello, Usha. Hi, Pablo.\nW-Br Hey, Konstantin. We're talking about our thoughts on the new company policy for remote workers. On the days I have to come into the office, I always worry about finding an appropriate workstation.\nM-Au Yeah, I don't like the unpredictability either. Why can't we just sign up for our workstation sometime in advance? What do you think about it?\nM-Cn These are good points. Let's all go to the director to discuss this with her.\nM-Au I believe she's in her office, so now's a good time.\nW-Br Oh, I can't go now. I have a report to finalize by noon."
  },
  {
   "id": "TS-017-P3-019",
@@ -74886,7 +74935,8 @@
   "correct": "B",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "W-Br OK, Mr. Jebreen. Here's your new library card. Remember that you can borrow books, CDs, and DVDs from our collection with it.\nM-Cn Thank you. I read somewhere that people can also borrow digital items.\nW-Br Yes! We offer the Cloud-Camel application. All you have to do is download the app and use the information on your card to set up an account.\nM-Cn That's great. I go on a business trip every month, so having easy access to online content will be convenient."
  },
  {
   "id": "TS-017-P3-020",
@@ -74914,7 +74964,8 @@
   "correct": "D",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "W-Br OK, Mr. Jebreen. Here's your new library card. Remember that you can borrow books, CDs, and DVDs from our collection with it.\nM-Cn Thank you. I read somewhere that people can also borrow digital items.\nW-Br Yes! We offer the Cloud-Camel application. All you have to do is download the app and use the information on your card to set up an account.\nM-Cn That's great. I go on a business trip every month, so having easy access to online content will be convenient."
  },
  {
   "id": "TS-017-P3-021",
@@ -74942,7 +74993,8 @@
   "correct": "C",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "W-Br OK, Mr. Jebreen. Here's your new library card. Remember that you can borrow books, CDs, and DVDs from our collection with it.\nM-Cn Thank you. I read somewhere that people can also borrow digital items.\nW-Br Yes! We offer the Cloud-Camel application. All you have to do is download the app and use the information on your card to set up an account.\nM-Cn That's great. I go on a business trip every month, so having easy access to online content will be convenient."
  },
  {
   "id": "TS-017-P3-022",
@@ -74970,7 +75022,8 @@
   "correct": "D",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "W-Am Have you reviewed the data from the workplace survey? You really should. It looks like most staff feel positive about the direction that the company is going in. But almost 40 percent feel like their individual contributions aren't being recognized.\nM-Cn Well, the company's certainly had other priorities. I wonder how the management team's going to respond.\nW-Am I've suggested many times that they give out awards every quarter for exceptional performance. Maybe now they'll finally start doing it."
  },
  {
   "id": "TS-017-P3-023",
@@ -74998,7 +75051,8 @@
   "correct": "C",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "W-Am Have you reviewed the data from the workplace survey? You really should. It looks like most staff feel positive about the direction that the company is going in. But almost 40 percent feel like their individual contributions aren't being recognized.\nM-Cn Well, the company's certainly had other priorities. I wonder how the management team's going to respond.\nW-Am I've suggested many times that they give out awards every quarter for exceptional performance. Maybe now they'll finally start doing it."
  },
  {
   "id": "TS-017-P3-024",
@@ -75026,7 +75080,8 @@
   "correct": "A",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "W-Am Have you reviewed the data from the workplace survey? You really should. It looks like most staff feel positive about the direction that the company is going in. But almost 40 percent feel like their individual contributions aren't being recognized.\nM-Cn Well, the company's certainly had other priorities. I wonder how the management team's going to respond.\nW-Am I've suggested many times that they give out awards every quarter for exceptional performance. Maybe now they'll finally start doing it."
  },
  {
   "id": "TS-017-P3-025",
@@ -75054,7 +75109,8 @@
   "correct": "C",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "W-Am Hi, Ajiola. As I mentioned on the phone, my colleague and I recently started a clothing company and are hoping your branding firm can help us promote our line of athletic apparel. You think we should focus on advertising on social media, right?\nM-Au Right. Contrary to popular belief, television is definitely not the entire advertising landscape. Advertising on the Internet is also a great way for a company to increase its visibility.\nW-Br I heard you recommended working with an online influencer.\nM-Au Yes—Saskia Hoffman. Saskia's very knowledgeable about exercise, and lots of people use her online exercise routines. Her viewers will pay attention to what she recommends and wears."
  },
  {
   "id": "TS-017-P3-026",
@@ -75082,7 +75138,8 @@
   "correct": "D",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "W-Am Hi, Ajiola. As I mentioned on the phone, my colleague and I recently started a clothing company and are hoping your branding firm can help us promote our line of athletic apparel. You think we should focus on advertising on social media, right?\nM-Au Right. Contrary to popular belief, television is definitely not the entire advertising landscape. Advertising on the Internet is also a great way for a company to increase its visibility.\nW-Br I heard you recommended working with an online influencer.\nM-Au Yes—Saskia Hoffman. Saskia's very knowledgeable about exercise, and lots of people use her online exercise routines. Her viewers will pay attention to what she recommends and wears."
  },
  {
   "id": "TS-017-P3-027",
@@ -75110,7 +75167,8 @@
   "correct": "D",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "W-Am Hi, Ajiola. As I mentioned on the phone, my colleague and I recently started a clothing company and are hoping your branding firm can help us promote our line of athletic apparel. You think we should focus on advertising on social media, right?\nM-Au Right. Contrary to popular belief, television is definitely not the entire advertising landscape. Advertising on the Internet is also a great way for a company to increase its visibility.\nW-Br I heard you recommended working with an online influencer.\nM-Au Yes—Saskia Hoffman. Saskia's very knowledgeable about exercise, and lots of people use her online exercise routines. Her viewers will pay attention to what she recommends and wears."
  },
  {
   "id": "TS-017-P3-028",
@@ -75138,7 +75196,8 @@
   "correct": "B",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "W-Br Hi, Shinji. I wanted to ask you about the order we got from the department store chain. You know, the one that placed an order for 5,000 jigsaw puzzles?\nM-Au Yes. They want the order in a week so they can stock them before the holiday.\nW-Br A week is not a long time.\nM-Au We've had short timelines before. Anyway, our illustrators sent some new puzzle illustrations, right? I heard they're making a special edition.\nW-Br Yes, and I'm so excited! I've got the sketches right here. Let me show you."
  },
  {
   "id": "TS-017-P3-029",
@@ -75166,7 +75225,8 @@
   "correct": "D",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "W-Br Hi, Shinji. I wanted to ask you about the order we got from the department store chain. You know, the one that placed an order for 5,000 jigsaw puzzles?\nM-Au Yes. They want the order in a week so they can stock them before the holiday.\nW-Br A week is not a long time.\nM-Au We've had short timelines before. Anyway, our illustrators sent some new puzzle illustrations, right? I heard they're making a special edition.\nW-Br Yes, and I'm so excited! I've got the sketches right here. Let me show you."
  },
  {
   "id": "TS-017-P3-030",
@@ -75194,7 +75254,8 @@
   "correct": "C",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "W-Br Hi, Shinji. I wanted to ask you about the order we got from the department store chain. You know, the one that placed an order for 5,000 jigsaw puzzles?\nM-Au Yes. They want the order in a week so they can stock them before the holiday.\nW-Br A week is not a long time.\nM-Au We've had short timelines before. Anyway, our illustrators sent some new puzzle illustrations, right? I heard they're making a special edition.\nW-Br Yes, and I'm so excited! I've got the sketches right here. Let me show you."
  },
  {
   "id": "TS-017-P3-031",
@@ -75224,7 +75285,8 @@
   "difficulty": "medium",
   "topic": null,
   "passageText": "Axiom Bank\nBilling Statement\nName: Lola Rossi\nMay 3 $203.00\nMay 15 $350.00\nMay 18 $75.50\nMay 29 $83.15",
-  "passageTitle": "Axiom Bank Billing Statement"
+  "passageTitle": "Axiom Bank Billing Statement",
+  "script": "M-Au Hi, Ms. Rossi. I understand you're concerned about a charge that appears on the statement for your business account.\nW-Am Yes, I have a question about the charge on May 3. I don't remember purchasing anything for that amount.\nM-Au Let me review your statement now. Hmm. It looks like that purchase was made abroad. So an international transaction fee was added to the purchase amount.\nW-Am Oh, yes—I was out of the country at that time. Thanks for clarifying. Can you provide me with a list of all the bank fees for transactions made abroad?\nM-Au Yes, of course. Here's a document that lists all the information."
  },
  {
   "id": "TS-017-P3-032",
@@ -75255,7 +75317,8 @@
   "topic": null,
   "passageText": "Axiom Bank\nBilling Statement\nName: Lola Rossi\nMay 3 $203.00\nMay 15 $350.00\nMay 18 $75.50\nMay 29 $83.15",
   "passageTitle": "Axiom Bank Billing Statement",
-  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1794489264/toeic/images/t49xmicz55n0zb1gwkhs.png"
+  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1794489264/toeic/images/t49xmicz55n0zb1gwkhs.png",
+  "script": "M-Au Hi, Ms. Rossi. I understand you're concerned about a charge that appears on the statement for your business account.\nW-Am Yes, I have a question about the charge on May 3. I don't remember purchasing anything for that amount.\nM-Au Let me review your statement now. Hmm. It looks like that purchase was made abroad. So an international transaction fee was added to the purchase amount.\nW-Am Oh, yes—I was out of the country at that time. Thanks for clarifying. Can you provide me with a list of all the bank fees for transactions made abroad?\nM-Au Yes, of course. Here's a document that lists all the information."
  },
  {
   "id": "TS-017-P3-033",
@@ -75285,7 +75348,8 @@
   "difficulty": "medium",
   "topic": null,
   "passageText": "Axiom Bank\nBilling Statement\nName: Lola Rossi\nMay 3 $203.00\nMay 15 $350.00\nMay 18 $75.50\nMay 29 $83.15",
-  "passageTitle": "Axiom Bank Billing Statement"
+  "passageTitle": "Axiom Bank Billing Statement",
+  "script": "M-Au Hi, Ms. Rossi. I understand you're concerned about a charge that appears on the statement for your business account.\nW-Am Yes, I have a question about the charge on May 3. I don't remember purchasing anything for that amount.\nM-Au Let me review your statement now. Hmm. It looks like that purchase was made abroad. So an international transaction fee was added to the purchase amount.\nW-Am Oh, yes—I was out of the country at that time. Thanks for clarifying. Can you provide me with a list of all the bank fees for transactions made abroad?\nM-Au Yes, of course. Here's a document that lists all the information."
  },
  {
   "id": "TS-017-P3-034",
@@ -75314,7 +75378,8 @@
   "explanation": "",
   "difficulty": "medium",
   "topic": null,
-  "passageText": "Seating map: Stage at top; two seating blocks; Exit on left and right; Ticket Booth (location 3) and Café (location 4) at bottom."
+  "passageText": "Seating map: Stage at top; two seating blocks; Exit on left and right; Ticket Booth (location 3) and Café (location 4) at bottom.",
+  "script": "M-Cn Magali, were you able to reserve the performing arts center for the piano concert?\nW-Am Yes. I booked their main auditorium for that day. They're sending me the contract.\nM-Cn Thanks for doing that.\nW-Am No problem. Hopefully, it'll be as successful as last year.\nM-Cn We sold 2,000 tickets last year, but we had three celebrity performers. I'm worried we won't sell as many tickets this year.\nW-Am Well, Xinyu Gu is a very popular pianist. And she's staying after the concert to sign autographs. Which reminds me, where should we set up the table for that?\nM-Cn Good question. Hmm. The café should be closed by then. Let's set it up next to the café."
  },
  {
   "id": "TS-017-P3-035",
@@ -75343,7 +75408,8 @@
   "explanation": "",
   "difficulty": "medium",
   "topic": null,
-  "passageText": "Stage\nNatural pest remedies\nDrought-tolerant plants\nExit\nTicket Booth"
+  "passageText": "Stage\nNatural pest remedies\nDrought-tolerant plants\nExit\nTicket Booth",
+  "script": "M-Cn Magali, were you able to reserve the performing arts center for the piano concert?\nW-Am Yes. I booked their main auditorium for that day. They're sending me the contract.\nM-Cn Thanks for doing that.\nW-Am No problem. Hopefully, it'll be as successful as last year.\nM-Cn We sold 2,000 tickets last year, but we had three celebrity performers. I'm worried we won't sell as many tickets this year.\nW-Am Well, Xinyu Gu is a very popular pianist. And she's staying after the concert to sign autographs. Which reminds me, where should we set up the table for that?\nM-Cn Good question. Hmm. The café should be closed by then. Let's set it up next to the café."
  },
  {
   "id": "TS-017-P3-036",
@@ -75373,7 +75439,8 @@
   "difficulty": "medium",
   "topic": null,
   "passageText": "Stage\nNatural pest remedies\nDrought-tolerant plants\nExit\nTicket Booth",
-  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1794489265/toeic/images/fzfkmpqmlecdrjvita33.png"
+  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1794489265/toeic/images/fzfkmpqmlecdrjvita33.png",
+  "script": "M-Cn Magali, were you able to reserve the performing arts center for the piano concert?\nW-Am Yes. I booked their main auditorium for that day. They're sending me the contract.\nM-Cn Thanks for doing that.\nW-Am No problem. Hopefully, it'll be as successful as last year.\nM-Cn We sold 2,000 tickets last year, but we had three celebrity performers. I'm worried we won't sell as many tickets this year.\nW-Am Well, Xinyu Gu is a very popular pianist. And she's staying after the concert to sign autographs. Which reminds me, where should we set up the table for that?\nM-Cn Good question. Hmm. The café should be closed by then. Let's set it up next to the café."
  },
  {
   "id": "TS-017-P3-037",
@@ -75402,7 +75469,8 @@
   "explanation": "",
   "difficulty": "medium",
   "topic": null,
-  "passageText": "May — Growing roses\nJune — Natural pest remedies\nJuly — Composting\nAugust — Drought-tolerant plants"
+  "passageText": "May — Growing roses\nJune — Natural pest remedies\nJuly — Composting\nAugust — Drought-tolerant plants",
+  "script": "M-Au Welcome to the garden center. Can I help you?\nW-Br Hi. I've started growing rose bushes, and I've heard they require special care. Are there any products you can recommend?\nM-Au Yes! But first, I'd like to show you a great resource on our Web site. Have you seen our blog?\nW-Br No, I haven't.\nM-Au We have monthly posts on many gardening topics, and there's a recent one about growing roses.\nW-Br I'll check it out! Thanks so much.\nM-Au You're welcome. Now—let me show you our fertilizers. They're in aisle six."
  },
  {
   "id": "TS-017-P3-038",
@@ -75432,7 +75500,8 @@
   "difficulty": "medium",
   "topic": null,
   "passageText": "Natural pest remedies\nDrought-tolerant plants\nMay's post\nune's pos\nJuly's post\nAugust's post",
-  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1794489266/toeic/images/uphmekj0j7j0yn4f7g20.png"
+  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1794489266/toeic/images/uphmekj0j7j0yn4f7g20.png",
+  "script": "M-Au Welcome to the garden center. Can I help you?\nW-Br Hi. I've started growing rose bushes, and I've heard they require special care. Are there any products you can recommend?\nM-Au Yes! But first, I'd like to show you a great resource on our Web site. Have you seen our blog?\nW-Br No, I haven't.\nM-Au We have monthly posts on many gardening topics, and there's a recent one about growing roses.\nW-Br I'll check it out! Thanks so much.\nM-Au You're welcome. Now—let me show you our fertilizers. They're in aisle six."
  },
  {
   "id": "TS-017-P3-039",
@@ -75461,7 +75530,8 @@
   "explanation": "",
   "difficulty": "medium",
   "topic": null,
-  "passageText": "Natural pest remedies\nDrought-tolerant plants\nMay's post\nune's pos\nJuly's post\nAugust's post"
+  "passageText": "Natural pest remedies\nDrought-tolerant plants\nMay's post\nune's pos\nJuly's post\nAugust's post",
+  "script": "M-Au Welcome to the garden center. Can I help you?\nW-Br Hi. I've started growing rose bushes, and I've heard they require special care. Are there any products you can recommend?\nM-Au Yes! But first, I'd like to show you a great resource on our Web site. Have you seen our blog?\nW-Br No, I haven't.\nM-Au We have monthly posts on many gardening topics, and there's a recent one about growing roses.\nW-Br I'll check it out! Thanks so much.\nM-Au You're welcome. Now—let me show you our fertilizers. They're in aisle six."
  },
  {
   "id": "TS-017-P4-001",
@@ -75489,7 +75559,8 @@
   "correct": "B",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "W-Br Attention, Casella Transit customers. Maintenance work on the red and yellow lines will begin next week. You can expect some disruptions to regular service, so please plan ahead. Use the latest version of our mobile phone application for real-time updates. You can receive notifications regarding delays if your train is impacted. Want to save on commuter rides? Purchase your e-ticket through the mobile app as well. Printing a ticket at a kiosk is now subject to additional fees."
  },
  {
   "id": "TS-017-P4-002",
@@ -75517,7 +75588,8 @@
   "correct": "D",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "W-Br Attention, Casella Transit customers. Maintenance work on the red and yellow lines will begin next week. You can expect some disruptions to regular service, so please plan ahead. Use the latest version of our mobile phone application for real-time updates. You can receive notifications regarding delays if your train is impacted. Want to save on commuter rides? Purchase your e-ticket through the mobile app as well. Printing a ticket at a kiosk is now subject to additional fees."
  },
  {
   "id": "TS-017-P4-003",
@@ -75545,7 +75617,8 @@
   "correct": "A",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "W-Br Attention, Casella Transit customers. Maintenance work on the red and yellow lines will begin next week. You can expect some disruptions to regular service, so please plan ahead. Use the latest version of our mobile phone application for real-time updates. You can receive notifications regarding delays if your train is impacted. Want to save on commuter rides? Purchase your e-ticket through the mobile app as well. Printing a ticket at a kiosk is now subject to additional fees."
  },
  {
   "id": "TS-017-P4-004",
@@ -75573,7 +75646,8 @@
   "correct": "A",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "W-Am Good morning, Glenman House Living Museum staff. Recently, researchers discovered the original plans for the house's gardens from the eighteenth century. So, we're going to restore the gardens based on those plans! Even though we have the original designs, making an authentic re-creation won't be an easy task. We don't know what specific varieties of plants were grown back then. That's why we're so lucky to have Vivek Hazarika consulting on this project. As a gardener who has managed the grounds of many historic estates, he has extensive expertise in what would have been planted at the time."
  },
  {
   "id": "TS-017-P4-005",
@@ -75601,7 +75675,8 @@
   "correct": "D",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "W-Am Good morning, Glenman House Living Museum staff. Recently, researchers discovered the original plans for the house's gardens from the eighteenth century. So, we're going to restore the gardens based on those plans! Even though we have the original designs, making an authentic re-creation won't be an easy task. We don't know what specific varieties of plants were grown back then. That's why we're so lucky to have Vivek Hazarika consulting on this project. As a gardener who has managed the grounds of many historic estates, he has extensive expertise in what would have been planted at the time."
  },
  {
   "id": "TS-017-P4-006",
@@ -75629,7 +75704,8 @@
   "correct": "B",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "W-Am Good morning, Glenman House Living Museum staff. Recently, researchers discovered the original plans for the house's gardens from the eighteenth century. So, we're going to restore the gardens based on those plans! Even though we have the original designs, making an authentic re-creation won't be an easy task. We don't know what specific varieties of plants were grown back then. That's why we're so lucky to have Vivek Hazarika consulting on this project. As a gardener who has managed the grounds of many historic estates, he has extensive expertise in what would have been planted at the time."
  },
  {
   "id": "TS-017-P4-007",
@@ -75657,7 +75733,8 @@
   "correct": "D",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "M-Cn Welcome, new sales representatives, to today's session on cold calling, a sales technique where we call potential clients who haven't heard of us yet. Toward the end of the session you'll each be given a list of prospective parties to call. Now, the people you're contacting are busy and may not be receptive. Your job's to persuade them that what you have to say is worth their while. Be friendly and avoid using scripts. Now we'll listen to some cold call recordings to learn what works and what doesn't."
  },
  {
   "id": "TS-017-P4-008",
@@ -75685,7 +75762,8 @@
   "correct": "A",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "M-Cn Welcome, new sales representatives, to today's session on cold calling, a sales technique where we call potential clients who haven't heard of us yet. Toward the end of the session you'll each be given a list of prospective parties to call. Now, the people you're contacting are busy and may not be receptive. Your job's to persuade them that what you have to say is worth their while. Be friendly and avoid using scripts. Now we'll listen to some cold call recordings to learn what works and what doesn't."
  },
  {
   "id": "TS-017-P4-009",
@@ -75713,7 +75791,8 @@
   "correct": "B",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "M-Cn Welcome, new sales representatives, to today's session on cold calling, a sales technique where we call potential clients who haven't heard of us yet. Toward the end of the session you'll each be given a list of prospective parties to call. Now, the people you're contacting are busy and may not be receptive. Your job's to persuade them that what you have to say is worth their while. Be friendly and avoid using scripts. Now we'll listen to some cold call recordings to learn what works and what doesn't."
  },
  {
   "id": "TS-017-P4-010",
@@ -75741,7 +75820,8 @@
   "correct": "C",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "M-Au Ms. Stewart, this is Rodrigo Gomez, president of Gomez and Sons. I want to apologize personally for the problems your restaurant experienced using our patio umbrellas. At our company, we pride ourselves on doing everything in-house, from graphic design to production. This gives us greater control over the quality of our products. But we do use outside suppliers for parts. Apparently, we received some inferior metal components. We will send you a replacement set of umbrellas at no cost today, constructed with new metal parts."
  },
  {
   "id": "TS-017-P4-011",
@@ -75769,7 +75849,8 @@
   "correct": "C",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "M-Au Ms. Stewart, this is Rodrigo Gomez, president of Gomez and Sons. I want to apologize personally for the problems your restaurant experienced using our patio umbrellas. At our company, we pride ourselves on doing everything in-house, from graphic design to production. This gives us greater control over the quality of our products. But we do use outside suppliers for parts. Apparently, we received some inferior metal components. We will send you a replacement set of umbrellas at no cost today, constructed with new metal parts."
  },
  {
   "id": "TS-017-P4-012",
@@ -75797,7 +75878,8 @@
   "correct": "B",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "M-Au Ms. Stewart, this is Rodrigo Gomez, president of Gomez and Sons. I want to apologize personally for the problems your restaurant experienced using our patio umbrellas. At our company, we pride ourselves on doing everything in-house, from graphic design to production. This gives us greater control over the quality of our products. But we do use outside suppliers for parts. Apparently, we received some inferior metal components. We will send you a replacement set of umbrellas at no cost today, constructed with new metal parts."
  },
  {
   "id": "TS-017-P4-013",
@@ -75825,7 +75907,8 @@
   "correct": "D",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "W-Br Temp-Time Work Solutions has hundreds of qualified, temporary workers available to meet any of your staffing needs. Please call us to help your business fill open positions. We are the largest temp agency in the region, with branch offices in six locations. Let Temp-Time help you find the right person to complete just about any job! Call us at 555-0145 and mention this ad to get a twenty percent discount off our fee."
  },
  {
   "id": "TS-017-P4-014",
@@ -75853,7 +75936,8 @@
   "correct": "A",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "W-Br Temp-Time Work Solutions has hundreds of qualified, temporary workers available to meet any of your staffing needs. Please call us to help your business fill open positions. We are the largest temp agency in the region, with branch offices in six locations. Let Temp-Time help you find the right person to complete just about any job! Call us at 555-0145 and mention this ad to get a twenty percent discount off our fee."
  },
  {
   "id": "TS-017-P4-015",
@@ -75881,7 +75965,8 @@
   "correct": "A",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "W-Br Temp-Time Work Solutions has hundreds of qualified, temporary workers available to meet any of your staffing needs. Please call us to help your business fill open positions. We are the largest temp agency in the region, with branch offices in six locations. Let Temp-Time help you find the right person to complete just about any job! Call us at 555-0145 and mention this ad to get a twenty percent discount off our fee."
  },
  {
   "id": "TS-017-P4-016",
@@ -75909,7 +75994,8 @@
   "correct": "C",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "M-Au I've just received details about this year's hospitality conference. It looks like it'll be particularly informative this year. It'll be held at the end of the month. Now, I know I've set your project due dates for the end of the month as well, but this is an important opportunity. The conference will feature an expo of vendors who serve hotel chains, which could be useful given that we'll be opening hotels in two new cities next year! Speaking of which, Thilo visited both of those construction sites last week and is now going to give us a progress report."
  },
  {
   "id": "TS-017-P4-017",
@@ -75937,7 +76023,8 @@
   "correct": "B",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "M-Au I've just received details about this year's hospitality conference. It looks like it'll be particularly informative this year. It'll be held at the end of the month. Now, I know I've set your project due dates for the end of the month as well, but this is an important opportunity. The conference will feature an expo of vendors who serve hotel chains, which could be useful given that we'll be opening hotels in two new cities next year! Speaking of which, Thilo visited both of those construction sites last week and is now going to give us a progress report."
  },
  {
   "id": "TS-017-P4-018",
@@ -75965,7 +76052,8 @@
   "correct": "B",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "M-Au I've just received details about this year's hospitality conference. It looks like it'll be particularly informative this year. It'll be held at the end of the month. Now, I know I've set your project due dates for the end of the month as well, but this is an important opportunity. The conference will feature an expo of vendors who serve hotel chains, which could be useful given that we'll be opening hotels in two new cities next year! Speaking of which, Thilo visited both of those construction sites last week and is now going to give us a progress report."
  },
  {
   "id": "TS-017-P4-019",
@@ -75993,7 +76081,8 @@
   "correct": "D",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "W-Am Welcome to the annual Soundtrack Music Awards show. This year, we're streaming this event live over the Internet for the very first time! Tonight's honoree, Olga Alabi, founded the I-Beat music label in 1996. She has worked tirelessly to bring original soundtrack music to film audiences around the world. Over the years, she has been responsible for discovering and developing some of today's leading composers. In fact, after Ms. Alabi receives her award, some of her most famous clients will perform for us."
  },
  {
   "id": "TS-017-P4-020",
@@ -76021,7 +76110,8 @@
   "correct": "C",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "W-Am Welcome to the annual Soundtrack Music Awards show. This year, we're streaming this event live over the Internet for the very first time! Tonight's honoree, Olga Alabi, founded the I-Beat music label in 1996. She has worked tirelessly to bring original soundtrack music to film audiences around the world. Over the years, she has been responsible for discovering and developing some of today's leading composers. In fact, after Ms. Alabi receives her award, some of her most famous clients will perform for us."
  },
  {
   "id": "TS-017-P4-021",
@@ -76049,7 +76139,8 @@
   "correct": "C",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "W-Am Welcome to the annual Soundtrack Music Awards show. This year, we're streaming this event live over the Internet for the very first time! Tonight's honoree, Olga Alabi, founded the I-Beat music label in 1996. She has worked tirelessly to bring original soundtrack music to film audiences around the world. Over the years, she has been responsible for discovering and developing some of today's leading composers. In fact, after Ms. Alabi receives her award, some of her most famous clients will perform for us."
  },
  {
   "id": "TS-017-P4-022",
@@ -76077,7 +76168,8 @@
   "correct": "A",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "M-Cn OK, team, let's discuss our first-quarter sales figures. Unfortunately, retail sales of our smartwatches and other products have continued to fall. Our president has proposed expanding the product line to include a virtual reality headset. And those have been popular lately. You can expect a lot more information at a future meeting. Next on the agenda, Raya will be demonstrating the new software we'll be using to track consumer purchasing trends."
  },
  {
   "id": "TS-017-P4-023",
@@ -76105,7 +76197,8 @@
   "correct": "C",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "M-Cn OK, team, let's discuss our first-quarter sales figures. Unfortunately, retail sales of our smartwatches and other products have continued to fall. Our president has proposed expanding the product line to include a virtual reality headset. And those have been popular lately. You can expect a lot more information at a future meeting. Next on the agenda, Raya will be demonstrating the new software we'll be using to track consumer purchasing trends."
  },
  {
   "id": "TS-017-P4-024",
@@ -76133,7 +76226,8 @@
   "correct": "D",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "M-Cn OK, team, let's discuss our first-quarter sales figures. Unfortunately, retail sales of our smartwatches and other products have continued to fall. Our president has proposed expanding the product line to include a virtual reality headset. And those have been popular lately. You can expect a lot more information at a future meeting. Next on the agenda, Raya will be demonstrating the new software we'll be using to track consumer purchasing trends."
  },
  {
   "id": "TS-017-P4-025",
@@ -76162,7 +76256,8 @@
   "explanation": "",
   "difficulty": "medium",
   "topic": null,
-  "passageText": "Monday 18°C partly cloudy\nTuesday 24°C sunny\nWednesday 21°C rainy\nThursday 22°C sunny"
+  "passageText": "Monday 18°C partly cloudy\nTuesday 24°C sunny\nWednesday 21°C rainy\nThursday 22°C sunny",
+  "script": "M-Au Please follow me, and we'll begin today's tour. Now, I know not everyone who takes this all-access tour is a football fan. Many of our visitors are just curious about how a modern sports facility of this size operates. Well, you'll get to see that and much more. And fortunately for us, today's forecast shows a mix of sun and clouds, with no rain. That's just the right combination for spending some time outside on the field comfortably. Also, as a heads-up, a shuttle bus will meet us at the end of the tour to bring us all back to the parking lot."
  },
  {
   "id": "TS-017-P4-026",
@@ -76191,7 +76286,8 @@
   "explanation": "",
   "difficulty": "medium",
   "topic": null,
-  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1794489267/toeic/images/hhm9nswnin0bhcei0p59.png"
+  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1794489267/toeic/images/hhm9nswnin0bhcei0p59.png",
+  "script": "M-Au Please follow me, and we'll begin today's tour. Now, I know not everyone who takes this all-access tour is a football fan. Many of our visitors are just curious about how a modern sports facility of this size operates. Well, you'll get to see that and much more. And fortunately for us, today's forecast shows a mix of sun and clouds, with no rain. That's just the right combination for spending some time outside on the field comfortably. Also, as a heads-up, a shuttle bus will meet us at the end of the tour to bring us all back to the parking lot."
  },
  {
   "id": "TS-017-P4-027",
@@ -76219,7 +76315,8 @@
   "correct": "D",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "M-Au Please follow me, and we'll begin today's tour. Now, I know not everyone who takes this all-access tour is a football fan. Many of our visitors are just curious about how a modern sports facility of this size operates. Well, you'll get to see that and much more. And fortunately for us, today's forecast shows a mix of sun and clouds, with no rain. That's just the right combination for spending some time outside on the field comfortably. Also, as a heads-up, a shuttle bus will meet us at the end of the tour to bring us all back to the parking lot."
  },
  {
   "id": "TS-017-P4-028",
@@ -76248,7 +76345,8 @@
   "explanation": "",
   "difficulty": "medium",
   "topic": null,
-  "passageText": "Name — Assignment\nJi-Soo — Organizing the food-serving station\nAmanda — Hanging decorations\nSandrine — Creating flower arrangements\nMurat — Setting up tables and chairs"
+  "passageText": "Name — Assignment\nJi-Soo — Organizing the food-serving station\nAmanda — Hanging decorations\nSandrine — Creating flower arrangements\nMurat — Setting up tables and chairs",
+  "script": "W-Br As you all know, we're hosting a large event tonight. It's a dinner party to celebrate the retirement of a longtime employee of Jalton Incorporated. The chefs are already prepping dinner, and I need you all to set up the ballroom. Here's the assignment list. There's just one change. Amanda couldn't make it, so Kota's covering for her and will take Amanda's assignment. Now, I have a meeting with a potential client at noon, but otherwise, I'll be available all day if anything comes up."
  },
  {
   "id": "TS-017-P4-029",
@@ -76277,7 +76375,8 @@
   "explanation": "",
   "difficulty": "medium",
   "topic": null,
-  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1794489268/toeic/images/fwky9jjsjbtgk5m7spxc.png"
+  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1794489268/toeic/images/fwky9jjsjbtgk5m7spxc.png",
+  "script": "W-Br As you all know, we're hosting a large event tonight. It's a dinner party to celebrate the retirement of a longtime employee of Jalton Incorporated. The chefs are already prepping dinner, and I need you all to set up the ballroom. Here's the assignment list. There's just one change. Amanda couldn't make it, so Kota's covering for her and will take Amanda's assignment. Now, I have a meeting with a potential client at noon, but otherwise, I'll be available all day if anything comes up."
  },
  {
   "id": "TS-017-P4-030",
@@ -76305,7 +76404,8 @@
   "correct": "D",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "W-Br As you all know, we're hosting a large event tonight. It's a dinner party to celebrate the retirement of a longtime employee of Jalton Incorporated. The chefs are already prepping dinner, and I need you all to set up the ballroom. Here's the assignment list. There's just one change. Amanda couldn't make it, so Kota's covering for her and will take Amanda's assignment. Now, I have a meeting with a potential client at noon, but otherwise, I'll be available all day if anything comes up."
  },
  {
   "id": "TS-017-P5-001",
@@ -79274,7 +79374,8 @@
   "explanation": "",
   "difficulty": "medium",
   "topic": null,
-  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1794491583/toeic/images/pk1ia3ufzra9xm6cydkn.png"
+  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1794491583/toeic/images/pk1ia3ufzra9xm6cydkn.png",
+  "script": "(A) She's pushing a large container down a hallway.\n(B) She's looking at information on a laptop screen.\n(C) She's sorting through paper files.\n(D) She's placing a hat on top of a file cabinet."
  },
  {
   "id": "TS-018-P1-002",
@@ -79303,7 +79404,8 @@
   "explanation": "",
   "difficulty": "medium",
   "topic": null,
-  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1794491585/toeic/images/yjlcqrmbb0v6d2bmyj44.png"
+  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1794491585/toeic/images/yjlcqrmbb0v6d2bmyj44.png",
+  "script": "(A) A worker is painting lines on the floor.\n(B) A worker is using a machine to move some boxes.\n(C) A worker is sealing some packages.\n(D) A worker is repairing a motor."
  },
  {
   "id": "TS-018-P1-003",
@@ -79332,7 +79434,8 @@
   "explanation": "",
   "difficulty": "medium",
   "topic": null,
-  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1794491586/toeic/images/yms6o5outehbjfrpdclk.png"
+  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1794491586/toeic/images/yms6o5outehbjfrpdclk.png",
+  "script": "(A) There are beverages available inside a tent.\n(B) There are some people riding in an automobile.\n(C) The man is reaching for a water bottle.\n(D) The woman is moving some furniture."
  },
  {
   "id": "TS-018-P1-004",
@@ -79361,7 +79464,8 @@
   "explanation": "",
   "difficulty": "medium",
   "topic": null,
-  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1794491588/toeic/images/cgboeri5vxypa9lcosog.png"
+  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1794491588/toeic/images/cgboeri5vxypa9lcosog.png",
+  "script": "(A) The door of a clothing store has been propped open.\n(B) Customers are waiting to enter a clothing store.\n(C) One of the customers is trying on a jacket.\n(D) Clothing is displayed outside on racks."
  },
  {
   "id": "TS-018-P1-005",
@@ -79390,7 +79494,8 @@
   "explanation": "",
   "difficulty": "medium",
   "topic": null,
-  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1794491590/toeic/images/ujlfz7nizcjexp8phov0.png"
+  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1794491590/toeic/images/ujlfz7nizcjexp8phov0.png",
+  "script": "(A) One of the men is lowering some window shades.\n(B) One of the men is writing on a poster board.\n(C) One of the women is putting on a sweater.\n(D) One of the women is reading from a notebook."
  },
  {
   "id": "TS-018-P1-006",
@@ -79419,7 +79524,8 @@
   "explanation": "",
   "difficulty": "medium",
   "topic": null,
-  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1794491591/toeic/images/cpoyngzivz12dkfxuuqd.png"
+  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1794491591/toeic/images/cpoyngzivz12dkfxuuqd.png",
+  "script": "(A) One of the cars is stopped at a stop sign.\n(B) Some tires are stacked against a building.\n(C) Some vehicles are being washed.\n(D) A motorcycle is going through a gate."
  },
  {
   "id": "TS-018-P2-001",
@@ -79443,7 +79549,8 @@
   "correct": "B",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "Where did you put the invoice from Stanson Incorporated?\n(A) No, not yet.\n(B) On your desk.\n(C) The post office is crowded today."
  },
  {
   "id": "TS-018-P2-002",
@@ -79467,7 +79574,8 @@
   "correct": "B",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "Is the inspector coming this afternoon or tomorrow morning?\n(A) The exterior light isn't working.\n(B) He'll be here tomorrow.\n(C) I'll take the next right turn."
  },
  {
   "id": "TS-018-P2-003",
@@ -79491,7 +79599,8 @@
   "correct": "B",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "What's the total cost to remodel the office lobby?\n(A) The view from this window is great.\n(B) Over 50,000 dollars.\n(C) No, a sofa and table."
  },
  {
   "id": "TS-018-P2-004",
@@ -79515,7 +79624,8 @@
   "correct": "C",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "Are you getting the same type of desk or a different one?\n(A) It's conveniently located.\n(B) I can pick it up for you.\n(C) The same type."
  },
  {
   "id": "TS-018-P2-005",
@@ -79539,7 +79649,8 @@
   "correct": "B",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "We're taking the clients to the theater this evening.\n(A) He already ate.\n(B) I'll reserve a taxi.\n(C) From Australia."
  },
  {
   "id": "TS-018-P2-006",
@@ -79563,7 +79674,8 @@
   "correct": "C",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "When is your budget report due?\n(A) It was too expensive.\n(B) I don't need one.\n(C) By Tuesday at the latest."
  },
  {
   "id": "TS-018-P2-007",
@@ -79587,7 +79699,8 @@
   "correct": "C",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "Who can I talk to about getting a membership at this fitness center?\n(A) A monthly bill.\n(B) Some new workout equipment.\n(C) I can help you with that."
  },
  {
   "id": "TS-018-P2-008",
@@ -79611,7 +79724,8 @@
   "correct": "B",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "Are you planning to buy a house in the city?\n(A) A housecleaning company.\n(B) I don't want to move.\n(C) I'll be waiting at the post office."
  },
  {
   "id": "TS-018-P2-009",
@@ -79635,7 +79749,8 @@
   "correct": "B",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "How did you decide on a venue for the fund-raising event?\n(A) A small contribution.\n(B) I got a recommendation from a friend.\n(C) To buy books for the library."
  },
  {
   "id": "TS-018-P2-010",
@@ -79659,7 +79774,8 @@
   "correct": "C",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "Could you help Ms. Ishida update the expense reports?\n(A) It's an electric vehicle.\n(B) This restaurant is expensive.\n(C) I'll have time after my meeting."
  },
  {
   "id": "TS-018-P2-011",
@@ -79683,7 +79799,8 @@
   "correct": "C",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "The sales representatives really appreciated the training we led.\n(A) The new transportation center nearby.\n(B) No, but there is a manual online.\n(C) Yes, they seemed to find it helpful."
  },
  {
   "id": "TS-018-P2-012",
@@ -79707,7 +79824,8 @@
   "correct": "A",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "Do you know who was promoted to senior director?\n(A) It hasn't been announced yet.\n(B) I received my promotional gift yesterday.\n(C) I've seen that film."
  },
  {
   "id": "TS-018-P2-013",
@@ -79731,7 +79849,8 @@
   "correct": "B",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "Isn't the registration deadline tomorrow?\n(A) Here's a map that you can use.\n(B) No, it's next week.\n(C) My office is on the ninth floor."
  },
  {
   "id": "TS-018-P2-014",
@@ -79755,7 +79874,8 @@
   "correct": "B",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "Would you like some help installing that new software?\n(A) No, I'm sure we sent it out yesterday.\n(B) Thanks, but I know how to do it.\n(C) He can type very fast."
  },
  {
   "id": "TS-018-P2-015",
@@ -79779,7 +79899,8 @@
   "correct": "C",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "Our factory makes the best cookies in the city.\n(A) A cup of sugar.\n(B) He worked an afternoon shift.\n(C) Aren't they delicious?"
  },
  {
   "id": "TS-018-P2-016",
@@ -79803,7 +79924,8 @@
   "correct": "C",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "The fruit market is still selling mangoes, isn't it?\n(A) No thanks—I don't need anything.\n(B) There's a waiting area in the lobby.\n(C) Yes, I bought some there yesterday."
  },
  {
   "id": "TS-018-P2-017",
@@ -79827,7 +79949,8 @@
   "correct": "C",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "Why are you staying in the office for lunch?\n(A) No, they weren't.\n(B) Just a salad and soup, please.\n(C) Because it is raining."
  },
  {
   "id": "TS-018-P2-018",
@@ -79851,7 +79974,8 @@
   "correct": "C",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "How did the company basketball team play last night?\n(A) Sure, I'll have a few.\n(B) How can I sign up?\n(C) The game was canceled."
  },
  {
   "id": "TS-018-P2-019",
@@ -79875,7 +79999,8 @@
   "correct": "B",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "Isn't our department's quarterly report supposed to be sent out today?\n(A) No, he drinks coffee.\n(B) There's a lot of information to include.\n(C) Some office supplies."
  },
  {
   "id": "TS-018-P2-020",
@@ -79899,7 +80024,8 @@
   "correct": "B",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "Would you like a copy of the article I mentioned?\n(A) No, I'm not.\n(B) Yes, I'd appreciate that.\n(C) A Thursday morning appointment."
  },
  {
   "id": "TS-018-P2-021",
@@ -79923,7 +80049,8 @@
   "correct": "A",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "Did you decide on the design for the new logo?\n(A) There are so many good options.\n(B) Please adjust that sign by the door.\n(C) Maybe he'll arrive today."
  },
  {
   "id": "TS-018-P2-022",
@@ -79947,7 +80074,8 @@
   "correct": "C",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "Our bookstore is having a sale today, isn't it?\n(A) Sure, you can use my printer.\n(B) I really enjoyed that book.\n(C) It's only a small discount."
  },
  {
   "id": "TS-018-P2-023",
@@ -79971,7 +80099,8 @@
   "correct": "C",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "Why haven't the painters arrived yet?\n(A) The keys are in the desk drawer.\n(B) No, that's all right.\n(C) I heard that traffic is heavy this morning."
  },
  {
   "id": "TS-018-P2-024",
@@ -79995,7 +80124,8 @@
   "correct": "B",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "Should I bring some flowers or some food to the party?\n(A) He's right down the hall.\n(B) Don't you live next to a florist's shop?\n(C) A few more hours."
  },
  {
   "id": "TS-018-P2-025",
@@ -80019,7 +80149,8 @@
   "correct": "A",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "The meeting can wait until tomorrow.\n(A) I'll make sure the room is set up.\n(B) Did you bring an umbrella?\n(C) No, he wasn't."
  },
  {
   "id": "TS-018-P3-001",
@@ -80047,7 +80178,8 @@
   "correct": "D",
   "explanation": "Người phụ nữ yêu cầu người đàn ông thực hiện photocopy tài liệu.",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "W-Am Hello, Tariq. Could you do me a favor?\nM-Cn Sure—what is it?\nW-Am I'm meeting with the Gerhard Group at ten A.M. for the product pitch, and I need copies of your market analysis report made for each representative.\nM-Cn Aren't you at the office right now?\nW-Am Actually, I came in early today, but I couldn't get the copy machine to work.\nM-Cn Seriously? We bought it last month!\nW-Am I'm afraid so.\nM-Cn I just got off the train. I'll stop at Business Express on McAllister Street and take care of it on my way to the office."
  },
  {
   "id": "TS-018-P3-002",
@@ -80075,7 +80207,8 @@
   "correct": "B",
   "explanation": "Người đàn ông đề cập rằng thiết bị vừa mới được mua gần đây.",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "W-Am Hello, Tariq. Could you do me a favor?\nM-Cn Sure—what is it?\nW-Am I'm meeting with the Gerhard Group at ten A.M. for the product pitch, and I need copies of your market analysis report made for each representative.\nM-Cn Aren't you at the office right now?\nW-Am Actually, I came in early today, but I couldn't get the copy machine to work.\nM-Cn Seriously? We bought it last month!\nW-Am I'm afraid so.\nM-Cn I just got off the train. I'll stop at Business Express on McAllister Street and take care of it on my way to the office."
  },
  {
   "id": "TS-018-P3-003",
@@ -80103,7 +80236,8 @@
   "correct": "B",
   "explanation": "Dựa trên ngữ cảnh hội thoại, người đàn ông đang ở nhà ga xe lửa.",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "W-Am Hello, Tariq. Could you do me a favor?\nM-Cn Sure—what is it?\nW-Am I'm meeting with the Gerhard Group at ten A.M. for the product pitch, and I need copies of your market analysis report made for each representative.\nM-Cn Aren't you at the office right now?\nW-Am Actually, I came in early today, but I couldn't get the copy machine to work.\nM-Cn Seriously? We bought it last month!\nW-Am I'm afraid so.\nM-Cn I just got off the train. I'll stop at Business Express on McAllister Street and take care of it on my way to the office."
  },
  {
   "id": "TS-018-P3-004",
@@ -80131,7 +80265,8 @@
   "correct": "B",
   "explanation": "Người phụ nữ làm việc tại một công ty vận chuyển/chuyển nhà.",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "W-Br Delton Van Lines. How can I help you?\nM-Cn Hello. I'm the office manager at Woodsom Insurance Company. We are relocating to a new office in June and would like to book your services.\nW-Br Certainly! But before we reserve a date for the move, we'll need to come to your current location and estimate the cost of moving your furniture and equipment.\nM-Cn We have a staff meeting tomorrow morning, so no one's available to show you around then. But tomorrow afternoon works.\nW-Br Perfect! Our representative can be there at two. I'll just need to know where you're located."
  },
  {
   "id": "TS-018-P3-005",
@@ -80159,7 +80294,8 @@
   "correct": "A",
   "explanation": "Một đại diện sẽ đến để cung cấp bản báo giá/ước tính chi phí.",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "W-Br Delton Van Lines. How can I help you?\nM-Cn Hello. I'm the office manager at Woodsom Insurance Company. We are relocating to a new office in June and would like to book your services.\nW-Br Certainly! But before we reserve a date for the move, we'll need to come to your current location and estimate the cost of moving your furniture and equipment.\nM-Cn We have a staff meeting tomorrow morning, so no one's available to show you around then. But tomorrow afternoon works.\nW-Br Perfect! Our representative can be there at two. I'll just need to know where you're located."
  },
  {
   "id": "TS-018-P3-006",
@@ -80187,7 +80323,8 @@
   "correct": "C",
   "explanation": "Người đàn ông có khả năng sẽ cung cấp địa chỉ đường phố tiếp theo.",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "W-Br Delton Van Lines. How can I help you?\nM-Cn Hello. I'm the office manager at Woodsom Insurance Company. We are relocating to a new office in June and would like to book your services.\nW-Br Certainly! But before we reserve a date for the move, we'll need to come to your current location and estimate the cost of moving your furniture and equipment.\nM-Cn We have a staff meeting tomorrow morning, so no one's available to show you around then. But tomorrow afternoon works.\nW-Br Perfect! Our representative can be there at two. I'll just need to know where you're located."
  },
  {
   "id": "TS-018-P3-007",
@@ -80215,7 +80352,8 @@
   "correct": "C",
   "explanation": "Người đàn ông làm việc tại bộ phận nhân sự.",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "M-Au Doctor MacMillan, I'm calling from the human resources department. I'm in charge of your onboarding, and I wanted to confirm your start date. It's the first of April, right?\nW-Br Right. That's when I'll be joining the scientific research team. And as you probably know, I'm still finishing up a research paper with my current institution.\nM-Au Yes, the director did tell me that. Your contract includes time for you to finish up your previous commitments. I can send it to you this afternoon."
  },
  {
   "id": "TS-018-P3-008",
@@ -80243,7 +80381,8 @@
   "correct": "A",
   "explanation": "Người phụ nữ được thuê để thực hiện công việc nghiên cứu khoa học.",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "M-Au Doctor MacMillan, I'm calling from the human resources department. I'm in charge of your onboarding, and I wanted to confirm your start date. It's the first of April, right?\nW-Br Right. That's when I'll be joining the scientific research team. And as you probably know, I'm still finishing up a research paper with my current institution.\nM-Au Yes, the director did tell me that. Your contract includes time for you to finish up your previous commitments. I can send it to you this afternoon."
  },
  {
   "id": "TS-018-P3-009",
@@ -80271,7 +80410,8 @@
   "correct": "D",
   "explanation": "Người đàn ông sẽ gửi hợp đồng cho người phụ nữ vào chiều nay.",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "M-Au Doctor MacMillan, I'm calling from the human resources department. I'm in charge of your onboarding, and I wanted to confirm your start date. It's the first of April, right?\nW-Br Right. That's when I'll be joining the scientific research team. And as you probably know, I'm still finishing up a research paper with my current institution.\nM-Au Yes, the director did tell me that. Your contract includes time for you to finish up your previous commitments. I can send it to you this afternoon."
  },
  {
   "id": "TS-018-P3-010",
@@ -80299,7 +80439,8 @@
   "correct": "B",
   "explanation": "Doanh nghiệp vừa nhận được rất nhiều đơn hàng gần đây.",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "W-Br We've been getting a lot of online orders for our chocolate candies lately. I'm glad to see the increase in orders, but I'm worried about meeting the demands. Are we going to be able to fill and ship all these orders?\nM-Cn I think we should hire a few more people to work in the mornings. They could help with packaging and shipping. What do you think, Rebecca?\nW-Am I agree. I also think that we should ask if our delivery service can pick up our packages twice a day instead of just once a day—maybe every morning and afternoon. I'll call them today."
  },
  {
   "id": "TS-018-P3-011",
@@ -80327,7 +80468,8 @@
   "correct": "D",
   "explanation": "Theo người đàn ông, việc thuê thêm nhân viên sẽ giúp ích cho doanh nghiệp.",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "W-Br We've been getting a lot of online orders for our chocolate candies lately. I'm glad to see the increase in orders, but I'm worried about meeting the demands. Are we going to be able to fill and ship all these orders?\nM-Cn I think we should hire a few more people to work in the mornings. They could help with packaging and shipping. What do you think, Rebecca?\nW-Am I agree. I also think that we should ask if our delivery service can pick up our packages twice a day instead of just once a day—maybe every morning and afternoon. I'll call them today."
  },
  {
   "id": "TS-018-P3-012",
@@ -80355,7 +80497,8 @@
   "correct": "C",
   "explanation": "Rebecca nói rằng cô ấy sẽ gọi cho dịch vụ giao hàng hôm nay.",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "W-Br We've been getting a lot of online orders for our chocolate candies lately. I'm glad to see the increase in orders, but I'm worried about meeting the demands. Are we going to be able to fill and ship all these orders?\nM-Cn I think we should hire a few more people to work in the mornings. They could help with packaging and shipping. What do you think, Rebecca?\nW-Am I agree. I also think that we should ask if our delivery service can pick up our packages twice a day instead of just once a day—maybe every morning and afternoon. I'll call them today."
  },
  {
   "id": "TS-018-P3-013",
@@ -80383,7 +80526,8 @@
   "correct": "C",
   "explanation": "Các diễn giả đang thảo luận về việc sản xuất đồ nội thất.",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "W-Am I spoke to the Mancini brothers. They just shipped our leather order—the hazelnut color. But it'll take a while to arrive. We don't have enough in stock to complete the ten sofa orders that we've received the past few days.\nM-Cn What about the local leather supplier that brought us some samples last week? We could ask them whether they have enough for ten sofas.\nW-Am To be honest, I wasn't very impressed with the quality of their leather. I'd rather wait. I'll reach out to the customers about the delay."
  },
  {
   "id": "TS-018-P3-014",
@@ -80411,7 +80555,8 @@
   "correct": "A",
   "explanation": "Người đàn ông gợi ý liên lạc với một nhà cung cấp da.",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "W-Am I spoke to the Mancini brothers. They just shipped our leather order—the hazelnut color. But it'll take a while to arrive. We don't have enough in stock to complete the ten sofa orders that we've received the past few days.\nM-Cn What about the local leather supplier that brought us some samples last week? We could ask them whether they have enough for ten sofas.\nW-Am To be honest, I wasn't very impressed with the quality of their leather. I'd rather wait. I'll reach out to the customers about the delay."
  },
  {
   "id": "TS-018-P3-015",
@@ -80439,7 +80584,8 @@
   "correct": "B",
   "explanation": "Người phụ nữ phản đối thay đổi vì lo ngại về vấn đề chất lượng.",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "W-Am I spoke to the Mancini brothers. They just shipped our leather order—the hazelnut color. But it'll take a while to arrive. We don't have enough in stock to complete the ten sofa orders that we've received the past few days.\nM-Cn What about the local leather supplier that brought us some samples last week? We could ask them whether they have enough for ten sofas.\nW-Am To be honest, I wasn't very impressed with the quality of their leather. I'd rather wait. I'll reach out to the customers about the delay."
  },
  {
   "id": "TS-018-P3-016",
@@ -80467,7 +80613,8 @@
   "correct": "D",
   "explanation": "Họ gặp nhau để thảo luận về các kiến nghị/đề xuất của chuyên gia tư vấn.",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "W-Am Thanks for coming in, Marcos. I just got the results from the consulting firm we hired. They have some ideas about how we can increase sales of our denim blue jeans.\nM-Au I hope so. What does our target audience want?\nW-Am Well, they think it's time we updated our brand with new styles or colors.\nM-Au You know, it takes a lot of effort to develop and launch new styles.\nW-Am Yes. But, if we don't do it, another company will.\nM-Au You're right. I'll ask Junko to come up with some new designs for us to consider."
  },
  {
   "id": "TS-018-P3-017",
@@ -80495,7 +80642,8 @@
   "correct": "C",
   "explanation": "Câu nói này ngụ ý rằng ông ấy đang nghi ngờ về tính khả thi hoặc hiệu quả của một đề xuất mới.",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "W-Am Thanks for coming in, Marcos. I just got the results from the consulting firm we hired. They have some ideas about how we can increase sales of our denim blue jeans.\nM-Au I hope so. What does our target audience want?\nW-Am Well, they think it's time we updated our brand with new styles or colors.\nM-Au You know, it takes a lot of effort to develop and launch new styles.\nW-Am Yes. But, if we don't do it, another company will.\nM-Au You're right. I'll ask Junko to come up with some new designs for us to consider."
  },
  {
   "id": "TS-018-P3-018",
@@ -80523,7 +80671,8 @@
   "correct": "B",
   "explanation": "Junko có khả năng nhất là một nhà thiết kế thời trang.",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "W-Am Thanks for coming in, Marcos. I just got the results from the consulting firm we hired. They have some ideas about how we can increase sales of our denim blue jeans.\nM-Au I hope so. What does our target audience want?\nW-Am Well, they think it's time we updated our brand with new styles or colors.\nM-Au You know, it takes a lot of effort to develop and launch new styles.\nW-Am Yes. But, if we don't do it, another company will.\nM-Au You're right. I'll ask Junko to come up with some new designs for us to consider."
  },
  {
   "id": "TS-018-P3-019",
@@ -80551,7 +80700,8 @@
   "correct": "D",
   "explanation": "Người đàn ông bỏ lỡ cuộc họp vì đang đi nghỉ mát.",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "M-Cn Hi, Gabriela. Thanks for agreeing to give me the highlights of the budget discussion from the monthly meeting. I'm back from vacation and still catching up.\nW-Am Sure. Here's a copy of the report. Everyone on our organization's board at Tennis United agreed to the fee increase for the tennis camp for young players.\nM-Cn Good. And why do we have T-shirts listed as an expense item?\nW-Am Although the next tournament's in the fall, the T-shirts were ordered very early. That way we received half off the price, since the supplier wanted to get rid of his summer inventory."
  },
  {
   "id": "TS-018-P3-020",
@@ -80579,7 +80729,8 @@
   "correct": "A",
   "explanation": "Tổ chức của họ quảng bá cho môn Tennis.",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "M-Cn Hi, Gabriela. Thanks for agreeing to give me the highlights of the budget discussion from the monthly meeting. I'm back from vacation and still catching up.\nW-Am Sure. Here's a copy of the report. Everyone on our organization's board at Tennis United agreed to the fee increase for the tennis camp for young players.\nM-Cn Good. And why do we have T-shirts listed as an expense item?\nW-Am Although the next tournament's in the fall, the T-shirts were ordered very early. That way we received half off the price, since the supplier wanted to get rid of his summer inventory."
  },
  {
   "id": "TS-018-P3-021",
@@ -80607,7 +80758,8 @@
   "correct": "C",
   "explanation": "Áo thun được đặt sớm để được hưởng chiết khấu/giảm giá.",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "M-Cn Hi, Gabriela. Thanks for agreeing to give me the highlights of the budget discussion from the monthly meeting. I'm back from vacation and still catching up.\nW-Am Sure. Here's a copy of the report. Everyone on our organization's board at Tennis United agreed to the fee increase for the tennis camp for young players.\nM-Cn Good. And why do we have T-shirts listed as an expense item?\nW-Am Although the next tournament's in the fall, the T-shirts were ordered very early. That way we received half off the price, since the supplier wanted to get rid of his summer inventory."
  },
  {
   "id": "TS-018-P3-022",
@@ -80635,7 +80787,8 @@
   "correct": "C",
   "explanation": "Các diễn giả làm việc trong ngành xây dựng.",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "W-Am The first item on today's meeting agenda is our bid to renovate the Morrisville Bridge. Do we have an update on that yet?\nM-Au Yes—unfortunately we didn't get the contract.\nM-Cn Yes, the only explanation given was that another construction company submitted a proposal with a shorter timeline.\nW-Am So, what do we know about this competitor? Have they worked on other local projects?\nM-Au The only thing I heard was their name—CDQ Construction Company.\nW-Am Well, I'd like to know more about them. Can you two do some research before our next meeting?"
  },
  {
   "id": "TS-018-P3-023",
@@ -80663,7 +80816,8 @@
   "correct": "D",
   "explanation": "Công ty không nhận được hợp đồng vì đối thủ cạnh tranh có thể hoàn thành dự án nhanh hơn.",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "W-Am The first item on today's meeting agenda is our bid to renovate the Morrisville Bridge. Do we have an update on that yet?\nM-Au Yes—unfortunately we didn't get the contract.\nM-Cn Yes, the only explanation given was that another construction company submitted a proposal with a shorter timeline.\nW-Am So, what do we know about this competitor? Have they worked on other local projects?\nM-Au The only thing I heard was their name—CDQ Construction Company.\nW-Am Well, I'd like to know more about them. Can you two do some research before our next meeting?"
  },
  {
   "id": "TS-018-P3-024",
@@ -80691,7 +80845,8 @@
   "correct": "B",
   "explanation": "Người phụ nữ yêu cầu hai người đàn ông thực hiện một số nghiên cứu.",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "W-Am The first item on today's meeting agenda is our bid to renovate the Morrisville Bridge. Do we have an update on that yet?\nM-Au Yes—unfortunately we didn't get the contract.\nM-Cn Yes, the only explanation given was that another construction company submitted a proposal with a shorter timeline.\nW-Am So, what do we know about this competitor? Have they worked on other local projects?\nM-Au The only thing I heard was their name—CDQ Construction Company.\nW-Am Well, I'd like to know more about them. Can you two do some research before our next meeting?"
  },
  {
   "id": "TS-018-P3-025",
@@ -80719,7 +80874,8 @@
   "correct": "D",
   "explanation": "Tháng trước công ty đã thực hiện một cuộc khảo sát nhân viên.",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "W-Br Did you see that the results of last month's employee survey have been compiled? All the staff feedback is available.\nM-Au Yes, and I just finished reviewing the comments.\nW-Br You know, I noticed one recurring complaint. The size of the break room is too small. Perhaps we could enlarge the break room by having the wall taken down between it and the meeting room next door.\nM-Au Well, we do have money available in the budget.\nW-Br Then could you reach out to your contact at the construction company?\nM-Au I can't do it this afternoon, since I need to see a dentist, but I will definitely make the call."
  },
  {
   "id": "TS-018-P3-026",
@@ -80747,7 +80903,8 @@
   "correct": "C",
   "explanation": "Câu nói nhằm mục đích đồng ý với kế hoạch cải tạo/nâng cấp đã được đề xuất.",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "W-Br Did you see that the results of last month's employee survey have been compiled? All the staff feedback is available.\nM-Au Yes, and I just finished reviewing the comments.\nW-Br You know, I noticed one recurring complaint. The size of the break room is too small. Perhaps we could enlarge the break room by having the wall taken down between it and the meeting room next door.\nM-Au Well, we do have money available in the budget.\nW-Br Then could you reach out to your contact at the construction company?\nM-Au I can't do it this afternoon, since I need to see a dentist, but I will definitely make the call."
  },
  {
   "id": "TS-018-P3-027",
@@ -80775,7 +80932,8 @@
   "correct": "C",
   "explanation": "Người đàn ông nói rằng anh ấy có hẹn với nha sĩ vào chiều nay.",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "W-Br Did you see that the results of last month's employee survey have been compiled? All the staff feedback is available.\nM-Au Yes, and I just finished reviewing the comments.\nW-Br You know, I noticed one recurring complaint. The size of the break room is too small. Perhaps we could enlarge the break room by having the wall taken down between it and the meeting room next door.\nM-Au Well, we do have money available in the budget.\nW-Br Then could you reach out to your contact at the construction company?\nM-Au I can't do it this afternoon, since I need to see a dentist, but I will definitely make the call."
  },
  {
   "id": "TS-018-P3-028",
@@ -80803,7 +80961,8 @@
   "correct": "A",
   "explanation": "Người phụ nữ làm việc tại một công ty tái chế.",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "W-Am Thanks for calling Hang's Metal Recycling Company. How can I help you?\nM-Au Hi. I'm with Shannak Construction Company. We've got a lot of brass metal scrap from a recent remodeling job. Are you currently buying metal scrap?\nW-Am Yes, we are. We currently pay two dollars a pound.\nM-Au Oh, there's another recycling center that pays two dollars and twenty-five cents a pound. Would you be willing to match their price?\nW-Am Yes, we have a price-match guarantee.\nM-Au Great. I'll bring the metal to you this afternoon, then."
  },
  {
   "id": "TS-018-P3-029",
@@ -80831,7 +80990,8 @@
   "correct": "B",
   "explanation": "Người đàn ông yêu cầu người phụ nữ đưa ra mức giá tương đương với đối thủ cạnh tranh.",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "W-Am Thanks for calling Hang's Metal Recycling Company. How can I help you?\nM-Au Hi. I'm with Shannak Construction Company. We've got a lot of brass metal scrap from a recent remodeling job. Are you currently buying metal scrap?\nW-Am Yes, we are. We currently pay two dollars a pound.\nM-Au Oh, there's another recycling center that pays two dollars and twenty-five cents a pound. Would you be willing to match their price?\nW-Am Yes, we have a price-match guarantee.\nM-Au Great. I'll bring the metal to you this afternoon, then."
  },
  {
   "id": "TS-018-P3-030",
@@ -80859,7 +81019,8 @@
   "correct": "C",
   "explanation": "Người đàn ông sẽ đi giao một số vật liệu vào chiều nay.",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "W-Am Thanks for calling Hang's Metal Recycling Company. How can I help you?\nM-Au Hi. I'm with Shannak Construction Company. We've got a lot of brass metal scrap from a recent remodeling job. Are you currently buying metal scrap?\nW-Am Yes, we are. We currently pay two dollars a pound.\nM-Au Oh, there's another recycling center that pays two dollars and twenty-five cents a pound. Would you be willing to match their price?\nW-Am Yes, we have a price-match guarantee.\nM-Au Great. I'll bring the metal to you this afternoon, then."
  },
  {
   "id": "TS-018-P3-031",
@@ -80890,7 +81051,8 @@
   "topic": null,
   "passageText": "Phase 1: Assemble drill machine\nPhase 2: Drill through rock\nPhase 3: Install support columns\nPhase 4: Lay down electrical cables",
   "passageTitle": "Train Tunnel Construction Project",
-  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1794491592/toeic/images/ffiav5gq82ckosdxxsjl.png"
+  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1794491592/toeic/images/ffiav5gq82ckosdxxsjl.png",
+  "script": "W-Br Hi. I just got off the phone with management. They're not happy. The construction of the train tunnel isn't progressing fast enough.\nM-Cn Yeah, I'm not surprised. The drilling is done now. The thing is, we can't start installing the support columns until we have all the materials for the concrete.\nW-Br When are the materials going to get here?\nM-Cn A week, maybe two.\nW-Br Let's see if the shipment can be expedited. Can you do that?\nM-Cn Sure. I'll call the supplier to ask about getting it here sooner.\nW-Br In the meantime, I'm going to write an e-mail to management to explain how we're attempting to resolve the situation."
  },
  {
   "id": "TS-018-P3-032",
@@ -80920,7 +81082,8 @@
   "difficulty": "medium",
   "topic": null,
   "passageText": "Phase 1: Assemble drill machine\nPhase 2: Drill through rock\nPhase 3: Install support columns\nPhase 4: Lay down electrical cables",
-  "passageTitle": "Train Tunnel Construction Project"
+  "passageTitle": "Train Tunnel Construction Project",
+  "script": "W-Br Hi. I just got off the phone with management. They're not happy. The construction of the train tunnel isn't progressing fast enough.\nM-Cn Yeah, I'm not surprised. The drilling is done now. The thing is, we can't start installing the support columns until we have all the materials for the concrete.\nW-Br When are the materials going to get here?\nM-Cn A week, maybe two.\nW-Br Let's see if the shipment can be expedited. Can you do that?\nM-Cn Sure. I'll call the supplier to ask about getting it here sooner.\nW-Br In the meantime, I'm going to write an e-mail to management to explain how we're attempting to resolve the situation."
  },
  {
   "id": "TS-018-P3-033",
@@ -80950,7 +81113,8 @@
   "difficulty": "medium",
   "topic": null,
   "passageText": "Phase 1: Assemble drill machine\nPhase 2: Drill through rock\nPhase 3: Install support columns\nPhase 4: Lay down electrical cables",
-  "passageTitle": "Train Tunnel Construction Project"
+  "passageTitle": "Train Tunnel Construction Project",
+  "script": "W-Br Hi. I just got off the phone with management. They're not happy. The construction of the train tunnel isn't progressing fast enough.\nM-Cn Yeah, I'm not surprised. The drilling is done now. The thing is, we can't start installing the support columns until we have all the materials for the concrete.\nW-Br When are the materials going to get here?\nM-Cn A week, maybe two.\nW-Br Let's see if the shipment can be expedited. Can you do that?\nM-Cn Sure. I'll call the supplier to ask about getting it here sooner.\nW-Br In the meantime, I'm going to write an e-mail to management to explain how we're attempting to resolve the situation."
  },
  {
   "id": "TS-018-P3-034",
@@ -80981,7 +81145,8 @@
   "topic": null,
   "passageText": "Waterfront District: $18\nHistoric District: $10\nDowntown District: $15\nResidential District: $8",
   "passageTitle": "Daytime Hourly Parking Rates",
-  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1794491594/toeic/images/nxwvhlgmzuh7w5vfo43p.png"
+  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1794491594/toeic/images/nxwvhlgmzuh7w5vfo43p.png",
+  "script": "M-Au The city just posted its new parking rates, and we need to talk about how they'll affect our restaurant's food delivery service. I'm worried we'll lose money because we'll need to pay more for parking while the delivery driver takes the food to customers.\nW-Am Wow. Parking in our main delivery area is up to fifteen dollars an hour? That is a problem. But offering free delivery attracts a lot of business. What else can we do to lower expenses?\nM-Au We could start using bicycle delivery whenever possible. That should help.\nW-Am Good idea. I'll talk to our drivers to see who's willing to switch to bicycle deliveries for customers nearby. Some people really like the exercise."
  },
  {
   "id": "TS-018-P3-035",
@@ -81011,7 +81176,8 @@
   "difficulty": "medium",
   "topic": null,
   "passageText": "Waterfront District: $18\nHistoric District: $10\nDowntown District: $15\nResidential District: $8",
-  "passageTitle": "Daytime Hourly Parking Rates"
+  "passageTitle": "Daytime Hourly Parking Rates",
+  "script": "M-Au The city just posted its new parking rates, and we need to talk about how they'll affect our restaurant's food delivery service. I'm worried we'll lose money because we'll need to pay more for parking while the delivery driver takes the food to customers.\nW-Am Wow. Parking in our main delivery area is up to fifteen dollars an hour? That is a problem. But offering free delivery attracts a lot of business. What else can we do to lower expenses?\nM-Au We could start using bicycle delivery whenever possible. That should help.\nW-Am Good idea. I'll talk to our drivers to see who's willing to switch to bicycle deliveries for customers nearby. Some people really like the exercise."
  },
  {
   "id": "TS-018-P3-036",
@@ -81041,7 +81207,8 @@
   "difficulty": "medium",
   "topic": null,
   "passageText": "Waterfront District: $18\nHistoric District: $10\nDowntown District: $15\nResidential District: $8",
-  "passageTitle": "Daytime Hourly Parking Rates"
+  "passageTitle": "Daytime Hourly Parking Rates",
+  "script": "M-Au The city just posted its new parking rates, and we need to talk about how they'll affect our restaurant's food delivery service. I'm worried we'll lose money because we'll need to pay more for parking while the delivery driver takes the food to customers.\nW-Am Wow. Parking in our main delivery area is up to fifteen dollars an hour? That is a problem. But offering free delivery attracts a lot of business. What else can we do to lower expenses?\nM-Au We could start using bicycle delivery whenever possible. That should help.\nW-Am Good idea. I'll talk to our drivers to see who's willing to switch to bicycle deliveries for customers nearby. Some people really like the exercise."
  },
  {
   "id": "TS-018-P3-037",
@@ -81072,7 +81239,8 @@
   "topic": null,
   "passageText": "Step 1: Install skylights\nStep 2: Refinish stone floors\nStep 3: Paint walls and trim\nStep 4: Replace furniture",
   "passageTitle": "Proposal Summary",
-  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1794491595/toeic/images/j6kkr5xbhwgpicaf4vhs.png"
+  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1794491595/toeic/images/j6kkr5xbhwgpicaf4vhs.png",
+  "script": "M-Au When customers walk into Southern Regional Bank, I want them to feel confident about entrusting their money to us. As I mentioned the last time we met, I'm hoping your interior design firm can give our lobby a more polished, professional look.\nW-Br Our proposal does just that. Here—take a look. The cover page includes a summary of the renovations.\nM-Au Hmm. Do you really think we need skylights? That would be a big expense.\nW-Br There aren't many windows in your lobby, so it's the best way to bring more natural light into the room. Besides, our proposed renovations would actually come in under budget. If you turn to page four, you'll see the cost breakdown."
  },
  {
   "id": "TS-018-P3-038",
@@ -81102,7 +81270,8 @@
   "difficulty": "medium",
   "topic": null,
   "passageText": "Step 1: Install skylights\nStep 2: Refinish stone floors\nStep 3: Paint walls and trim\nStep 4: Replace furniture",
-  "passageTitle": "Proposal Summary"
+  "passageTitle": "Proposal Summary",
+  "script": "M-Au When customers walk into Southern Regional Bank, I want them to feel confident about entrusting their money to us. As I mentioned the last time we met, I'm hoping your interior design firm can give our lobby a more polished, professional look.\nW-Br Our proposal does just that. Here—take a look. The cover page includes a summary of the renovations.\nM-Au Hmm. Do you really think we need skylights? That would be a big expense.\nW-Br There aren't many windows in your lobby, so it's the best way to bring more natural light into the room. Besides, our proposed renovations would actually come in under budget. If you turn to page four, you'll see the cost breakdown."
  },
  {
   "id": "TS-018-P3-039",
@@ -81132,7 +81301,8 @@
   "difficulty": "medium",
   "topic": null,
   "passageText": "Step 1: Install skylights\nStep 2: Refinish stone floors\nStep 3: Paint walls and trim\nStep 4: Replace furniture",
-  "passageTitle": "Proposal Summary"
+  "passageTitle": "Proposal Summary",
+  "script": "M-Au When customers walk into Southern Regional Bank, I want them to feel confident about entrusting their money to us. As I mentioned the last time we met, I'm hoping your interior design firm can give our lobby a more polished, professional look.\nW-Br Our proposal does just that. Here—take a look. The cover page includes a summary of the renovations.\nM-Au Hmm. Do you really think we need skylights? That would be a big expense.\nW-Br There aren't many windows in your lobby, so it's the best way to bring more natural light into the room. Besides, our proposed renovations would actually come in under budget. If you turn to page four, you'll see the cost breakdown."
  },
  {
   "id": "TS-018-P4-001",
@@ -81160,7 +81330,8 @@
   "correct": "A",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "W-Am Welcome to the monthly company staff meeting. Before I begin my report on last month's sales figures, I want to congratulate our fantastic IT team! The sales tracking system they built allows us to easily share results with colleagues from other branches. All employees are required to attend a training session on how to use it. A registration link will be sent out this afternoon. Now, let's look at last month's figures. We need to decide if we're ready to expand into more markets."
  },
  {
   "id": "TS-018-P4-002",
@@ -81188,7 +81359,8 @@
   "correct": "B",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "W-Am Welcome to the monthly company staff meeting. Before I begin my report on last month's sales figures, I want to congratulate our fantastic IT team! The sales tracking system they built allows us to easily share results with colleagues from other branches. All employees are required to attend a training session on how to use it. A registration link will be sent out this afternoon. Now, let's look at last month's figures. We need to decide if we're ready to expand into more markets."
  },
  {
   "id": "TS-018-P4-003",
@@ -81216,7 +81388,8 @@
   "correct": "A",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "W-Am Welcome to the monthly company staff meeting. Before I begin my report on last month's sales figures, I want to congratulate our fantastic IT team! The sales tracking system they built allows us to easily share results with colleagues from other branches. All employees are required to attend a training session on how to use it. A registration link will be sent out this afternoon. Now, let's look at last month's figures. We need to decide if we're ready to expand into more markets."
  },
  {
   "id": "TS-018-P4-004",
@@ -81244,7 +81417,8 @@
   "correct": "D",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "M-Au Hello. You've reached the communications team of Business As Usual, the talk show about starting a new business. If you are calling because you'd like to appear on our show, we'd love to hear your story! To record your story idea, please press one. Please note: it is necessary to keep your message under 60 seconds. Submissions that are more than a minute long will not be reviewed. The typical timeline for the review process is two weeks, with longer wait times expected around holidays."
  },
  {
   "id": "TS-018-P4-005",
@@ -81272,7 +81446,8 @@
   "correct": "A",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "M-Au Hello. You've reached the communications team of Business As Usual, the talk show about starting a new business. If you are calling because you'd like to appear on our show, we'd love to hear your story! To record your story idea, please press one. Please note: it is necessary to keep your message under 60 seconds. Submissions that are more than a minute long will not be reviewed. The typical timeline for the review process is two weeks, with longer wait times expected around holidays."
  },
  {
   "id": "TS-018-P4-006",
@@ -81300,7 +81475,8 @@
   "correct": "B",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "M-Au Hello. You've reached the communications team of Business As Usual, the talk show about starting a new business. If you are calling because you'd like to appear on our show, we'd love to hear your story! To record your story idea, please press one. Please note: it is necessary to keep your message under 60 seconds. Submissions that are more than a minute long will not be reviewed. The typical timeline for the review process is two weeks, with longer wait times expected around holidays."
  },
  {
   "id": "TS-018-P4-007",
@@ -81328,7 +81504,8 @@
   "correct": "A",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "W-Am Welcome to the culinary tour of downtown Springfield. Today, you'll taste a variety of local foods. Normally I'd start by taking you inside Zelda's Bakery to try one of their famous corn muffins, but we have such a large group today. Instead, we're going to head directly to the open-air market. There you'll find a wide selection of the homemade breads, jams, and pastries that we're noted for. After that, we'll head to the original Springfield cornmill, which is still in use today. And remember to keep your tour ticket. It's good for one free entry at the local museum."
  },
  {
   "id": "TS-018-P4-008",
@@ -81356,7 +81533,8 @@
   "correct": "D",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "W-Am Welcome to the culinary tour of downtown Springfield. Today, you'll taste a variety of local foods. Normally I'd start by taking you inside Zelda's Bakery to try one of their famous corn muffins, but we have such a large group today. Instead, we're going to head directly to the open-air market. There you'll find a wide selection of the homemade breads, jams, and pastries that we're noted for. After that, we'll head to the original Springfield cornmill, which is still in use today. And remember to keep your tour ticket. It's good for one free entry at the local museum."
  },
  {
   "id": "TS-018-P4-009",
@@ -81384,7 +81562,8 @@
   "correct": "B",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "W-Am Welcome to the culinary tour of downtown Springfield. Today, you'll taste a variety of local foods. Normally I'd start by taking you inside Zelda's Bakery to try one of their famous corn muffins, but we have such a large group today. Instead, we're going to head directly to the open-air market. There you'll find a wide selection of the homemade breads, jams, and pastries that we're noted for. After that, we'll head to the original Springfield cornmill, which is still in use today. And remember to keep your tour ticket. It's good for one free entry at the local museum."
  },
  {
   "id": "TS-018-P4-010",
@@ -81412,7 +81591,8 @@
   "correct": "A",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "W-Br The Novikov Award is named after Maksim Novikov, the founder of Novikov Aviation. It is given each year to a company that has made outstanding contributions to the aviation industry. The company chosen for the award this year was frustrated by the lack of qualified job applicants and decided to do something about it. Zenith Aviation's apprenticeship program has trained hundreds of workers for careers in aircraft maintenance and repair. Dozens of firms nationwide have copied the program. Before I present the award, please direct your attention to the screen for a video highlighting the program's effectiveness."
  },
  {
   "id": "TS-018-P4-011",
@@ -81440,7 +81620,8 @@
   "correct": "B",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "W-Br The Novikov Award is named after Maksim Novikov, the founder of Novikov Aviation. It is given each year to a company that has made outstanding contributions to the aviation industry. The company chosen for the award this year was frustrated by the lack of qualified job applicants and decided to do something about it. Zenith Aviation's apprenticeship program has trained hundreds of workers for careers in aircraft maintenance and repair. Dozens of firms nationwide have copied the program. Before I present the award, please direct your attention to the screen for a video highlighting the program's effectiveness."
  },
  {
   "id": "TS-018-P4-012",
@@ -81468,7 +81649,8 @@
   "correct": "A",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "W-Br The Novikov Award is named after Maksim Novikov, the founder of Novikov Aviation. It is given each year to a company that has made outstanding contributions to the aviation industry. The company chosen for the award this year was frustrated by the lack of qualified job applicants and decided to do something about it. Zenith Aviation's apprenticeship program has trained hundreds of workers for careers in aircraft maintenance and repair. Dozens of firms nationwide have copied the program. Before I present the award, please direct your attention to the screen for a video highlighting the program's effectiveness."
  },
  {
   "id": "TS-018-P4-013",
@@ -81496,7 +81678,8 @@
   "correct": "C",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "M-Cn Thank you for allowing me the opportunity to speak at this city council meeting. On behalf of the transportation department, I'd like to present a proposal to fund the replacement of all 350 bus-stop shelters in our city. We feel this is a worthwhile investment because the current shelters aren't in good shape. Many of them have cracked glass and broken benches. We want to go with Urban Retreat because its shelters are made of durable materials. While less expensive options are available, its models include a display for advertisements. These shelters could provide the city with a new source of income."
  },
  {
   "id": "TS-018-P4-014",
@@ -81524,7 +81707,8 @@
   "correct": "A",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "M-Cn Thank you for allowing me the opportunity to speak at this city council meeting. On behalf of the transportation department, I'd like to present a proposal to fund the replacement of all 350 bus-stop shelters in our city. We feel this is a worthwhile investment because the current shelters aren't in good shape. Many of them have cracked glass and broken benches. We want to go with Urban Retreat because its shelters are made of durable materials. While less expensive options are available, its models include a display for advertisements. These shelters could provide the city with a new source of income."
  },
  {
   "id": "TS-018-P4-015",
@@ -81552,7 +81736,8 @@
   "correct": "B",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "M-Cn Thank you for allowing me the opportunity to speak at this city council meeting. On behalf of the transportation department, I'd like to present a proposal to fund the replacement of all 350 bus-stop shelters in our city. We feel this is a worthwhile investment because the current shelters aren't in good shape. Many of them have cracked glass and broken benches. We want to go with Urban Retreat because its shelters are made of durable materials. While less expensive options are available, its models include a display for advertisements. These shelters could provide the city with a new source of income."
  },
  {
   "id": "TS-018-P4-016",
@@ -81580,7 +81765,8 @@
   "correct": "D",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "W-Br Hi. It's Sarai. I'm calling about the new wallpaper patterns that your team submitted. We all really like the geometric prints. I'm almost certain that all of those will be approved for production in several different color schemes. And the wallpaper patterns for children's rooms are all so imaginative. You have some truly creative people on your design team. However, the animal-themed prints you sent—the thing is, we have a full supply of those in stock. Call me back so we can discuss it."
  },
  {
   "id": "TS-018-P4-017",
@@ -81608,7 +81794,8 @@
   "correct": "C",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "W-Br Hi. It's Sarai. I'm calling about the new wallpaper patterns that your team submitted. We all really like the geometric prints. I'm almost certain that all of those will be approved for production in several different color schemes. And the wallpaper patterns for children's rooms are all so imaginative. You have some truly creative people on your design team. However, the animal-themed prints you sent—the thing is, we have a full supply of those in stock. Call me back so we can discuss it."
  },
  {
   "id": "TS-018-P4-018",
@@ -81636,7 +81823,8 @@
   "correct": "C",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "W-Br Hi. It's Sarai. I'm calling about the new wallpaper patterns that your team submitted. We all really like the geometric prints. I'm almost certain that all of those will be approved for production in several different color schemes. And the wallpaper patterns for children's rooms are all so imaginative. You have some truly creative people on your design team. However, the animal-themed prints you sent—the thing is, we have a full supply of those in stock. Call me back so we can discuss it."
  },
  {
   "id": "TS-018-P4-019",
@@ -81664,7 +81852,8 @@
   "correct": "C",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "M-Cn In local news, the opening of the Stewart Performing Arts Center tomorrow night has attracted widespread attention. This state-of-the-art center holds three different theaters. The designer won an award for the building's insulated walls. They have rubber material that absorbs sound from the other theaters and nearby trains. On top of this, the interior decoration is magnificent. If you'd like to see some photos, browse upcoming shows, and plan your visit, go to the theater's Web site. We warn you, though—many shows are already sold out!"
  },
  {
   "id": "TS-018-P4-020",
@@ -81692,7 +81881,8 @@
   "correct": "D",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "M-Cn In local news, the opening of the Stewart Performing Arts Center tomorrow night has attracted widespread attention. This state-of-the-art center holds three different theaters. The designer won an award for the building's insulated walls. They have rubber material that absorbs sound from the other theaters and nearby trains. On top of this, the interior decoration is magnificent. If you'd like to see some photos, browse upcoming shows, and plan your visit, go to the theater's Web site. We warn you, though—many shows are already sold out!"
  },
  {
   "id": "TS-018-P4-021",
@@ -81720,7 +81910,8 @@
   "correct": "A",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "M-Cn In local news, the opening of the Stewart Performing Arts Center tomorrow night has attracted widespread attention. This state-of-the-art center holds three different theaters. The designer won an award for the building's insulated walls. They have rubber material that absorbs sound from the other theaters and nearby trains. On top of this, the interior decoration is magnificent. If you'd like to see some photos, browse upcoming shows, and plan your visit, go to the theater's Web site. We warn you, though—many shows are already sold out!"
  },
  {
   "id": "TS-018-P4-022",
@@ -81748,7 +81939,8 @@
   "correct": "D",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "W-Am Regular listeners of the Going Electric podcast may be familiar with today's guest because she was on the podcast last year. Dr. Mona Alamri is a leading transportation engineer. In today's episode, she'll be talking about electric ships that can operate with zero emissions. These high-speed ships may completely change the way people and goods are moved along the world's coastlines. But, before I welcome Dr. Alamri, please note there is a change to next month's schedule—most notably, I'll be on vacation for three weeks."
  },
  {
   "id": "TS-018-P4-023",
@@ -81776,7 +81968,8 @@
   "correct": "C",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "W-Am Regular listeners of the Going Electric podcast may be familiar with today's guest because she was on the podcast last year. Dr. Mona Alamri is a leading transportation engineer. In today's episode, she'll be talking about electric ships that can operate with zero emissions. These high-speed ships may completely change the way people and goods are moved along the world's coastlines. But, before I welcome Dr. Alamri, please note there is a change to next month's schedule—most notably, I'll be on vacation for three weeks."
  },
  {
   "id": "TS-018-P4-024",
@@ -81804,7 +81997,8 @@
   "correct": "A",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "W-Am Regular listeners of the Going Electric podcast may be familiar with today's guest because she was on the podcast last year. Dr. Mona Alamri is a leading transportation engineer. In today's episode, she'll be talking about electric ships that can operate with zero emissions. These high-speed ships may completely change the way people and goods are moved along the world's coastlines. But, before I welcome Dr. Alamri, please note there is a change to next month's schedule—most notably, I'll be on vacation for three weeks."
  },
  {
   "id": "TS-018-P4-025",
@@ -81834,7 +82028,8 @@
   "difficulty": "medium",
   "topic": null,
   "passageText": "Fifth Street\nSpring Street\nRose Street\nDill Street\nDiner\nLibrary\nCity Hall\nArt Museum\nPost Office",
-  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1794491596/toeic/images/fqhglp5ldfwiuqbsdmr5.png"
+  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1794491596/toeic/images/fqhglp5ldfwiuqbsdmr5.png",
+  "script": "M-Cn Good morning, everyone, and welcome to the fifteenth annual Summerhaven Bicycle Race. The profits from this year's race will help our town fix the Grant Park footbridge, which is in serious need of maintenance. Please take a look at the map to familiarize yourselves with the route the cyclists will be taking. Remember, there's a beverage stand located between city hall and the art museum, so you can stay hydrated while you watch the race."
  },
  {
   "id": "TS-018-P4-026",
@@ -81862,7 +82057,8 @@
   "correct": "C",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "M-Cn Good morning, everyone, and welcome to the fifteenth annual Summerhaven Bicycle Race. The profits from this year's race will help our town fix the Grant Park footbridge, which is in serious need of maintenance. Please take a look at the map to familiarize yourselves with the route the cyclists will be taking. Remember, there's a beverage stand located between city hall and the art museum, so you can stay hydrated while you watch the race."
  },
  {
   "id": "TS-018-P4-027",
@@ -81890,7 +82086,8 @@
   "correct": "B",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "M-Cn Good morning, everyone, and welcome to the fifteenth annual Summerhaven Bicycle Race. The profits from this year's race will help our town fix the Grant Park footbridge, which is in serious need of maintenance. Please take a look at the map to familiarize yourselves with the route the cyclists will be taking. Remember, there's a beverage stand located between city hall and the art museum, so you can stay hydrated while you watch the race."
  },
  {
   "id": "TS-018-P4-028",
@@ -81920,7 +82117,8 @@
   "difficulty": "medium",
   "topic": null,
   "passageText": "Market Research Stage Chart\nStage 1: Analyze Target Population\nStage 2: Design Application\nStage 3: Develop Application\nStage 4: Launch Pilot Software",
-  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1794491598/toeic/images/cbrbq4hm2g4n9yn3tz73.png"
+  "imageUrl": "https://res.cloudinary.com/b8ay1qzz/image/upload/v1794491598/toeic/images/cbrbq4hm2g4n9yn3tz73.png",
+  "script": "M-Au In today's meeting, we'll discuss where we are in our software development process for Universal Banking. In-depth user research will help us create a better online banking application. Sarai will start by telling us about her research into Universal Banking's target customers. What features do they need in a banking app, and how comfortable are they with technology? But before Sarai begins her presentation, let me remind you that as summer begins next week, so do summer hours. You'll be able to stop working at 2:00 o'clock on Friday afternoons, so we'll be moving our regular meeting to Friday mornings."
  },
  {
   "id": "TS-018-P4-029",
@@ -81948,7 +82146,8 @@
   "correct": "A",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "M-Au In today's meeting, we'll discuss where we are in our software development process for Universal Banking. In-depth user research will help us create a better online banking application. Sarai will start by telling us about her research into Universal Banking's target customers. What features do they need in a banking app, and how comfortable are they with technology? But before Sarai begins her presentation, let me remind you that as summer begins next week, so do summer hours. You'll be able to stop working at 2:00 o'clock on Friday afternoons, so we'll be moving our regular meeting to Friday mornings."
  },
  {
   "id": "TS-018-P4-030",
@@ -81976,7 +82175,8 @@
   "correct": "A",
   "explanation": "",
   "difficulty": "medium",
-  "topic": null
+  "topic": null,
+  "script": "M-Au In today's meeting, we'll discuss where we are in our software development process for Universal Banking. In-depth user research will help us create a better online banking application. Sarai will start by telling us about her research into Universal Banking's target customers. What features do they need in a banking app, and how comfortable are they with technology? But before Sarai begins her presentation, let me remind you that as summer begins next week, so do summer hours. You'll be able to stop working at 2:00 o'clock on Friday afternoons, so we'll be moving our regular meeting to Friday mornings."
  },
  {
   "id": "TS-018-P5-001",
