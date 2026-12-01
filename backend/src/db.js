@@ -1365,11 +1365,12 @@ function validateIeltsImportQuestion(q) {
     return null;
   }
   // list_selection: chon 2-3 nhan (Choose TWO/THREE gop) hoac 5 nhan
-  // (Reading "Which FIVE ..." chon 5 trong 10 phuong an, vd Cam 9 Test 3 Q58-62);
+  // (Reading "Which FIVE ..." chon 5 trong 10 phuong an, vd Cam 9 Test 3 Q58-62,
+  // hoac 5 trong 11 phuong an A-K, vd Cam 8 Test 3 Q14-18);
   // dap an dung la MANG cac nhan (vd ["A","C"]).
   if (type === 'list_selection') {
-    if (!Array.isArray(q.options) || q.options.length < 5 || q.options.length > 10) {
-      return 'Câu list selection phải có từ 5 đến 10 phương án';
+    if (!Array.isArray(q.options) || q.options.length < 5 || q.options.length > 11) {
+      return 'Câu list selection phải có từ 5 đến 11 phương án';
     }
     const lsLabels = q.options.map((_, i) => String.fromCharCode(65 + i));
     const lsActual = q.options.map((o) => o && o.label);
