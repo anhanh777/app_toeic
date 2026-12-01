@@ -2165,6 +2165,41 @@ function seedIeltsCam9Test4() {
   return inserted;
 }
 
+function seedIeltsCam8Test1() {
+  const list = readJsonArray('ielts-cam8-test1.json').filter(validSeedIeltsQuestion);
+  if (!list.length) {
+    console.log('[seed] khong co cau IELTS Cam 8 Test 1 hop le — bo qua TS-089.');
+    return 0;
+  }
+  if (!db.getTestSet('TS-089')) {
+    db.createTestSet({
+      id: 'TS-089',
+      title: 'Cambridge IELTS 8 — Test 01',
+      description:
+        'Cambridge IELTS 8 Academic, Test 01: Listening 4 Section + Reading 3 Passage (80 câu). Đề thi thật.',
+      isPublished: 1,
+      exam: 'ielts',
+    });
+    console.log('[seed] da tao Cambridge IELTS 8 Test 01 TS-089.');
+  }
+  const existing = db.listQuestions({ testSetId: 'TS-089', limit: 1, offset: 0 });
+  if (existing.total > 0) {
+    console.log(`[seed] TS-089 da co ${existing.total} cau — bo qua seed Cam 8 Test 1.`);
+    return 0;
+  }
+  let inserted = 0;
+  for (const q of list) {
+    try {
+      db.insertQuestion({ ...q, exam: 'ielts', testSetId: 'TS-089' });
+      inserted += 1;
+    } catch (err) {
+      console.warn(`[seed] bo qua cau Cam 8 Test 1 ${q.id}: ${err.message}`);
+    }
+  }
+  console.log(`[seed] da seed ${inserted}/${list.length} cau Cam 8 Test 1 (TS-089).`);
+  return inserted;
+}
+
 function seedIeltsCam14Test2() {
   const list = readJsonArray('ielts-cam14-test2.json').filter(validSeedIeltsQuestion);
   if (!list.length) {
@@ -2516,6 +2551,7 @@ function seedAll() {
   seedIeltsCam9Test2();
   seedIeltsCam9Test3();
   seedIeltsCam9Test4();
+  seedIeltsCam8Test1();
   seedPartMedia();
   seedVocabulary();
   seedIeltsWritingTasks();
@@ -2576,6 +2612,7 @@ function seedAll() {
   if (db.getTestSet('TS-086')) db.refreshTestSetTotal('TS-086');
   if (db.getTestSet('TS-087')) db.refreshTestSetTotal('TS-087');
   if (db.getTestSet('TS-088')) db.refreshTestSetTotal('TS-088');
+  if (db.getTestSet('TS-089')) db.refreshTestSetTotal('TS-089');
   if (freshDb) {
     db.setSetting('maintenance.enabled', true);
     db.setSetting('maintenance.auto', true);
