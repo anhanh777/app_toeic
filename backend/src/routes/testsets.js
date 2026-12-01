@@ -32,6 +32,12 @@ function typesWithCounts(testSetId) {
 }
 
 function missingParts(parts, exam) {
+  // IELTS: Reading chia 13/13/14 la pho bien nhat nhung KHONG phai duy nhat
+  // (vd Cam 6 Test 03 chia that 13/14/13 — P2 14 cau, P3 13 cau). De du
+  // 80 cau tren de that la de du, khong bao thieu theo chuan tung part nua.
+  // De thieu (< 80) thi van so theo chuan tung part nhu cu de chi ro
+  // part nao thieu.
+  if (exam === 'ielts' && parts.reduce((s, p) => s + p.count, 0) >= 80) return [];
   const standard = exam === 'ielts' ? IELTS_STANDARD : STANDARD;
   return parts
     .map((p) => ({ part: p.part, missing: Math.max(0, standard[p.part] - p.count) }))
