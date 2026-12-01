@@ -1483,5 +1483,25 @@
     "testSetId": "TS-092",
     "part": 4,
     "audioUrl": "https://res.cloudinary.com/b8ay1qzz/video/upload/v1796158824/ielts/audio/cam8-t4-p4.mp3"
+  },
+  {
+    "testSetId": "TS-093",
+    "part": 1,
+    "audioUrl": "https://res.cloudinary.com/b8ay1qzz/video/upload/v1796160574/ielts/audio/cam7-t1-p1.mp3"
+  },
+  {
+    "testSetId": "TS-093",
+    "part": 2,
+    "audioUrl": "https://res.cloudinary.com/b8ay1qzz/video/upload/v1796160578/ielts/audio/cam7-t1-p2.mp3"
+  },
+  {
+    "testSetId": "TS-093",
+    "part": 3,
+    "audioUrl": "https://res.cloudinary.com/b8ay1qzz/video/upload/v1796160582/ielts/audio/cam7-t1-p3.mp3"
+  },
+  {
+    "testSetId": "TS-093",
+    "part": 4,
+    "audioUrl": "https://res.cloudinary.com/b8ay1qzz/video/upload/v1796160587/ielts/audio/cam7-t1-p4.mp3"
   }
 ]
