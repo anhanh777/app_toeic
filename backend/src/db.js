@@ -466,8 +466,8 @@ function mapUser(row) {
 
 function mapQuestion(row, opts, passage) {
   // paperSpan = so cau tren de that ma 1 row cau hoi chiem: 1 mac dinh;
-  // list_selection (Choose TWO/THREE gop) chiem 2-3 cau — bang so nhan dung.
-  // Chi lo so luong (2/3), khong lo nhan dung nao.
+  // list_selection (Choose TWO/THREE gop, hoac Which FIVE) chiem 2-5 cau — bang so nhan dung.
+  // Chi lo so luong (2/3/5), khong lo nhan dung nao.
   const paperSpan =
     row.question_type === 'list_selection'
       ? Math.max(1, (opts || []).filter((o) => o.is_correct === 1).length)
@@ -1364,10 +1364,12 @@ function validateIeltsImportQuestion(q) {
     }
     return null;
   }
-  // list_selection: chon 2-3 nhan, dap an dung la MANG cac nhan (vd ["A","C"]).
+  // list_selection: chon 2-3 nhan (Choose TWO/THREE gop) hoac 5 nhan
+  // (Reading "Which FIVE ..." chon 5 trong 10 phuong an, vd Cam 9 Test 3 Q58-62);
+  // dap an dung la MANG cac nhan (vd ["A","C"]).
   if (type === 'list_selection') {
-    if (!Array.isArray(q.options) || q.options.length < 5 || q.options.length > 7) {
-      return 'Câu list selection phải có từ 5 đến 7 phương án';
+    if (!Array.isArray(q.options) || q.options.length < 5 || q.options.length > 10) {
+      return 'Câu list selection phải có từ 5 đến 10 phương án';
     }
     const lsLabels = q.options.map((_, i) => String.fromCharCode(65 + i));
     const lsActual = q.options.map((o) => o && o.label);
@@ -1380,15 +1382,15 @@ function validateIeltsImportQuestion(q) {
     if (q.options.some((o) => !o || typeof o.content !== 'string' || !o.content.trim())) {
       return 'Mỗi phương án phải có nội dung';
     }
-    if (!Array.isArray(q.correct) || q.correct.length < 2 || q.correct.length > 3) {
-      return 'Đáp án đúng của list selection phải là mảng 2–3 nhãn';
+    if (!Array.isArray(q.correct) || q.correct.length < 2 || q.correct.length > 5) {
+      return 'Đáp án đúng của list selection phải là mảng 2–5 nhãn';
     }
     const upper = q.correct.map((c) => (typeof c === 'string' ? c.toUpperCase() : c));
     if (
       new Set(upper).size !== upper.length ||
       !upper.every((l) => lsLabels.includes(l))
     ) {
-      return 'Đáp án đúng của list selection phải là 2–3 nhãn khác nhau thuộc các phương án';
+      return 'Đáp án đúng của list selection phải là 2–5 nhãn khác nhau thuộc các phương án';
     }
     return null;
   }
