@@ -284,6 +284,21 @@ export interface AiParseStructure {
   warnings: string[];
 }
 
+// ---- Nhan tin 1-1 (chat) — contract backend/src/routes/chat.js ----
+// GET /api/chat/users, /unread, /conversations, /:peerId, POST /messages, /:peerId/read.
+export interface ChatUser { id: number; name: string; avatarUrl?: string | null; }
+export interface ChatConversation {
+  peerId: number; peerName: string; peerAvatarUrl?: string | null;
+  lastBody: string; lastAt: string; lastFromMe: boolean; unread: number;
+}
+export interface ChatMessage {
+  id: number; fromMe: boolean; senderId: number;
+  body: string; createdAt: string; readAt?: string | null;
+}
+export interface ChatThread {
+  peer: ChatUser; messages: ChatMessage[]; hasMore: boolean;
+}
+
 export const api = {
   health: () => req<{ ok: boolean; service: string; time: string }>('/health'),
   register: (name: string, email: string, password: string) =>
@@ -454,6 +469,22 @@ export const api = {
   errorLogWeekly: () => req<WeeklyError[]>('/api/ielts/error-log/weekly'),
   monsters: () => req<Monster[]>('/api/ielts/monsters'),
   errorCodes: () => req<ErrorCode[]>('/api/ielts/error-codes'),
+
+  // ---- Nhan tin 1-1 (chat) ----
+  chatUsers: async () => (await req<{ users: ChatUser[] }>('/api/chat/users')).users,
+  chatUnread: async () => (await req<{ total: number }>('/api/chat/unread')).total,
+  chatConversations: async () =>
+    (await req<{ conversations: ChatConversation[] }>('/api/chat/conversations')).conversations,
+  chatMessages: (peerId: number, before?: number) => {
+    const q = before ? `?before=${before}&limit=50` : '?limit=50';
+    return req<ChatThread>(`/api/chat/${peerId}${q}`);
+  },
+  sendChatMessage: async (recipientId: number, body: string) =>
+    (await req<{ message: ChatMessage }>('/api/chat/messages', {
+      method: 'POST', body: JSON.stringify({ recipient_id: recipientId, body }),
+    })).message,
+  markChatRead: (peerId: number) =>
+    req<{ ok: boolean; marked: number }>(`/api/chat/${peerId}/read`, { method: 'POST' }),
 };
 
 export function targetScoreOf(u: User | null): number {

@@ -32,6 +32,7 @@ import { themedCard, themedChip, themedButton, useTextSize, useTheme } from '../
 import { useMenuIcons, type MenuIconKey } from '../menuIcons';
 import { useUiSettings } from '../uiSettings';
 import { BottomNav } from '../components/BottomNav';
+import { ChatNavButton } from '../components/ChatNavButton';
 import { TabScreen } from '../components/TabScreen';
 import { TierBadge, XpBar } from '../components/TierBadge';
 import { BandCompassBlock, IeltsActiveBlock, IeltsDrillBlock, IeltsReviewBlock } from '../components/TodayBlocks';
@@ -281,11 +282,14 @@ export default function HomeScreen() {
           <Text style={[styles.hello, { color: colors.text, fontSize: scaled(20) }]}>
             Xin chào, {user?.name || user?.email || 'bạn'} 👋
           </Text>
-          <Pressable onPress={toggleTheme} style={[styles.chip, { borderColor: colors.border }, themedChip(colors)]}>
-            <Text style={{ color: colors.text, fontSize: scaled(14) }}>
-              {theme === 'dark' ? '☀️ Sáng' : '🌙 Tối'}
-            </Text>
-          </Pressable>
+          <View style={styles.headerActions}>
+            <ChatNavButton />
+            <Pressable onPress={toggleTheme} style={[styles.chip, { borderColor: colors.border }, themedChip(colors)]}>
+              <Text style={{ color: colors.text, fontSize: scaled(14) }}>
+                {theme === 'dark' ? '☀️ Sáng' : '🌙 Tối'}
+              </Text>
+            </Pressable>
+          </View>
         </View>
 
         {!exam ? (
@@ -825,6 +829,7 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
   },
   hello: { fontWeight: '700', flexShrink: 1, flexWrap: 'wrap' },
+  headerActions: { flexDirection: 'row', alignItems: 'center', gap: SPACING.sm },
   chip: {
     borderWidth: 1,
     borderRadius: RADIUS.pill,

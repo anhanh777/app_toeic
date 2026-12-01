@@ -147,3 +147,57 @@ export function bandLevel(band?: number | null): string {
   if (band < 8) return 'Tốt';
   return 'Xuất sắc';
 }
+
+// ---- Chat 1-1: giờ + ngày (port từ web Chat.tsx; tự định dạng tay,
+// không dùng toLocale* để tránh khác biệt Intl trên Hermes) ----
+
+/** Giờ gửi trong bong bóng chat: HH:mm. */
+export function fmtClock(iso: string): string {
+  const d = new Date(iso);
+  return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
+}
+
+function sameDay(a: Date, b: Date): boolean {
+  return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+}
+
+/** Giờ tin cuối ở danh sách chat: "Vừa xong" / "N phút trước" /
+ * HH:mm hôm nay / "Hôm qua" / dd/MM. */
+export function fmtRelative(iso: string): string {
+  const d = new Date(iso);
+  const now = new Date();
+  const diff = now.getTime() - d.getTime();
+  if (diff < 60_000 && diff >= 0) return 'Vừa xong';
+  if (diff < 3_600_000 && diff >= 0) return `${Math.floor(diff / 60_000)} phút trước`;
+  if (sameDay(d, now)) return fmtClock(iso);
+  const yesterday = new Date(now);
+  yesterday.setDate(yesterday.getDate() - 1);
+  if (sameDay(d, yesterday)) return 'Hôm qua';
+  const dd = String(d.getDate()).padStart(2, '0');
+  const mm = String(d.getMonth() + 1).padStart(2, '0');
+  return d.getFullYear() === now.getFullYear() ? `${dd}/${mm}` : `${dd}/${mm}/${d.getFullYear()}`;
+}
+
+/** Khóa ngày (yyyy-m-d) để nhóm tin nhắn theo ngày trong màn chat. */
+export function dayKey(iso: string): string {
+  const d = new Date(iso);
+  return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+}
+
+/** Nhãn dải phân cách ngày trong chat: "Hôm nay" / "Hôm qua" / dd/MM/yyyy. */
+export function dayLabel(iso: string): string {
+  const d = new Date(iso);
+  const now = new Date();
+  if (sameDay(d, now)) return 'Hôm nay';
+  const yesterday = new Date(now);
+  yesterday.setDate(yesterday.getDate() - 1);
+  if (sameDay(d, yesterday)) return 'Hôm qua';
+  const dd = String(d.getDate()).padStart(2, '0');
+  const mm = String(d.getMonth() + 1).padStart(2, '0');
+  return `${dd}/${mm}/${d.getFullYear()}`;
+}
+
+/** Bỏ dấu để tìm tên không cần gõ đúng dấu (chat: tìm bạn học). */
+export function fold(s: string): string {
+  return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+}
