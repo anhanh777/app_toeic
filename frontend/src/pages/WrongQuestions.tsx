@@ -41,6 +41,17 @@ export default function WrongQuestions() {
     }, { replace: true });
   };
 
+  // Đoạn văn Reading IELTS: chỉ hiện 1 lần mỗi đoạn trong danh sách
+  // đang hiện — câu sai đầu tiên của mỗi passageText. (TOEIC giữ nguyên.)
+  const passageFirstIds = (() => {
+    const ids = new Set<string>();
+    const seen = new Set<string>();
+    for (const q of items) {
+      if (q.passageText && !seen.has(q.passageText)) { seen.add(q.passageText); ids.add(q.id); }
+    }
+    return ids;
+  })();
+
   const review = async (q: Item) => {
     const sel = selected[q.id];
     if (!sel) return;
@@ -86,7 +97,7 @@ export default function WrongQuestions() {
         return (
           <div key={q.id} className="card">
             <p className="tag">{isIelts ? partNameFor(q.part, ex) : partName(q.part)} • Sai {q.wrongCount ?? 1} lần</p>
-            {q.passageText && <div className="passage">{q.passageText}</div>}
+            {q.passageText && (!isIelts || passageFirstIds.has(q.id)) && <div className="passage">{q.passageText}</div>}
             <p><strong>{q.content}</strong></p>
             {/* choosing_title dùng lại nút .option như multiple_choice;
                 các dạng IELTS còn lại (kể cả list_selection, 4 dạng điền

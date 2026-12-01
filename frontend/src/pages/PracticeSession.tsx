@@ -389,6 +389,11 @@ export default function PracticeSession() {
     else blocks.push({ key: q.id, part: q.part, passageText: q.passageText, questions: [{ q, n, label }] });
   });
 
+  // Transcript nghe IELTS: chỉ hiện 1 lần mỗi Section — dưới câu đầu
+  // tiên của mỗi khối (passageId) trong danh sách câu đang hiện. Các
+  // câu còn lại cùng Section chỉ hiện giải thích, không in lại transcript.
+  const firstQuestionIds = new Set(blocks.map(b => b.questions[0].q.id));
+
   // Hàng nộp đáp án + checkbox đoán mò của 1 câu — dùng chung cho câu
   // render thường (renderQuestion) và câu trong khối ghi chú / bảng
   // matching (renderGradingStrip). Logic y hệt như trước khi tách.
@@ -467,9 +472,11 @@ export default function PracticeSession() {
               {result.explanation && <p><strong>Giải thích:</strong> {result.explanation}</p>}
               {/* Transcript chỉ ở câu nghe (part 1–4) và CHỈ là script thật:
                  API không còn trả đoạn văn/bảng minh họa dưới tên transcript
-                 (TOEIC P3/P4: bảng đó đã hiện 1 lần phía trên). Luyện cả đề:
-                 tính theo Part của từng câu. */}
-              {q.part <= 4 && result.transcript && <p><strong>Transcript:</strong> {result.transcript}</p>}
+                 (TOEIC P3/P4: bảng đó đã hiện 1 lần phía trên). IELTS: chỉ
+                 hiện dưới câu ĐẦU TIÊN của mỗi Section (câu đầu của mỗi
+                 khối passageId) để khỏi lặp lại cả script dưới từng câu.
+                 TOEIC giữ như cũ. Luyện cả đề: tính theo Part của từng câu. */}
+              {q.part <= 4 && result.transcript && (!isIelts || firstQuestionIds.has(q.id)) && <p><strong>Transcript:</strong> {result.transcript}</p>}
             </>
           );
         })()}
