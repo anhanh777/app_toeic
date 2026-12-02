@@ -908,13 +908,13 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
     marginBottom: SPACING.sm,
   },
-  modeOption: { flex: 1, paddingVertical: SPACING.sm, paddingHorizontal: SPACING.md, alignItems: 'center', justifyContent: 'center' },
+  modeOption: { flex: 1, paddingVertical: SPACING.sm, paddingHorizontal: SPACING.md, alignItems: 'center', justifyContent: 'center', minHeight: 44 },
   disabled: { opacity: 0.6 },
   // Box dich nhanh (Google Dich) — chan cuoi danh sach cau hoi.
   translateBox: { borderWidth: 1, borderRadius: RADIUS.card, padding: SPACING.lg, gap: SPACING.md, width: '100%' },
   translateLang: { flexDirection: 'row', alignItems: 'center', gap: SPACING.sm },
   translateLangLabel: { flex: 1, textAlign: 'center', fontWeight: '700' },
-  translateSwap: { borderWidth: 1, borderRadius: RADIUS.button, paddingVertical: SPACING.sm, paddingHorizontal: SPACING.md, alignItems: 'center', justifyContent: 'center' },
+  translateSwap: { borderWidth: 1, borderRadius: RADIUS.button, paddingVertical: SPACING.sm, paddingHorizontal: SPACING.md, alignItems: 'center', justifyContent: 'center', minHeight: 44, minWidth: 44 },
   translateInput: { borderWidth: 1, borderRadius: RADIUS.button, paddingHorizontal: SPACING.md, paddingVertical: SPACING.sm, minHeight: 64, textAlignVertical: 'top' },
   translateResult: { borderWidth: 1, borderRadius: RADIUS.button, paddingHorizontal: SPACING.md, paddingVertical: SPACING.sm, lineHeight: 22 },
 });

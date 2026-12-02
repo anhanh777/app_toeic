@@ -861,7 +861,7 @@ const styles = StyleSheet.create({
   timer: { borderWidth: 1, borderRadius: RADIUS.pill, paddingHorizontal: SPACING.md, paddingVertical: SPACING.sm, fontWeight: '700', fontVariant: ['tabular-nums'] },
   // Nút ⋮ mở menu thi thử (Phương án A): tròn, viền 1px; lively thêm
   // viền 2px + bóng cứng dưới qua themedChip (đặt cuối mảng style).
-  menuBtn: { width: 40, height: 40, borderRadius: 20, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+  menuBtn: { width: 44, height: 44, borderRadius: 22, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   // Bottom-sheet menu ⋮ — mẫu theo WordLookupModal: nền mờ bấm ngoài
   // để đóng, sheet trượt từ dưới lên, bo góc trên.
   sheetBackdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.4)', justifyContent: 'flex-end' },
@@ -891,16 +891,16 @@ const styles = StyleSheet.create({
   card: { borderWidth: 1, borderRadius: RADIUS.card, padding: SPACING.md, gap: SPACING.sm, width: '100%' },
   label: { fontWeight: '700', flexWrap: 'wrap' },
   tabs: { gap: SPACING.sm },
-  tab: { borderWidth: 1, borderRadius: RADIUS.button, paddingVertical: SPACING.sm, paddingHorizontal: SPACING.md, alignItems: 'center' },
+  tab: { borderWidth: 1, borderRadius: RADIUS.button, paddingVertical: SPACING.sm, paddingHorizontal: SPACING.md, alignItems: 'center', justifyContent: 'center', minHeight: 44 },
   partGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: SPACING.sm },
-  partChip: { borderWidth: 1, borderRadius: RADIUS.button, paddingVertical: SPACING.sm, paddingHorizontal: SPACING.md, flexGrow: 1, flexBasis: '45%', maxWidth: '48%', justifyContent: 'center' },
+  partChip: { borderWidth: 1, borderRadius: RADIUS.button, paddingVertical: SPACING.sm, paddingHorizontal: SPACING.md, flexGrow: 1, flexBasis: '45%', maxWidth: '48%', justifyContent: 'center', minHeight: 44 },
   setList: { gap: SPACING.sm },
-  setRow: { borderWidth: 1, borderRadius: RADIUS.button, paddingVertical: SPACING.sm, paddingHorizontal: SPACING.md },
+  setRow: { borderWidth: 1, borderRadius: RADIUS.button, paddingVertical: SPACING.sm, paddingHorizontal: SPACING.md, minHeight: 44, justifyContent: 'center' },
   // Khoi "Lich su thi thu": 1 dong / 1 lan thi (tieu de + ngay/che do +
   // diem/thoi gian/cau dung + 2 nut Xem lai / Lam lai).
   histRow: { borderWidth: 1, borderRadius: RADIUS.button, paddingVertical: SPACING.sm, paddingHorizontal: SPACING.md, gap: 2 },
   histBtns: { flexDirection: 'row', gap: SPACING.sm, marginTop: SPACING.sm },
-  histBtn: { borderWidth: 1, borderRadius: RADIUS.button, paddingVertical: 6, paddingHorizontal: SPACING.md, alignItems: 'center' },
+  histBtn: { borderWidth: 1, borderRadius: RADIUS.button, paddingVertical: 6, paddingHorizontal: SPACING.md, alignItems: 'center', justifyContent: 'center', minHeight: 44 },
   button: { borderRadius: RADIUS.button, paddingVertical: SPACING.sm, alignItems: 'center', minHeight: 44, justifyContent: 'center' },
   buttonText: { fontWeight: '700', textAlign: 'center' },
   disabled: { opacity: 0.6 },

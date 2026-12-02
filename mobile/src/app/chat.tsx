@@ -306,6 +306,7 @@ const styles = StyleSheet.create({
     borderRadius: RADIUS.pill,
     alignItems: 'center',
     justifyContent: 'center',
+    minHeight: 44,
   },
   newBtnText: { fontWeight: '700' },
   picker: { borderWidth: 1, padding: CARD_PADDING, gap: SPACING.sm },
@@ -314,6 +315,7 @@ const styles = StyleSheet.create({
     borderRadius: RADIUS.pill,
     paddingHorizontal: SPACING.md,
     paddingVertical: SPACING.sm,
+    minHeight: 44,
   },
   pickerList: { maxHeight: 320 },
   pickerRow: {

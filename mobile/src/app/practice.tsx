@@ -305,7 +305,7 @@ const styles = StyleSheet.create({
   title: { fontWeight: '700' },
   tabs: { flexDirection: 'row', gap: SPACING.sm, flexWrap: 'wrap' },
   // 2 tab chia đều nửa màn — trước đây flexGrow theo nội dung nên tab dài lấn tab ngắn.
-  tab: { borderWidth: 1, borderRadius: RADIUS.pill, paddingHorizontal: SPACING.md, paddingVertical: SPACING.sm, flex: 1, alignItems: 'center', justifyContent: 'center' },
+  tab: { borderWidth: 1, borderRadius: RADIUS.pill, paddingHorizontal: SPACING.md, paddingVertical: SPACING.sm, flex: 1, alignItems: 'center', justifyContent: 'center', minHeight: 44 },
   list: { gap: SPACING.sm, paddingBottom: SPACING.xl },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: SPACING.md },
   card: { borderWidth: 1, borderRadius: RADIUS.card, padding: CARD_PADDING, gap: SPACING.xs, width: '100%' },

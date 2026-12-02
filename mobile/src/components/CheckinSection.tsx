@@ -317,6 +317,8 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     paddingHorizontal: 16,
     alignItems: 'center',
+    justifyContent: 'center',
+    minHeight: 44,
     marginBottom: 8,
   },
   checkinBtnText: { fontWeight: '700', textAlign: 'center', flexWrap: 'wrap' },
@@ -329,7 +331,7 @@ const styles = StyleSheet.create({
   bar: { height: 8, borderRadius: 999, overflow: 'hidden', marginTop: 6 },
   barFill: { height: '100%', borderRadius: 999 },
   calHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 14, marginBottom: 6 },
-  navBtn: { borderWidth: 1, borderRadius: 8, paddingVertical: 6, paddingHorizontal: 10 },
+  navBtn: { borderWidth: 1, borderRadius: 8, paddingVertical: 6, paddingHorizontal: 10, minHeight: 44, justifyContent: 'center' },
   calTitle: { fontWeight: '700', flexShrink: 1, textAlign: 'center' }, // Hàng tháng: 2 nút + tiêu đề tràn ở Rất lớn nếu tiêu đề không co lại
   calGrid: { flexDirection: 'row', flexWrap: 'wrap' },
   calCell: { width: '14.28%', alignItems: 'center', justifyContent: 'center', paddingVertical: 2 },
@@ -347,5 +349,5 @@ const styles = StyleSheet.create({
   },
   historyDate: { flexShrink: 0 },
   historyStatus: { textAlign: 'right', flexShrink: 1 },
-  moreBtn: { borderWidth: 1, borderRadius: 8, paddingVertical: 8, alignItems: 'center', marginTop: 10 },
+  moreBtn: { borderWidth: 1, borderRadius: 8, paddingVertical: 8, alignItems: 'center', justifyContent: 'center', minHeight: 44, marginTop: 10 },
 });

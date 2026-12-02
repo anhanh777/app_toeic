@@ -429,6 +429,8 @@ const styles = StyleSheet.create({
     borderRadius: RADIUS.pill,
     paddingHorizontal: SPACING.md,
     paddingVertical: SPACING.sm,
+    minHeight: 44,
+    justifyContent: 'center',
   },
   loadMoreText: { fontWeight: '700' },
   dayWrap: { alignItems: 'center', paddingVertical: SPACING.sm },
@@ -459,6 +461,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: SPACING.md,
     paddingVertical: SPACING.sm,
     maxHeight: 110,
+    minHeight: 44,
   },
   send: {
     width: 44,

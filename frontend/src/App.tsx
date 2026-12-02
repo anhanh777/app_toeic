@@ -298,7 +298,7 @@ function Layout() {
           ) : (
             brand.logoEmoji
           )}{' '}
-          {brand.name} — {examLabel}
+          {brand.name} <span className="brand-exam">— {examLabel}</span>
         </Link>
         {user && exam && (
           <nav>

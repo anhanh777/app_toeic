@@ -746,7 +746,7 @@ const styles = StyleSheet.create({
   bar: { height: 8, borderRadius: 4, overflow: 'hidden', width: '100%' },
   barFill: { height: '100%', borderRadius: 4 },
   tabs: { flexDirection: 'row', gap: SPACING.sm, flexWrap: 'wrap' },
-  tab: { borderWidth: 1, borderRadius: RADIUS.pill, paddingHorizontal: SPACING.md, paddingVertical: SPACING.sm },
+  tab: { borderWidth: 1, borderRadius: RADIUS.pill, paddingHorizontal: SPACING.md, paddingVertical: SPACING.sm, minHeight: 44, justifyContent: 'center' },
   rowCard: { borderWidth: 1, borderRadius: RADIUS.card, padding: CARD_PADDING, gap: SPACING.xs, width: '100%' },
   gate: { gap: SPACING.sm },
   detailBlock: { gap: SPACING.xs },

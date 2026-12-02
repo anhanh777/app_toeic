@@ -835,6 +835,8 @@ const styles = StyleSheet.create({
     borderRadius: RADIUS.pill,
     paddingHorizontal: SPACING.md,
     paddingVertical: SPACING.sm,
+    minHeight: 44,
+    justifyContent: 'center',
   },
   pickerWrap: { gap: SPACING.md, width: '100%' },
   title: { fontWeight: '700', textAlign: 'center', flexWrap: 'wrap' },

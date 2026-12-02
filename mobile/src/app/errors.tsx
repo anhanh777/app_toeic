@@ -504,6 +504,8 @@ const styles = StyleSheet.create({
     borderRadius: RADIUS.pill,
     paddingHorizontal: SPACING.md,
     paddingVertical: SPACING.sm,
+    minHeight: 44,
+    justifyContent: 'center',
   },
   panel: {
     borderWidth: 1,
@@ -520,7 +522,7 @@ const styles = StyleSheet.create({
     paddingVertical: SPACING.sm,
     alignItems: 'center',
     justifyContent: 'center',
-    minHeight: 40,
+    minHeight: 44,
   },
   outlineButton: { borderWidth: 1, backgroundColor: 'transparent' },
   smallButtonText: { fontWeight: '700', textAlign: 'center' },

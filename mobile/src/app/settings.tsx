@@ -636,6 +636,8 @@ const styles = StyleSheet.create({
     borderRadius: RADIUS.pill,
     paddingHorizontal: SPACING.md,
     paddingVertical: SPACING.sm,
+    minHeight: 44,
+    justifyContent: 'center',
   },
   row: { flexDirection: 'row', gap: SPACING.sm, width: '100%', alignItems: 'center' },
   smallButton: {

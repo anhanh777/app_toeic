@@ -188,6 +188,8 @@ const styles = StyleSheet.create({
     // hàng thay vì tràn màn hình hẹp khi chữ phóng to.
     flexShrink: 1,
     maxWidth: '100%',
+    minHeight: 44,
+    justifyContent: 'center',
   },
   saveButton: {
     borderRadius: RADIUS.button,

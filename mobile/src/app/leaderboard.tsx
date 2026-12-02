@@ -245,6 +245,8 @@ const styles = StyleSheet.create({
     borderRadius: RADIUS.pill,
     paddingHorizontal: SPACING.md,
     paddingVertical: SPACING.sm,
+    minHeight: 44,
+    justifyContent: 'center',
   },
   error: { flexWrap: 'wrap' },
   loader: { marginTop: SPACING.lg },

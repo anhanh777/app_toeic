@@ -796,6 +796,7 @@ const styles = StyleSheet.create({
     paddingVertical: SPACING.sm,
     alignItems: 'center',
     justifyContent: 'center',
+    minHeight: 44,
   },
   // Hàng lọc trạng thái: trượt ngang 1 hàng.
   filterScroll: { gap: SPACING.sm, paddingRight: SPACING.sm },
@@ -814,6 +815,8 @@ const styles = StyleSheet.create({
     borderRadius: RADIUS.pill,
     paddingHorizontal: SPACING.md,
     paddingVertical: SPACING.sm,
+    minHeight: 44,
+    justifyContent: 'center',
   },
   row: { flexDirection: 'row', gap: SPACING.sm, width: '100%' },
   flexInput: { flex: 1 },

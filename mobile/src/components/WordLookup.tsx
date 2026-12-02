@@ -11,7 +11,7 @@
 // - Danh sách từ đã lưu cache ở module-level (1 lần gọi API mỗi lần mở
 //   trang); các WordText trên cùng trang dùng chung.
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
-import { ActivityIndicator, Modal, Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { ActivityIndicator, Modal, Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { api, type DictionaryEntry, type UserWord } from '../api';
 import { MAX_CONTENT_WIDTH, RADIUS, SPACING } from '../layout';
 import { themedChip, themedButton, useTextSize, useTheme } from '../theme';
@@ -266,7 +266,10 @@ export function WordLookupModal({
           }}
         >
           {pop ? (
-            <>
+            <ScrollView
+              showsVerticalScrollIndicator={false}
+              contentContainerStyle={styles.sheetContent}
+            >
               <View style={styles.sheetHead}>
                 <Text style={[styles.sheetWord, { color: colors.text, fontSize: scaled(18), flexShrink: 1 }]}>{pop.word}</Text>
                 {pop.entry?.phonetic ? (
@@ -315,7 +318,7 @@ export function WordLookupModal({
                   )}
                 </>
               ) : null}
-            </>
+            </ScrollView>
           ) : null}
         </Pressable>
       </Pressable>
@@ -360,14 +363,17 @@ const styles = StyleSheet.create({
     gap: SPACING.sm,
   },
   sheetHead: { flexDirection: 'row', alignItems: 'center', gap: SPACING.sm },
+  // Nội dung sheet cuộn được: nghĩa dài + cỡ chữ Rất lớn + màn hình
+  // thấp (xoay ngang) thì nút "Lưu vào từ vựng" vẫn tới được.
+  sheetContent: { gap: SPACING.sm },
   sheetWord: { fontWeight: '700' },
   sheetPhonetic: { flexShrink: 1, flexWrap: 'wrap' },
   closeButton: {
     marginLeft: 'auto',
     borderWidth: 1,
     borderRadius: RADIUS.pill,
-    width: 36,
-    height: 36,
+    width: 44,
+    height: 44,
     alignItems: 'center',
     justifyContent: 'center',
   },

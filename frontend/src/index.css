@@ -190,6 +190,9 @@ hr{border:none; border-top:1px solid var(--border); margin:1.2rem 0}
 /* Màn hẹp: bảng ghim về 1 cột cho khỏi tràn. */
 @media(max-width:560px){
   .nav-menu{grid-template-columns:1fr}
+  /* 3 ô thống kê xếp dọc cho khỏi bóp chữ (Vocabulary: Từ đã lưu /
+     Đến hạn / Đã thuộc); bản 2 cột (.stat-grid--2, Thi thử) giữ nguyên. */
+  .stat-grid:not(.stat-grid--2){grid-template-columns:1fr}
 }
 .topbar nav a:hover{border-color:var(--border); color:var(--ink); background:var(--surface-soft)}
 .topbar nav a.active{border-color:transparent; color:#fff; background:var(--accent)}
@@ -486,7 +489,7 @@ tbody tr:hover{background:var(--surface-soft)}
 .paper-q:last-child{border-bottom:none; padding-bottom:.15rem}
 /* Đề mục / kết quả chấm trong câu: bỏ margin mặc định của <p> (~1em) */
 .paper-q p{margin:.3rem 0}
-.paper-q > img{display:block; margin:.35rem 0}
+.paper-q > img{display:block; margin:.35rem 0; max-width:100%; height:auto}
 .paper-q label{margin:.35rem 0 .25rem}
 .paper-q .q-num{font-weight:800; color:var(--ink); margin-right:.35rem}
 .paper-q textarea{margin-top:.15rem}
@@ -519,7 +522,7 @@ tbody tr:hover{background:var(--surface-soft)}
     display:grid; grid-template-columns:1.2fr 1fr; gap:0; align-items:start;
   }
   .paper-cluster--split .passage{
-    position:sticky; top:70px; max-height:calc(100vh - 90px);
+    position:sticky; top:4.375rem; max-height:calc(100vh - 90px);
     overflow-y:auto; margin-bottom:0; padding-right:1.25rem;
   }
   /* Đường phân cách giữa 2 cột (cột câu hỏi có viền trái + đệm). */
@@ -601,7 +604,7 @@ tbody tr:hover{background:var(--surface-soft)}
    khi cuộn. pointer-events:none để chip không chặn bấm vào nội dung bên
    dưới; góc phải-trên ít che nội dung nhất (bảng ghi chú nằm góc dưới). */
 .timer-chip{
-  position:fixed; top:72px; right:12px; z-index:20;
+  position:fixed; top:4.5rem; right:12px; z-index:20;
   display:inline-flex; align-items:center; gap:.35rem;
   background:var(--surface); color:var(--ink); font-weight:800; font-size:1rem;
   padding:.45rem .85rem; border:1px solid var(--border); border-radius:999px;
@@ -613,7 +616,7 @@ tbody tr:hover{background:var(--surface-soft)}
    tiêu đề dính để luôn thấy khi cuộn — thay cho chip đồng hồ nổi +
    thanh dưới cũ. top:60px = vừa dưới topbar sticky (~54px); nền
    surface để chữ câu hỏi không lộ qua khi cuộn. */
-.exam-head--mock{position:sticky; top:60px; z-index:15; background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:.55rem .9rem; margin:0 0 .75rem; box-shadow:0 2px 12px rgba(93,64,28,.06)}
+.exam-head--mock{position:sticky; top:3.75rem; z-index:15; background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:.55rem .9rem; margin:0 0 .75rem; box-shadow:0 2px 12px rgba(93,64,28,.06)}
 .exam-head--mock .exam-head-title{flex:1 1 auto; min-width:0}
 .exam-head-right{display:flex; align-items:center; gap:.5rem; flex:0 0 auto}
 .timer-chip--inline{position:static; pointer-events:auto; box-shadow:0 2px 8px rgba(0,0,0,.12)}
@@ -790,7 +793,7 @@ tbody tr:hover{background:var(--surface-soft)}
      nam trong cot phai. */
   .exam-room--sidelayout .exam-head-controls{display:none}
   .room-side{
-    display:flex; flex-direction:column; position:sticky; top:120px; max-height:calc(100vh - 140px);
+    display:flex; flex-direction:column; position:sticky; top:7.5rem; max-height:calc(100vh - 140px);
     overflow-y:auto; background:var(--surface); border:1px solid var(--border);
     border-radius:20px; padding:.8rem; box-shadow:0 2px 12px rgba(93,64,28,.06);
   }
@@ -963,6 +966,10 @@ tbody tr:hover{background:var(--surface-soft)}
   position:fixed; right:1rem; bottom:4.5rem; width:22rem; max-width:calc(100vw - 2rem);
   max-height:60vh; overflow-y:auto; z-index:50; box-shadow:0 8px 24px var(--shadow, rgba(0,0,0,.2));
 }
+/* Màn hẹp (<1100px): thanh dưới .practice-bar dính đáy cao 2–3 hàng
+   (~150–190px) nên panel ghi chú phải nổi cao hơn, không thì đáy panel
+   bị thanh dưới che mất. Màn rộng không có thanh dưới nên giữ 4.5rem. */
+@media(max-width:1099px){.ielts-note-panel{bottom:11rem}}
 /* Nút trông như link (dùng trong danh sách ghi chú). */
 .linklike{background:none; border:none; padding:0; color:var(--accent-dark); font-weight:700; cursor:pointer; text-decoration:underline}
 /* Câu có ghi chú: chấm xanh dương góc trái (phân biệt với chấm cam đánh dấu). */
@@ -1053,6 +1060,29 @@ tbody tr:hover{background:var(--surface-soft)}
   .topbar nav{flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; flex:1 1 auto; min-width:0}
   .topbar nav::-webkit-scrollbar{display:none}
   .topbar nav a{white-space:nowrap}
+  /* Tên thương hiệu được co lại có dấu … thay vì đẩy cả header tràn
+     ngang khi cỡ chữ hệ thống lớn (fontScale tới 1.15). */
+  .topbar .brand{min-width:0; overflow:hidden; text-overflow:ellipsis}
+  /* Menu thả xuống neo theo nút (☰ / avatar / 🔠): nút neo ở màn hẹp
+     nằm xa mép phải nên menu rộng 19–28rem sẽ tràn khỏi mép trái màn
+     hình — màn hẹp neo theo viewport, nằm ngay dưới topbar. */
+  .nav-menu{position:fixed; left:.5rem; right:.5rem; width:auto; top:4.5rem; max-height:calc(100dvh - 5.5rem)}
+  .profile-menu{position:fixed; top:4.5rem; right:.5rem; width:min(19rem, calc(100vw - 1rem))}
+  .text-size-popover{position:fixed; top:4.5rem; left:.5rem; right:.5rem; width:auto; display:flex; justify-content:center}
+  .vocab-tab{padding:.45rem .8rem}
+}
+
+/* Điện thoại nhỏ (≤480px, gồm mốc 360px): header khi đã đăng nhập có
+   tới 6 nút cố định (☰ + 💬 + 🔠 + đổi đề + avatar + 🌙) + tên brand —
+   tổng min-content ~460px nên trang bị cuộn ngang. Thu gọn: ẩn hậu tố
+   "— TOEIC/IELTS" của tên brand (chỉ giữ "AnhAnh"), nút tròn 2.35rem
+   về 2.1rem, siết padding/gap. Sau gọn còn ~347px ở 360px, vừa màn. */
+@media(max-width:480px){
+  .topbar{padding:.6rem .7rem; gap:.45rem}
+  .topbar .brand{font-size:.9rem}
+  .topbar .brand-exam{display:none}
+  .topbar .icon-btn,.topbar .theme-toggle,.topbar .nav-menu-btn,.topbar .avatar-btn:not(.big){width:2.1rem; height:2.1rem; font-size:1.1rem}
+  .topbar-actions{gap:.3rem}
 }
 
 /* ============ IELTS Giai đoạn 1 (v3): Hôm nay, quái, HP ============ */
@@ -1139,7 +1169,7 @@ tbody tr:hover{background:var(--surface-soft)}
 
 /* Tabs dang segmented control + panel chuyen canh muot */
 .vocab-page h1{margin-bottom:.6rem}
-.vocab-tabs{display:inline-flex; gap:.25rem; background:var(--surface-soft); border:1px solid var(--border); border-radius:999px; padding:.3rem; margin-bottom:1rem}
+.vocab-tabs{display:inline-flex; gap:.25rem; flex-wrap:wrap; max-width:100%; background:var(--surface-soft); border:1px solid var(--border); border-radius:999px; padding:.3rem; margin-bottom:1rem}
 .vocab-tab{border:1px solid transparent; background:transparent; border-radius:999px; padding:.45rem 1.1rem; font-weight:700; color:var(--ink-soft); transition:background .2s, color .2s, box-shadow .2s}
 .vocab-tab:hover{color:var(--ink)}
 .vocab-tab--active{background:var(--accent); color:#fff; box-shadow:0 2px 8px color-mix(in srgb, var(--accent) 40%, transparent)}
