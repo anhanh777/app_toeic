@@ -820,6 +820,7 @@ tbody tr:hover{background:var(--surface-soft)}
 .translate-result{font-size:.92rem; line-height:1.5; padding:.5rem .6rem; border-radius:10px; background:var(--surface-soft); border:1px solid var(--border); white-space:pre-wrap; word-break:break-word}
 .translate-error{font-size:.85rem; color:var(--muted); display:flex; flex-direction:column; gap:.3rem}
 .translate-error a{color:var(--accent-dark); font-weight:700}
+.translate-saved{font-size:.85rem; color:var(--accent-dark); font-weight:700}
 /* Bang cau hoi dang luoi doc trong cot phai: cac nut la o vuong nho co
    dinh (so 3 chu so vua khit, khong bi keo thanh oval nhu nut tron);
    moi nhom Part/Section/Passage thu gon duoc — chi nhom dang lam mo.

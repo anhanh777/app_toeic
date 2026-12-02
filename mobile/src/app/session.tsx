@@ -19,7 +19,7 @@ import {
   useWindowDimensions,
 } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
-import { api, type Question } from '../api';
+import { api, type DictionaryEntry, type Question } from '../api';
 import { useExam, type ExamId } from '../exam';
 import {
   columnsForWidth,
@@ -41,6 +41,7 @@ import AudioPlayer from '../components/AudioPlayer';
 import { BackButton } from '../components/BackButton';
 import { useConfirm } from '../components/ConfirmDialog';
 import { LoadingLine } from '../components/LoadingLine';
+import { saveWordFromLookup, useSavedWords } from '../components/WordLookup';
 import PassageView, { type BlankState } from '../components/PassageView';
 import QuestionView, { isListeningOnly, partName, type AnswerResult } from '../components/QuestionView';
 
@@ -77,6 +78,8 @@ function isDuoQuestion(q: Question, exam: ExamId): boolean {
 // rồi bấm Dịch, gọi endpoint public của Google từ máy người dùng.
 // Endpoint không chính thức nên thỉnh thoảng Google chặn (429); khi đó
 // hiện nút mở Google Dịch với sẵn chữ đã gõ.
+// Tra 1 từ tiếng Anh thì có nút "＋ Lưu vào từ vựng": nghĩa lấy đúng bản
+// dịch Google vừa hiện, phiên âm/từ loại/ví dụ lấy thêm từ tra từ điển.
 function TranslateBox() {
   const { colors } = useTheme();
   const { scaled } = useTextSize();
@@ -85,11 +88,33 @@ function TranslateBox() {
   const [result, setResult] = useState('');
   const [loading, setLoading] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [saveFailed, setSaveFailed] = useState(false);
+  const savedWords = useSavedWords();
   const to = from === 'en' ? 'vi' : 'en';
+  const word = text.trim().replace(/^[^A-Za-z]+|[^A-Za-z]+$/g, '');
+  const canSave = from === 'en' && !!result && word !== '' && !/\s/.test(word);
+  const alreadySaved = canSave && savedWords.has(word.toLowerCase());
+  async function saveWord() {
+    if (!canSave || saving || alreadySaved) return;
+    setSaving(true); setSaveFailed(false);
+    try {
+      let entry: DictionaryEntry = { word, meaning_vi: result };
+      try {
+        const d = await api.dictionaryLookup(word);
+        entry = { ...d, word, meaning_vi: result };
+      } catch { /* tra từ điển lỗi thì lưu chay từ + nghĩa Google */ }
+      await saveWordFromLookup(entry);
+    } catch {
+      setSaveFailed(true);
+    } finally {
+      setSaving(false);
+    }
+  }
   async function doTranslate() {
     const q = text.trim();
     if (!q || loading) return;
-    setLoading(true); setFailed(false); setResult('');
+    setLoading(true); setFailed(false); setSaveFailed(false); setResult('');
     try {
       const res = await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=${from}&tl=${to}&dt=t&q=${encodeURIComponent(q)}`);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -133,6 +158,22 @@ function TranslateBox() {
       </Pressable>
       {result ? (
         <Text style={[styles.translateResult, { color: colors.text, borderColor: colors.border }]}>{result}</Text>
+      ) : null}
+      {result && canSave ? (
+        alreadySaved ? (
+          <Text style={{ color: colors.accent, fontWeight: '700', fontSize: scaled(14) }}>✓ Đã có trong từ vựng</Text>
+        ) : (
+          <Pressable
+            style={[styles.button, { borderWidth: 1, borderColor: colors.accent, backgroundColor: 'transparent' }, saving && styles.disabled]}
+            disabled={saving}
+            onPress={() => void saveWord()}
+          >
+            <Text style={[styles.buttonText, { color: colors.accent, fontSize: scaled(14) }]}>{saving ? 'Đang lưu…' : '＋ Lưu vào từ vựng'}</Text>
+          </Pressable>
+        )
+      ) : null}
+      {saveFailed ? (
+        <Text style={{ color: colors.muted, fontSize: scaled(13) }}>Không lưu được, thử lại sau nhé.</Text>
       ) : null}
       {failed ? (
         <View style={{ gap: SPACING.sm }}>

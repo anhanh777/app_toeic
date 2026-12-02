@@ -16,9 +16,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { useSearchParams, Link, useNavigate } from 'react-router-dom';
 import { LoadingLine } from '../uiSettings';
-import { api, type Question } from '../api';
+import { api, type DictionaryEntry, type Question } from '../api';
 import { ErrorBox, ListeningAudio, PassageWithBlanks, QuestionPalette, QuestionText, confirmDialog, partName, type BlankState, type PaletteItemState } from '../components';
-import { WordText } from '../wordLookup';
+import { WordText, saveWordFromLookup, useSavedWords } from '../wordLookup';
 import { isFillIn, isMultiAnswer, paperNumbersFor, parseSelectedLabels, partLabel, questionTypeName, realQuestionNumber, stripLeadingNumber, useExam, useTextSize, wordCount } from '../exam';
 import { IeltsAnswerControl, IeltsMatchingBoard, IeltsNotesBlock, FlagButton, splitGroupSegments } from '../ielts-ui';
 import { clearHighlights, getHighlightCount, highlightSelection, highlightSupported, IeltsNotePanel, IeltsToolsBar, useIeltsNotes } from '../ielts-tools';
@@ -32,17 +32,45 @@ type AnswerResult = { correct: boolean; correctLabel: string; correctText?: stri
 // Dịch — gọi thẳng endpoint public của Google từ trình duyệt người dùng.
 // Endpoint này không chính thức nên thỉnh thoảng Google chặn (429); khi đó
 // hiện nút mở Google Dịch với sẵn chữ đã gõ.
+// Tra 1 từ tiếng Anh thì có nút "＋ Lưu vào từ vựng": nghĩa lấy đúng bản
+// dịch Google vừa hiện, phiên âm/từ loại/ví dụ lấy thêm từ tra từ điển
+// (cùng luồng với popup tra từ trong bài đọc); từ điển lỗi thì vẫn lưu
+// chay từ + nghĩa.
 function TranslateBox() {
   const [text, setText] = useState('');
   const [from, setFrom] = useState<'en' | 'vi'>('en');
   const [result, setResult] = useState('');
   const [loading, setLoading] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [saveFailed, setSaveFailed] = useState(false);
+  const savedWords = useSavedWords();
   const to = from === 'en' ? 'vi' : 'en';
+  // Từ để lưu: chỉ khi chiều Anh→Việt và gõ đúng 1 từ (không có khoảng
+  // trắng); cụm từ/câu không lưu vào từ vựng được.
+  const word = text.trim().replace(/^[^A-Za-z]+|[^A-Za-z]+$/g, '');
+  const canSave = from === 'en' && !!result && word !== '' && !/\s/.test(word);
+  const alreadySaved = canSave && savedWords.has(word.toLowerCase());
+  async function saveWord() {
+    if (!canSave || saving || alreadySaved) return;
+    setSaving(true); setSaveFailed(false);
+    try {
+      let entry: DictionaryEntry = { word, meaning_vi: result };
+      try {
+        const d = await api.dictionaryLookup(word);
+        entry = { ...d, word, meaning_vi: result };
+      } catch { /* tra từ điển lỗi thì lưu chay từ + nghĩa Google */ }
+      await saveWordFromLookup(entry);
+    } catch {
+      setSaveFailed(true);
+    } finally {
+      setSaving(false);
+    }
+  }
   async function doTranslate() {
     const q = text.trim();
     if (!q || loading) return;
-    setLoading(true); setFailed(false); setResult('');
+    setLoading(true); setFailed(false); setSaveFailed(false); setResult('');
     try {
       const res = await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=${from}&tl=${to}&dt=t&q=${encodeURIComponent(q)}`);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -74,6 +102,16 @@ function TranslateBox() {
         {loading ? 'Đang dịch…' : 'Dịch'}
       </button>
       {result && <div className="translate-result">{result}</div>}
+      {result && canSave && (
+        alreadySaved ? (
+          <div className="translate-saved">✓ Đã có trong từ vựng</div>
+        ) : (
+          <button type="button" className="btn btn-sm secondary" disabled={saving} onClick={() => void saveWord()}>
+            {saving ? 'Đang lưu…' : '＋ Lưu vào từ vựng'}
+          </button>
+        )
+      )}
+      {saveFailed && <div className="translate-error">Không lưu được, thử lại sau nhé.</div>}
       {failed && (
         <div className="translate-error">
           Google chặn tạm thời, không dịch được trong box.
