@@ -922,7 +922,7 @@ export default function PracticeSession() {
         </div>
         {/* Đồng hồ nổi (phương án 3): thanh đầu trang không dính nữa, đồng hồ
             tách thành chip cố định góc phải, luôn thấy được khi cuộn. */}
-        {isIelts && <span className="timer-chip" title="Thời gian đã luyện trong buổi này">⏱️ {fmtClock(elapsed)}</span>}
+        {isIelts && <span className="timer-chip" title="Thời gian đã luyện trong buổi này"><span className="timer-chip-ico" aria-hidden="true">⏱️</span> {fmtClock(elapsed)}</span>}
         {usePartAudio && (
           <div className="part-audio">
             <ListeningAudio audioUrl={partMedia[part]} ttsText="" stopKey={`part-${part}`} onError={setError} />

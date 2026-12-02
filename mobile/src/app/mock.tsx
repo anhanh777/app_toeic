@@ -10,7 +10,9 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { router, useLocalSearchParams } from 'expo-router';
 import {
   FlatList,
+  KeyboardAvoidingView,
   Modal,
+  Platform,
   Pressable,
   ScrollView,
   StatusBar,
@@ -762,6 +764,12 @@ export default function MockTestScreen() {
 
   return (
     <SafeAreaView edges={['left', 'right', 'bottom']} style={[styles.safe, { backgroundColor: colors.background }]}>
+      {/* Câu điền từ IELTS: bàn phím iOS che ô nhập khi làm bài — đẩy cả
+          màn thi lên khi gõ, cùng mẫu session (Android đã resize sẵn). */}
+      <KeyboardAvoidingView
+        style={{ flex: 1 }}
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      >
       <View style={[styles.container, { paddingHorizontal: pad, paddingTop: topPad }]}>
         {/* Thanh tiêu đề (Phương án A): tiêu đề + đồng hồ + icon ⋮.
             Số câu đã trả lời + Nộp/Thoát dời vào bottom-sheet của ⋮. */}
@@ -797,6 +805,7 @@ export default function MockTestScreen() {
         />
         <Text style={[styles.line, { color: colors.muted, fontSize: scaled(13) }]}>Nộp bài chỉ 1 lần. Hết giờ hệ thống tự nộp.</Text>
       </View>
+      </KeyboardAvoidingView>
       {/* statusBarTranslucent={false}: sheet không vẽ lấn lên vùng status
           bar — nền mờ chỉ phủ phần nội dung, không tạo dải tối ở trên. */}
       <Modal visible={menuOpen} transparent animationType="slide" statusBarTranslucent={false} onRequestClose={closeMenu}>

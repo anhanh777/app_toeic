@@ -622,8 +622,14 @@ tbody tr:hover{background:var(--surface-soft)}
    Màn >=1100px chip nằm trên vùng trống của cột phải nên không cần chừa. */
 @media(max-width:1099px){
   .exam-room--has-timer .exam-head-title,.exam-room--has-timer .exam-main > .tag{padding-right:7.25rem}
+  /* Đợt 3 — chip gọn ở màn hẹp: chỉ còn giờ (ẩn icon ⏱️), nền nhỏ hơn —
+     vẫn thấy đồng hồ khi cuộn mà che ít nội dung hơn (~65×33px thay vì
+     ~110×38px). Che trực quan vẫn còn (chip fixed góc phải-trên, nhất là
+     cột đáp án ở 768px) nhưng bấm xuyên qua được (pointer-events:none)
+     nên không chặn đáp án; ẩn hẳn thì mất đồng hồ nên không làm vậy. */
+  .exam-room--has-timer .timer-chip{font-size:.85rem; padding:.3rem .6rem; right:8px}
+  .exam-room--has-timer .timer-chip-ico{display:none}
 }
-@media(max-width:640px){.timer-chip{font-size:.9rem; padding:.35rem .65rem; right:8px}}
 /* Menu ⋮ màn Thi thử (Phương án A): đồng hồ + icon ⋮ nằm trong thanh
    tiêu đề dính để luôn thấy khi cuộn — thay cho chip đồng hồ nổi +
    thanh dưới cũ. top:60px = vừa dưới topbar sticky (~54px); nền
@@ -1095,13 +1101,21 @@ tbody tr:hover{background:var(--surface-soft)}
    tới 6 nút cố định (☰ + 💬 + 🔠 + đổi đề + avatar + 🌙) + tên brand —
    tổng min-content ~460px nên trang bị cuộn ngang. Thu gọn: ẩn hậu tố
    "— TOEIC/IELTS" của tên brand (chỉ giữ "AnhAnh"), nút tròn 2.35rem
-   về 2.1rem, siết padding/gap. Sau gọn còn ~347px ở 360px, vừa màn. */
+   về 1.95rem, siết padding/gap. Đợt 3 sửa lại phép tính của đợt 1: đợt 1
+   tính rem theo 16px nên ra ~347px "vừa khít", nhưng fontScale 1.15 thì
+   1rem = 18.4px — tổng thật trước sửa là ~391px (Pastel) và ~440px
+   (Sống động/Hoàng hôn/Rừng/Sakura, do block [data-style] đè padding
+   .topbar thành 1.1rem + brand 1.2rem), brand bị cắt chỉ còn logo + "…".
+   Sau siết còn ~355px ở 360px + fontScale 1.15 (tính theo font hệ thống
+   Roboto/SF ≈ Liberation Bold; font rất rộng như DejaVu có thể vẫn cắt
+   1 ký tự cuối bằng dấu … nhưng trang không bao giờ cuộn ngang nhờ
+   rule ellipsis ở ≤640px). Nút 1.95rem ≈ 36px ở fontScale 1.15. */
 @media(max-width:480px){
-  .topbar{padding:.6rem .7rem; gap:.45rem}
-  .topbar .brand{font-size:.9rem}
+  .topbar{padding:.55rem .5rem; gap:.3rem}
+  .topbar .brand{font-size:.8rem}
   .topbar .brand-exam{display:none}
-  .topbar .icon-btn,.topbar .theme-toggle,.topbar .nav-menu-btn,.topbar .avatar-btn:not(.big){width:2.1rem; height:2.1rem; font-size:1.1rem}
-  .topbar-actions{gap:.3rem}
+  .topbar .icon-btn,.topbar .theme-toggle,.topbar .nav-menu-btn,.topbar .avatar-btn:not(.big){width:1.95rem; height:1.95rem; font-size:1.1rem}
+  .topbar-actions{gap:.2rem}
   /* Thi thử 360px (+ cỡ chữ lớn): tiêu đề đề dài + đồng hồ + ⋮ cùng 1 hàng
      thì tiêu đề chỉ còn ~90px, toàn dấu … — cho tiêu đề trọn 1 hàng,
      đồng hồ + ⋮ xuống hàng 2. */
@@ -3907,3 +3921,15 @@ tbody tr:hover{background:var(--surface-soft)}
 [data-style="lively"] .chat-input{border-width:2px}
 [data-style="lively"] .chat-send{box-shadow:0 3px 0 var(--accent-dark)}
 [data-style="lively"] .chat-day span{border-width:2px; font-weight:800}
+
+/* Đợt 3 — header 360px + fontScale 1.15: các block [data-style] (Sống động /
+   Hoàng hôn / Rừng xanh / Sakura) đặt .topbar{padding:.85rem 1.1rem} và
+   .brand{font-size:1.2rem} với độ ưu tiên cao hơn rule ≤480px ở trên nên
+   chúng đè mất phần siết header. Block này nằm cuối file nên thắng khi
+   hòa độ ưu tiên, kéo lại đúng giá trị gọn cho mọi style khi màn ≤480px.
+   (Chỉ padding + cỡ chữ brand cần kéo lại — gap và cỡ nút không bị
+   block [data-style] nào đè.) */
+@media(max-width:480px){
+  [data-style] .topbar{padding:.55rem .5rem}
+  [data-style] .topbar .brand{font-size:.8rem}
+}

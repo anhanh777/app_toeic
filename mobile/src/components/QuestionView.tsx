@@ -14,7 +14,7 @@
 //   đã hiện phía trên).
 import { memo, useState } from 'react';
 import { Image } from 'expo-image';
-import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import type { Question } from '../api';
 import type { ExamId } from '../exam';
 import {
@@ -143,6 +143,12 @@ function QuestionViewInner({
   // Trước khi nạp xong giữ chiều cao 220 làm chỗ giữ (tránh nhảy layout).
   const [imgAspect, setImgAspect] = useState<number | null>(null);
   const [prevImgUrl, setPrevImgUrl] = useState(q.imageUrl);
+  // Guard ảnh dọc (hiếm, chưa có trong dữ liệu thật): ảnh ngang Part 1
+  // tỉ lệ ~3:2 → cao ~220dp, không chạm cap; ảnh dọc tỉ lệ 1:2 thì
+  // width 100% sẽ cao ~650dp — chặn ở 60% chiều cao màn, contentFit
+  // "contain" giữ nguyên tỉ lệ (letterbox 2 bên), không crop.
+  const { height: winHeight } = useWindowDimensions();
+  const imgMaxHeight = Math.round(winHeight * 0.6);
   if (prevImgUrl !== q.imageUrl) {
     setPrevImgUrl(q.imageUrl);
     setImgAspect(null);
@@ -169,7 +175,7 @@ function QuestionViewInner({
       {q.imageUrl ? (
         <Image
           source={{ uri: q.imageUrl }}
-          style={[styles.image, imgAspect ? { height: undefined, aspectRatio: imgAspect } : null, isLively && { borderRadius: 16 }]}
+          style={[styles.image, imgAspect ? { height: undefined, aspectRatio: imgAspect, maxHeight: imgMaxHeight } : null, isLively && { borderRadius: 16 }]}
           onLoad={(e) => {
             const { width: w, height: h } = e.source;
             if (w > 0 && h > 0) setImgAspect(w / h);

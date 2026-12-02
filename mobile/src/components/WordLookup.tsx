@@ -247,7 +247,12 @@ export function WordLookupModal({
 }) {
   const { colors } = useTheme();
   const { scaled } = useTextSize();
-  const { height } = useWindowDimensions();
+  // Xoay ngang: chiều cao màn là chiều hẹp (~360dp) nên 70% chỉ còn
+  // ~250dp cho cả sheet — vùng nghĩa cuộn chỉ còn ~140dp. Nới lên 92%
+  // khi xoay ngang (vẫn chừa dải backdrop phía trên để bấm đóng);
+  // màn dọc giữ 70% như cũ.
+  const { height, width } = useWindowDimensions();
+  const sheetMaxHeight = Math.round(height * (width > height ? 0.92 : 0.7));
   return (
     <Modal visible={!!pop} transparent animationType="slide" onRequestClose={onClose}>
       <Pressable style={styles.backdrop} onPress={onClose}>
@@ -257,7 +262,7 @@ export function WordLookupModal({
             {
               backgroundColor: colors.surface,
               borderColor: colors.border,
-              maxHeight: Math.round(height * 0.7),
+              maxHeight: sheetMaxHeight,
               maxWidth: MAX_CONTENT_WIDTH,
             },
           ]}
