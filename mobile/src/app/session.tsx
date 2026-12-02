@@ -9,10 +9,12 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { router, useLocalSearchParams } from 'expo-router';
 import {
   FlatList,
+  Linking,
   Pressable,
   StatusBar,
   StyleSheet,
   Text,
+  TextInput,
   View,
   useWindowDimensions,
 } from 'react-native';
@@ -69,6 +71,79 @@ function groupBlocks(questions: Question[], exam: ExamId): Block[] {
 function isDuoQuestion(q: Question, exam: ExamId): boolean {
   const t = q.questionType || 'multiple_choice';
   return q.part >= 5 && (t === 'multiple_choice' || t === 'choosing_title') && !isListeningOnly(q, exam);
+}
+
+// Box dịch nhanh (Google Dịch) — port của TranslateBox bên web: gõ chữ
+// rồi bấm Dịch, gọi endpoint public của Google từ máy người dùng.
+// Endpoint không chính thức nên thỉnh thoảng Google chặn (429); khi đó
+// hiện nút mở Google Dịch với sẵn chữ đã gõ.
+function TranslateBox() {
+  const { colors } = useTheme();
+  const { scaled } = useTextSize();
+  const [text, setText] = useState('');
+  const [from, setFrom] = useState<'en' | 'vi'>('en');
+  const [result, setResult] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const to = from === 'en' ? 'vi' : 'en';
+  async function doTranslate() {
+    const q = text.trim();
+    if (!q || loading) return;
+    setLoading(true); setFailed(false); setResult('');
+    try {
+      const res = await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=${from}&tl=${to}&dt=t&q=${encodeURIComponent(q)}`);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data: unknown = await res.json();
+      const segs = Array.isArray(data) ? (data[0] as unknown[]) : [];
+      const out = segs.map(s => (Array.isArray(s) && typeof s[0] === 'string' ? s[0] : '')).join('');
+      if (!out) throw new Error('empty');
+      setResult(out);
+    } catch {
+      setFailed(true);
+    } finally {
+      setLoading(false);
+    }
+  }
+  const openGoogle = `https://translate.google.com/?sl=${from}&tl=${to}&text=${encodeURIComponent(text.trim())}&op=translate`;
+  return (
+    <View style={[styles.translateBox, { backgroundColor: colors.surface, borderColor: colors.border }, themedCard(colors)]}>
+      <Text style={{ color: colors.text, fontWeight: '700', fontSize: scaled(16) }}>🌐 Dịch nhanh</Text>
+      <View style={styles.translateLang}>
+        <Text style={[styles.translateLangLabel, { color: colors.text }]}>{from === 'en' ? 'Tiếng Anh' : 'Tiếng Việt'}</Text>
+        <Pressable style={[styles.translateSwap, { borderColor: colors.border }]} onPress={() => { setFrom(from === 'en' ? 'vi' : 'en'); setResult(''); setFailed(false); }} accessibilityLabel="Đổi chiều dịch">
+          <Text style={{ color: colors.text, fontSize: scaled(15) }}>⇄</Text>
+        </Pressable>
+        <Text style={[styles.translateLangLabel, { color: colors.text }]}>{to === 'vi' ? 'Tiếng Việt' : 'Tiếng Anh'}</Text>
+      </View>
+      <TextInput
+        style={[styles.translateInput, { color: colors.text, borderColor: colors.border }]}
+        value={text}
+        onChangeText={setText}
+        multiline
+        placeholder={from === 'en' ? 'Gõ tiếng Anh cần dịch…' : 'Gõ tiếng Việt cần dịch…'}
+        placeholderTextColor={colors.muted}
+        onSubmitEditing={() => void doTranslate()}
+      />
+      <Pressable
+        style={[styles.button, { backgroundColor: colors.accent }, themedButton(colors), (!text.trim() || loading) && styles.disabled]}
+        disabled={loading || !text.trim()}
+        onPress={() => void doTranslate()}
+      >
+        <Text style={[styles.buttonText, { color: colors.onAccent, fontSize: scaled(14) }]}>{loading ? 'Đang dịch…' : 'Dịch'}</Text>
+      </Pressable>
+      {result ? (
+        <Text style={[styles.translateResult, { color: colors.text, borderColor: colors.border }]}>{result}</Text>
+      ) : null}
+      {failed ? (
+        <View style={{ gap: SPACING.sm }}>
+          <Text style={{ color: colors.muted, fontSize: scaled(13) }}>Google chặn tạm thời, không dịch được trong box.</Text>
+          <Pressable onPress={() => void Linking.openURL(openGoogle)}>
+            <Text style={{ color: colors.accent, fontWeight: '700', fontSize: scaled(14) }}>Mở Google Dịch →</Text>
+          </Pressable>
+        </View>
+      ) : null}
+    </View>
+  );
 }
 
 /** Chuyển blocks thành các hàng FlatList: khối có đoạn văn giữ nguyên;
@@ -681,6 +756,7 @@ export default function PracticeSessionScreen() {
             ) : undefined
           }
           {...LIST_DEFAULTS_WITH_MEDIA}
+          ListFooterComponent={<TranslateBox />}
         />
         <View style={[styles.bottomBar, { backgroundColor: colors.surface, borderTopColor: colors.border }]}>
           <Text
@@ -774,4 +850,11 @@ const styles = StyleSheet.create({
   },
   modeOption: { flex: 1, paddingVertical: SPACING.sm, paddingHorizontal: SPACING.md, alignItems: 'center', justifyContent: 'center' },
   disabled: { opacity: 0.6 },
+  // Box dich nhanh (Google Dich) — chan cuoi danh sach cau hoi.
+  translateBox: { borderWidth: 1, borderRadius: RADIUS.card, padding: SPACING.lg, gap: SPACING.md, width: '100%' },
+  translateLang: { flexDirection: 'row', alignItems: 'center', gap: SPACING.sm },
+  translateLangLabel: { flex: 1, textAlign: 'center', fontWeight: '700' },
+  translateSwap: { borderWidth: 1, borderRadius: RADIUS.button, paddingVertical: SPACING.sm, paddingHorizontal: SPACING.md, alignItems: 'center', justifyContent: 'center' },
+  translateInput: { borderWidth: 1, borderRadius: RADIUS.button, paddingHorizontal: SPACING.md, paddingVertical: SPACING.sm, minHeight: 64, textAlignVertical: 'top' },
+  translateResult: { borderWidth: 1, borderRadius: RADIUS.button, paddingHorizontal: SPACING.md, paddingVertical: SPACING.sm, lineHeight: 22 },
 });

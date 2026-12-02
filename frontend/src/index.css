@@ -811,6 +811,15 @@ tbody tr:hover{background:var(--surface-soft)}
 .room-side-filter{display:flex; flex-direction:column; gap:.3rem; font-weight:700; font-size:.9rem}
 .room-side-filter select{width:100%}
 .room-side-toggle .btn{flex:1 1 0; padding:.45rem .25rem; font-size:.85rem; line-height:1.3}
+/* Box dich nhanh (Google Dich) o cot phai: nam duoi nut Xem ket qua. */
+.room-side-translate{flex-shrink:0; margin-top:.9rem; padding-top:.9rem; border-top:1px solid var(--border); display:flex; flex-direction:column; gap:.5rem}
+.translate-lang{display:flex; align-items:center; gap:.4rem; font-size:.85rem; font-weight:700}
+.translate-lang span{flex:1; text-align:center}
+.translate-lang .btn{flex:0 0 auto; padding:.2rem .5rem}
+.room-side-translate textarea{width:100%; resize:vertical; min-height:2.6rem; font-size:.9rem; line-height:1.45}
+.translate-result{font-size:.92rem; line-height:1.5; padding:.5rem .6rem; border-radius:10px; background:var(--surface-soft); border:1px solid var(--border); white-space:pre-wrap; word-break:break-word}
+.translate-error{font-size:.85rem; color:var(--muted); display:flex; flex-direction:column; gap:.3rem}
+.translate-error a{color:var(--accent-dark); font-weight:700}
 /* Bang cau hoi dang luoi doc trong cot phai: cac nut la o vuong nho co
    dinh (so 3 chu so vua khit, khong bi keo thanh oval nhu nut tron);
    moi nhom Part/Section/Passage thu gon duoc — chi nhom dang lam mo.

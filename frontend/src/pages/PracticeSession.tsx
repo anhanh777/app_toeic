@@ -28,6 +28,62 @@ import { recordExposureForText } from '../vocabExposure';
 
 type AnswerResult = { correct: boolean; correctLabel: string; correctText?: string; explanation?: string; transcript?: string; xpAwarded?: number; marks?: number; maxMarks?: number };
 
+// Box dịch nhanh (Google Dịch, miễn phí, không cần key): gõ chữ rồi bấm
+// Dịch — gọi thẳng endpoint public của Google từ trình duyệt người dùng.
+// Endpoint này không chính thức nên thỉnh thoảng Google chặn (429); khi đó
+// hiện nút mở Google Dịch với sẵn chữ đã gõ.
+function TranslateBox() {
+  const [text, setText] = useState('');
+  const [from, setFrom] = useState<'en' | 'vi'>('en');
+  const [result, setResult] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const to = from === 'en' ? 'vi' : 'en';
+  async function doTranslate() {
+    const q = text.trim();
+    if (!q || loading) return;
+    setLoading(true); setFailed(false); setResult('');
+    try {
+      const res = await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=${from}&tl=${to}&dt=t&q=${encodeURIComponent(q)}`);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data: unknown = await res.json();
+      const segs = Array.isArray(data) ? (data[0] as unknown[]) : [];
+      const out = segs.map(s => (Array.isArray(s) && typeof s[0] === 'string' ? s[0] : '')).join('');
+      if (!out) throw new Error('empty');
+      setResult(out);
+    } catch {
+      setFailed(true);
+    } finally {
+      setLoading(false);
+    }
+  }
+  const openGoogle = `https://translate.google.com/?sl=${from}&tl=${to}&text=${encodeURIComponent(text.trim())}&op=translate`;
+  return (
+    <div className="room-side-block room-side-translate">
+      <h3 className="room-side-title">🌐 Dịch nhanh</h3>
+      <div className="translate-lang">
+        <span>{from === 'en' ? 'Tiếng Anh' : 'Tiếng Việt'}</span>
+        <button type="button" className="btn btn-sm secondary" title="Đổi chiều dịch" aria-label="Đổi chiều dịch"
+          onClick={() => { setFrom(from === 'en' ? 'vi' : 'en'); setResult(''); setFailed(false); }}>⇄</button>
+        <span>{to === 'vi' ? 'Tiếng Việt' : 'Tiếng Anh'}</span>
+      </div>
+      <textarea value={text} onChange={e => setText(e.target.value)} rows={2}
+        placeholder={from === 'en' ? 'Gõ tiếng Anh cần dịch…' : 'Gõ tiếng Việt cần dịch…'} aria-label="Chữ cần dịch"
+        onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); void doTranslate(); } }} />
+      <button type="button" className="btn btn-sm" disabled={loading || !text.trim()} onClick={() => void doTranslate()}>
+        {loading ? 'Đang dịch…' : 'Dịch'}
+      </button>
+      {result && <div className="translate-result">{result}</div>}
+      {failed && (
+        <div className="translate-error">
+          Google chặn tạm thời, không dịch được trong box.
+          <a href={openGoogle} target="_blank" rel="noreferrer">Mở Google Dịch →</a>
+        </div>
+      )}
+    </div>
+  );
+}
+
 export default function PracticeSession() {
   const [params] = useSearchParams();
   const nav = useNavigate();
@@ -925,6 +981,7 @@ export default function PracticeSession() {
             )}
           </span>
         </div>
+        <TranslateBox />
       </aside>
     </div>
   );
