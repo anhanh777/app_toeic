@@ -209,6 +209,11 @@ export default function PracticeSessionScreen() {
   const [questions, setQuestions] = useState<Question[]>([]);
   const [selectedById, setSelectedById] = useState<Record<string, string>>({});
   const [resultById, setResultById] = useState<Record<string, AnswerResult>>({});
+  // Đang chờ API chấm câu nào (nút Nộp của câu đó hiện spinner + khóa
+  // lại) và đang chấm tất cả (nút Nộp tất cả hiện tiến độ từng câu).
+  const [submittingId, setSubmittingId] = useState<string | null>(null);
+  const [submittingAll, setSubmittingAll] = useState(false);
+  const [submitAllProgress, setSubmitAllProgress] = useState<{ done: number; total: number } | null>(null);
   const [guessedById, setGuessedById] = useState<Record<string, boolean>>({});
   const [causeById, setCauseById] = useState<Record<string, string>>({});
   const [error, setError] = useState<string | null>(null);
@@ -349,11 +354,14 @@ export default function PracticeSessionScreen() {
         return;
       }
       try {
+        setSubmittingId(q.id);
         const r = await api.practiceAnswer(q.id, selected);
         setResultById((m) => ({ ...m, [q.id]: r }));
         setScore((s) => ({ correct: s.correct + (r.correct ? 1 : 0), done: s.done + 1 }));
       } catch (e) {
         setError(e instanceof Error ? e.message : String(e));
+      } finally {
+        setSubmittingId(null);
       }
     },
     [],
@@ -380,30 +388,36 @@ export default function PracticeSessionScreen() {
         }
       }
       // (b) Chấm tuần tự các câu đã làm, chưa chấm.
-      let correct = 0;
-      let done = 0;
-      for (const q of qs) {
-        const r = res[q.id];
-        if (r) {
-          done += 1;
-          if (r.correct) correct += 1;
+      const answeredCount = qs.filter((q) => sel[q.id]).length;
+      setSubmittingAll(true);
+      setSubmitAllProgress({ done: 0, total: answeredCount });
+      try {
+        let correct = 0;
+        let done = 0;
+        for (const q of qs) {
+          const r = res[q.id];
+          if (r) {
+            done += 1;
+            if (r.correct) correct += 1;
+          }
         }
-      }
-      for (const q of qs) {
-        const v = sel[q.id];
-        if (!v || res[q.id]) continue;
-        try {
-          const r = await api.practiceAnswer(q.id, v);
-          setResultById((m) => ({ ...m, [q.id]: r }));
-          correct += r.correct ? 1 : 0;
-          done += 1;
-          setScore({ correct, done });
-        } catch (e) {
-          setError(e instanceof Error ? e.message : String(e));
-          setScore({ correct, done });
-          return;
+        setSubmitAllProgress({ done, total: answeredCount });
+        for (const q of qs) {
+          const v = sel[q.id];
+          if (!v || res[q.id]) continue;
+          try {
+            const r = await api.practiceAnswer(q.id, v);
+            setResultById((m) => ({ ...m, [q.id]: r }));
+            correct += r.correct ? 1 : 0;
+            done += 1;
+            setScore({ correct, done });
+            setSubmitAllProgress({ done, total: answeredCount });
+          } catch (e) {
+            setError(e instanceof Error ? e.message : String(e));
+            setScore({ correct, done });
+            return;
+          }
         }
-      }
       // (b2) Câu chưa làm: hiện đáp án đúng + giải thích (reveal —
       // backend không ghi attempt/câu sai/XP). Lỗi thì bỏ qua, câu đó
       // giữ nguyên dòng "Chưa làm".
@@ -420,6 +434,10 @@ export default function PracticeSessionScreen() {
       // (c) Xong: câu chưa làm tính là sai trong tổng số.
       setSubmittedAll(true);
       setScore({ correct, done: qs.length });
+      } finally {
+        setSubmittingAll(false);
+        setSubmitAllProgress(null);
+      }
     };
     const { selectedById: sel, questions: qs } = stateRef.current;
     const answered = qs.filter((q) => sel[q.id]).length;
@@ -477,6 +495,7 @@ export default function PracticeSessionScreen() {
           mode="practice"
           result={result}
           onSubmit={handleSubmit}
+          submitting={submittingId === q.id}
           // Nộp tất cả: ẩn nút nộp từng câu; sau khi nộp, khóa cả câu
           // chưa làm (không gọi API cho đáp án rỗng).
           hideSubmitButton={gradingMode === 'submit-all'}
@@ -500,7 +519,7 @@ export default function PracticeSessionScreen() {
       exam, selectedById, resultById, guessedById, causeById, headingCounts,
       handleSelect, handleSubmit, handleGuessedChange, handleCauseLogged,
       handleAudioError, isListening, usePartAudio, partMedia,
-      gradingMode, submittedAll,
+      gradingMode, submittedAll, submittingId,
     ],
   );
 
@@ -778,12 +797,12 @@ export default function PracticeSessionScreen() {
           </Pressable>
           {gradingMode === 'submit-all' && !submittedAll ? (
             <Pressable
-              style={[styles.barButton, { backgroundColor: colors.accent }, answeredCount === 0 && styles.disabled, themedButton(colors)]}
-              disabled={answeredCount === 0}
+              style={[styles.barButton, { backgroundColor: colors.accent }, (answeredCount === 0 || submittingAll) && styles.disabled, themedButton(colors)]}
+              disabled={answeredCount === 0 || submittingAll}
               onPress={handleSubmitAll}
             >
               <Text style={{ color: colors.onAccent, fontSize: scaled(14), fontWeight: '700' }}>
-                Nộp tất cả · {answeredCount}/{questions.length} câu
+                {submittingAll ? `Đang chấm…${submitAllProgress ? ` ${submitAllProgress.done}/${submitAllProgress.total}` : ''}` : `Nộp tất cả · ${answeredCount}/${questions.length} câu`}
               </Text>
             </Pressable>
           ) : (

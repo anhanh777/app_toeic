@@ -105,6 +105,11 @@ export default function PracticeSession() {
   // Chọn đáp án + kết quả chấm lưu theo id câu (mỗi câu chấm độc lập).
   const [selectedById, setSelectedById] = useState<Record<string, string>>({});
   const [resultById, setResultById] = useState<Record<string, AnswerResult>>({});
+  // Đang chờ API chấm câu nào (nút Nộp của câu đó hiện spinner + khóa
+  // lại) và đang chấm tất cả (nút Nộp tất cả hiện tiến độ từng câu).
+  const [submittingId, setSubmittingId] = useState<string | null>(null);
+  const [submittingAll, setSubmittingAll] = useState(false);
+  const [submitAllProgress, setSubmitAllProgress] = useState<{ done: number; total: number } | null>(null);
   // IELTS-only: đánh dấu đoán mò + mã nguyên nhân gốc đã ghi (theo id câu).
   // Giải thích bị ẨN ở UI cho tới khi ghi xong nguyên nhân (xem renderQuestion).
   const [guessedById, setGuessedById] = useState<Record<string, boolean>>({});
@@ -328,9 +333,10 @@ export default function PracticeSession() {
       return;
     }
     try {
+      setSubmittingId(q.id);
       const r = await api.practiceAnswer(q.id, selected);
       setResultById(m => ({ ...m, [q.id]: r }));
-    } catch (e) { setError(e); }
+    } catch (e) { setError(e); } finally { setSubmittingId(null); }
   };
 
   // Số thật trong đề của 1 câu (để báo lỗi giới hạn từ đúng câu).
@@ -359,37 +365,49 @@ export default function PracticeSession() {
     }
     // (b) Chấm tuần tự theo thứ tự trong đề.
     const nextResults: Record<string, AnswerResult> = {};
-    for (const q of answered) {
-      const already = resultById[q.id];
-      if (already) {
-        nextResults[q.id] = already;
-        continue;
+    setSubmittingAll(true);
+    setSubmitAllProgress({ done: 0, total: answered.length });
+    try {
+      let graded = 0;
+      for (const q of answered) {
+        const already = resultById[q.id];
+        if (already) {
+          nextResults[q.id] = already;
+          graded += 1;
+          setSubmitAllProgress({ done: graded, total: answered.length });
+          continue;
+        }
+        try {
+          const r = await api.practiceAnswer(q.id, selectedById[q.id]);
+          nextResults[q.id] = r;
+        } catch (e) {
+          const merged = { ...resultById, ...nextResults };
+          setResultById(merged);
+          setError(e);
+          return;
+        }
+        graded += 1;
+        setSubmitAllProgress({ done: graded, total: answered.length });
       }
-      try {
-        const r = await api.practiceAnswer(q.id, selectedById[q.id]);
-        nextResults[q.id] = r;
-      } catch (e) {
-        const merged = { ...resultById, ...nextResults };
-        setResultById(merged);
-        setError(e);
-        return;
+      // (b2) Câu chưa làm: hiện đáp án đúng + giải thích (reveal —
+      // backend không ghi attempt/câu sai/XP). Lỗi thì bỏ qua, câu đó
+      // giữ nguyên dòng "Chưa làm".
+      for (const q of visibleQuestions) {
+        if (selectedById[q.id] || nextResults[q.id]) continue;
+        try {
+          const r = await api.practiceAnswer(q.id, '', { reveal: true });
+          nextResults[q.id] = r;
+        } catch {
+          // giữ nguyên "Chưa làm"
+        }
       }
+      // (c) Xong: câu chưa làm tính là sai (done = tổng số câu đang hiện).
+      setResultById(m => ({ ...m, ...nextResults }));
+      setSubmittedAll(true);
+    } finally {
+      setSubmittingAll(false);
+      setSubmitAllProgress(null);
     }
-    // (b2) Câu chưa làm: hiện đáp án đúng + giải thích (reveal —
-    // backend không ghi attempt/câu sai/XP). Lỗi thì bỏ qua, câu đó
-    // giữ nguyên dòng "Chưa làm".
-    for (const q of visibleQuestions) {
-      if (selectedById[q.id] || nextResults[q.id]) continue;
-      try {
-        const r = await api.practiceAnswer(q.id, '', { reveal: true });
-        nextResults[q.id] = r;
-      } catch {
-        // giữ nguyên "Chưa làm"
-      }
-    }
-    // (c) Xong: câu chưa làm tính là sai (done = tổng số câu đang hiện).
-    setResultById(m => ({ ...m, ...nextResults }));
-    setSubmittedAll(true);
   };
 
   if (loading || ((isListening || isFullPractice) && !!testSetId && !partMediaLoaded)) return <LoadingLine location="page" text="Đang tải câu hỏi…" />;
@@ -466,7 +484,9 @@ export default function PracticeSession() {
         {!result && (gradingMode === 'instant' || isIelts) && (
           <div className="btn-row">
             {gradingMode === 'instant' && (
-              <button className="btn btn-sm" disabled={!selected || overLimit} onClick={() => void submit(q)}>Nộp đáp án</button>
+              <button className="btn btn-sm" disabled={!selected || overLimit || submittingId === q.id} onClick={() => void submit(q)}>
+                {submittingId === q.id ? (<><span className="ld-spinner" aria-hidden /> Đang chấm…</>) : 'Nộp đáp án'}
+              </button>
             )}
             {/* IELTS-only: đánh dấu đoán mò — kể cả làm đúng mà đoán mò
                 thì vẫn phải ghi nguyên nhân trước khi xem giải thích. */}
@@ -909,7 +929,9 @@ export default function PracticeSession() {
           <span className="btn-row" style={{ margin: 0 }}>
             <button className="btn secondary btn-sm" onClick={() => { stopSpeak(); nav(testSetId ? `/practice/test-set/${testSetId}` : '/practice'); }}>← Thoát</button>
             {gradingMode === 'submit-all' && !submittedAll ? (
-              <button className="btn btn-sm" disabled={answeredCount === 0} onClick={() => void submitAll()}>Nộp tất cả · {answeredCount}/{visibleQuestions.length} câu</button>
+              <button className="btn btn-sm" disabled={answeredCount === 0 || submittingAll} onClick={() => void submitAll()}>
+                {submittingAll ? (<><span className="ld-spinner" aria-hidden /> Đang chấm…{submitAllProgress ? ` ${submitAllProgress.done}/${submitAllProgress.total}` : ''}</>) : (`Nộp tất cả · ${answeredCount}/${visibleQuestions.length} câu`)}
+              </button>
             ) : (
               <button className="btn btn-sm" onClick={() => { stopSpeak(); setFinished(true); }}>Xem kết quả</button>
             )}
@@ -975,7 +997,9 @@ export default function PracticeSession() {
           <span className="btn-row" style={{ margin: 0 }}>
             <button className="btn secondary btn-sm" onClick={() => { stopSpeak(); nav(testSetId ? `/practice/test-set/${testSetId}` : '/practice'); }}>← Thoát</button>
             {gradingMode === 'submit-all' && !submittedAll ? (
-              <button className="btn btn-sm" disabled={answeredCount === 0} onClick={() => void submitAll()}>Nộp tất cả · {answeredCount}/{visibleQuestions.length} câu</button>
+              <button className="btn btn-sm" disabled={answeredCount === 0 || submittingAll} onClick={() => void submitAll()}>
+                {submittingAll ? (<><span className="ld-spinner" aria-hidden /> Đang chấm…{submitAllProgress ? ` ${submitAllProgress.done}/${submitAllProgress.total}` : ''}</>) : (`Nộp tất cả · ${answeredCount}/${visibleQuestions.length} câu`)}
+              </button>
             ) : (
               <button className="btn btn-sm" onClick={() => { stopSpeak(); setFinished(true); }}>Xem kết quả</button>
             )}

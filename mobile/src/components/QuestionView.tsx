@@ -14,7 +14,7 @@
 //   đã hiện phía trên).
 import { memo, useState } from 'react';
 import { Image } from 'expo-image';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 import type { Question } from '../api';
 import type { ExamId } from '../exam';
 import {
@@ -87,6 +87,8 @@ interface Props {
   /** Practice: kết quả chấm của câu này (null = chưa chấm). */
   result?: AnswerResult | null;
   onSubmit?: (questionId: string) => void;
+  /** Câu này đang chờ API chấm (nút Nộp hiện spinner + khóa lại). */
+  submitting?: boolean;
   /** Nộp tất cả: ẩn nút "Nộp đáp án" từng câu (chấm 1 lần ở cuối). */
   hideSubmitButton?: boolean;
   /** Đã nộp tất cả: khóa mọi ô đáp án, kể cả câu chưa làm. */
@@ -117,6 +119,7 @@ interface Props {
 
 function QuestionViewInner({
   q, n, label, exam, selected, onSelect, onCommit, mode, result, onSubmit,
+  submitting,
   hideSubmitButton, submittedAll,
   guessed, onGuessedChange, causeLogged, onCauseLogged,
   hideText, isListening, usePartAudio, audioUrl, playOnce, onFirstPlay,
@@ -265,11 +268,18 @@ function QuestionViewInner({
         <View style={styles.submitRow}>
           {!hideSubmitButton ? (
             <Pressable
-              style={[styles.submitButton, { backgroundColor: colors.accent }, (!selected || overLimit) && styles.disabled, themedButton(colors)]}
-              disabled={!selected || overLimit}
+              style={[styles.submitButton, { backgroundColor: colors.accent }, (!selected || overLimit || submitting) && styles.disabled, themedButton(colors)]}
+              disabled={!selected || overLimit || submitting}
               onPress={() => onSubmit?.(q.id)}
             >
-              <Text style={[styles.submitText, { color: colors.onAccent, fontSize: scaled(14) }]}>Nộp đáp án</Text>
+              {submitting ? (
+                <View style={styles.submitLoading}>
+                  <ActivityIndicator size="small" color={colors.onAccent} />
+                  <Text style={[styles.submitText, { color: colors.onAccent, fontSize: scaled(14) }]}>Đang chấm…</Text>
+                </View>
+              ) : (
+                <Text style={[styles.submitText, { color: colors.onAccent, fontSize: scaled(14) }]}>Nộp đáp án</Text>
+              )}
             </Pressable>
           ) : null}
           {isIelts ? (
@@ -380,6 +390,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   submitText: { fontWeight: '700', textAlign: 'center' },
+  submitLoading: { flexDirection: 'row', gap: SPACING.sm, alignItems: 'center', justifyContent: 'center' },
   guessRow: { paddingVertical: SPACING.sm },
   disabled: { opacity: 0.6 },
   result: { borderTopWidth: 1, paddingTop: SPACING.sm, gap: SPACING.sm },
