@@ -2830,6 +2830,41 @@ function seedIeltsCam4Test3() {
   return inserted;
 }
 
+function seedIeltsCam4Test4() {
+  const list = readJsonArray('ielts-cam4-test4.json').filter(validSeedIeltsQuestion);
+  if (!list.length) {
+    console.log('[seed] khong co cau IELTS Cam 4 Test 4 hop le — bo qua TS-108.');
+    return 0;
+  }
+  if (!db.getTestSet('TS-108')) {
+    db.createTestSet({
+      id: 'TS-108',
+      title: 'Cambridge IELTS 4 — Test 04',
+      description:
+        'Cambridge IELTS 4 Academic, Test 04: Listening 4 Section + Reading 3 Passage (80 câu). Đề thi thật.',
+      isPublished: 1,
+      exam: 'ielts',
+    });
+    console.log('[seed] da tao Cambridge IELTS 4 Test 04 TS-108.');
+  }
+  const existing = db.listQuestions({ testSetId: 'TS-108', limit: 1, offset: 0 });
+  if (existing.total > 0) {
+    console.log(`[seed] TS-108 da co ${existing.total} cau — bo qua seed Cam 4 Test 4.`);
+    return 0;
+  }
+  let inserted = 0;
+  for (const q of list) {
+    try {
+      db.insertQuestion({ ...q, exam: 'ielts', testSetId: 'TS-108' });
+      inserted += 1;
+    } catch (err) {
+      console.warn(`[seed] bo qua cau Cam 4 Test 4 ${q.id}: ${err.message}`);
+    }
+  }
+  console.log(`[seed] da seed ${inserted}/${list.length} cau Cam 4 Test 4 (TS-108).`);
+  return inserted;
+}
+
 function seedIeltsCam14Test2() {
   const list = readJsonArray('ielts-cam14-test2.json').filter(validSeedIeltsQuestion);
   if (!list.length) {
@@ -3200,6 +3235,7 @@ function seedAll() {
   seedIeltsCam4Test1();
   seedIeltsCam4Test2();
   seedIeltsCam4Test3();
+  seedIeltsCam4Test4();
   seedPartMedia();
   seedVocabulary();
   seedIeltsWritingTasks();
@@ -3279,6 +3315,7 @@ function seedAll() {
   if (db.getTestSet('TS-105')) db.refreshTestSetTotal('TS-105');
   if (db.getTestSet('TS-106')) db.refreshTestSetTotal('TS-106');
   if (db.getTestSet('TS-107')) db.refreshTestSetTotal('TS-107');
+  if (db.getTestSet('TS-108')) db.refreshTestSetTotal('TS-108');
   if (freshDb) {
     db.setSetting('maintenance.enabled', true);
     db.setSetting('maintenance.auto', true);
@@ -3293,4 +3330,4 @@ if (require.main === module) {
   seedAll();
 }
 
-module.exports = { seedAll, seedQuestions, seedVocabulary, seedDemoUsers, seedPartMedia, seedUiSettings, seedBrandSettings, seedMenuIcons, seedIeltsCam21Test1, seedIeltsCam21Test2, seedIeltsCam21Test3, seedIeltsCam21Test4, seedIeltsCam20Test1, seedIeltsCam20Test2, seedIeltsCam20Test3, seedIeltsCam20Test4, seedIeltsCam19Test1, seedIeltsCam19Test2, seedIeltsCam19Test3, seedIeltsCam19Test4, seedIeltsCam18Test1, seedIeltsCam18Test2, seedIeltsCam18Test3, seedIeltsCam18Test4, seedIeltsCam17Test1, seedIeltsCam17Test2, seedIeltsCam17Test3, seedIeltsCam17Test4, seedIeltsCam16Test1, seedIeltsCam16Test2, seedIeltsCam16Test3, seedIeltsCam16Test4, seedIeltsCam15Test1, seedIeltsCam15Test2, seedIeltsCam15Test3, seedIeltsCam15Test4, seedIeltsCam4Test1, seedIeltsCam4Test2, seedIeltsCam4Test3, seedIeltsWritingTasks, seedIeltsSpeakingPrompts, validSeedIeltsQuestion };
+module.exports = { seedAll, seedQuestions, seedVocabulary, seedDemoUsers, seedPartMedia, seedUiSettings, seedBrandSettings, seedMenuIcons, seedIeltsCam21Test1, seedIeltsCam21Test2, seedIeltsCam21Test3, seedIeltsCam21Test4, seedIeltsCam20Test1, seedIeltsCam20Test2, seedIeltsCam20Test3, seedIeltsCam20Test4, seedIeltsCam19Test1, seedIeltsCam19Test2, seedIeltsCam19Test3, seedIeltsCam19Test4, seedIeltsCam18Test1, seedIeltsCam18Test2, seedIeltsCam18Test3, seedIeltsCam18Test4, seedIeltsCam17Test1, seedIeltsCam17Test2, seedIeltsCam17Test3, seedIeltsCam17Test4, seedIeltsCam16Test1, seedIeltsCam16Test2, seedIeltsCam16Test3, seedIeltsCam16Test4, seedIeltsCam15Test1, seedIeltsCam15Test2, seedIeltsCam15Test3, seedIeltsCam15Test4, seedIeltsCam4Test1, seedIeltsCam4Test2, seedIeltsCam4Test3, seedIeltsCam4Test4, seedIeltsWritingTasks, seedIeltsSpeakingPrompts, validSeedIeltsQuestion };
