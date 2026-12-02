@@ -6,6 +6,8 @@
 import { memo, useCallback, useEffect, useMemo, useState } from 'react';
 import {
   Pressable,
+  KeyboardAvoidingView,
+  Platform,
   ScrollView,
   StyleSheet,
   Text,
@@ -269,7 +271,13 @@ export default function ErrorLogScreen() {
   const pad = horizontalPadding(width);
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: colors.background }]}>
-      <ScrollView contentContainerStyle={[styles.scroll, { paddingHorizontal: pad }]}>
+      {/* Form thêm lỗi thủ công ở cuối trang: bàn phím iOS che ô nhập/nút
+          Ghi lỗi (như màn Writing). */}
+      <KeyboardAvoidingView
+        style={{ flex: 1 }}
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      >
+      <ScrollView style={{ flex: 1 }} contentContainerStyle={[styles.scroll, { paddingHorizontal: pad }]}>
         <View style={styles.headerRow}>
           <BackButton />
           <Text style={[styles.title, { flex: 1, color: colors.text, fontSize: scaled(20) }]}>📓 Sổ lỗi IELTS</Text>
@@ -466,6 +474,7 @@ export default function ErrorLogScreen() {
           </>
         )}
       </ScrollView>
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 }

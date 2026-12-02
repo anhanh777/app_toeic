@@ -5,6 +5,8 @@
 import { memo, useCallback, useEffect, useRef, useState } from 'react';
 import {
   FlatList,
+  KeyboardAvoidingView,
+  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -189,7 +191,13 @@ export default function WritingScreen() {
 
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: colors.background }]}>
-      <ScrollView contentContainerStyle={[styles.scroll, { paddingHorizontal: pad }]}>
+      {/* Bàn phím iOS che ô nhập/nút Nộp (Android đã resize sẵn qua
+          softwareKeyboardLayoutMode) nên đẩy nội dung lên khi gõ. */}
+      <KeyboardAvoidingView
+        style={{ flex: 1 }}
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      >
+      <ScrollView style={{ flex: 1 }} contentContainerStyle={[styles.scroll, { paddingHorizontal: pad }]}>
         <View style={styles.headerRow}>
           <BackButton />
           <Text style={[styles.title, { flex: 1, color: colors.text, fontSize: scaled(20) }]}>✍️ Luyện Writing IELTS</Text>
@@ -326,6 +334,7 @@ export default function WritingScreen() {
           </>
         )}
       </ScrollView>
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 }

@@ -12,6 +12,8 @@ import { router } from 'expo-router';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   FlatList,
+  KeyboardAvoidingView,
+  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -510,6 +512,11 @@ export default function DiagnosticScreen() {
   if (paperActive) {
     return (
       <SafeAreaView style={[styles.safe, { backgroundColor: colors.background }]}>
+        {/* Như màn luyện: bàn phím iOS che ô điền từ + nút Nộp bài. */}
+        <KeyboardAvoidingView
+          style={{ flex: 1 }}
+          behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        >
         <View style={[styles.wrap, { paddingHorizontal: pad }]}>
           <View style={styles.paperHeader}>
             <Text style={[styles.paperTitle, { color: colors.text, fontSize: scaled(17) }]}>
@@ -559,6 +566,7 @@ export default function DiagnosticScreen() {
             </Pressable>
           </View>
         </View>
+        </KeyboardAvoidingView>
       </SafeAreaView>
     );
   }

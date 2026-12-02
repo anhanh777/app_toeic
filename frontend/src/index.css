@@ -43,7 +43,7 @@
 [data-theme="dark"] .tier-gold{background:#3A2F18; color:#E8C86A}
 [data-theme="dark"] .tier-platinum{background:#1E3238; color:#7FC4D4}
 [data-theme="dark"] .tier-diamond{background:#2E2842; color:#B9A3E8}
-[data-theme="dark"] .rank-other{background:#4A443C}
+[data-theme="dark"] .rank-other{background:#4A443C; color:#fff}
 *{box-sizing:border-box}
 html{scrollbar-color:var(--accent) var(--bg); scroll-behavior:smooth; font-size:calc(16px * var(--ui-font-scale, 1))}
 /* Chuyển sáng/tối mượt: chỉ các bề mặt chính đổi màu từ từ, không chạm
@@ -60,6 +60,9 @@ body{
 a{color:var(--accent-dark); text-decoration:none}
 a:hover{text-decoration:underline}
 button{font:inherit; cursor:pointer; color:var(--ink)}
+/* <audio> mặc định rộng 300px — ở Speaking/Chẩn đoán nó nằm trong .panel
+   (nội dung chỉ ~280px ở màn 360px) nên tràn mép phải; chặn lại. */
+audio{max-width:100%}
 input,select,textarea{
   font:inherit; width:100%; padding:.65rem .8rem; color:var(--ink);
   background:var(--input-bg); border:1px solid var(--border); border-radius:12px;
@@ -451,7 +454,7 @@ tbody tr:hover{background:var(--surface-soft)}
 }
 .top3-place .medal{
   width:44px; height:44px; border-radius:50%; display:flex; align-items:center; justify-content:center;
-  font-size:1.3rem; font-weight:800; color:#fff;
+  font-size:1.3rem; font-weight:800; color:#3D3A36;
 }
 .top3-place .medal-1{background:var(--gold)}
 .top3-place .medal-2{background:var(--silver)}
@@ -462,10 +465,10 @@ tbody tr:hover{background:var(--surface-soft)}
   display:inline-flex; align-items:center; justify-content:center; font-weight:700; font-size:.85rem;
   min-width:2rem; height:2rem; border-radius:50%; color:#fff; padding:0 .4rem;
 }
-.rank-1{background:var(--gold)}
-.rank-2{background:var(--silver)}
-.rank-3{background:var(--bronze)}
-.rank-other{background:#CFC8BE; color:#fff}
+.rank-1{background:var(--gold); color:#3D3A36}
+.rank-2{background:var(--silver); color:#3D3A36}
+.rank-3{background:var(--bronze); color:#3D3A36}
+.rank-other{background:#CFC8BE; color:#3D3A36}
 .top3{background:var(--amber-bg)}
 .me-row{
   background:var(--mint) !important;
@@ -612,6 +615,15 @@ tbody tr:hover{background:var(--surface-soft)}
   pointer-events:none;
 }
 .timer-chip.low{color:var(--red-ink); border-color:var(--red-border)}
+/* Luyện tập IELTS, màn <1100px: chip nổi (fixed, góc phải-trên) đè lên
+   đuôi dòng tiêu đề/phụ của đầu trang (cả 2 đều nowrap + ellipsis tới
+   mép phải) và đè lên thẻ tên đề phía trên — chừa padding phải cho đầu
+   trang khi có chip (class exam-room--has-timer, chỉ IELTS mới có chip).
+   Màn >=1100px chip nằm trên vùng trống của cột phải nên không cần chừa. */
+@media(max-width:1099px){
+  .exam-room--has-timer .exam-head-title,.exam-room--has-timer .exam-main > .tag{padding-right:7.25rem}
+}
+@media(max-width:640px){.timer-chip{font-size:.9rem; padding:.35rem .65rem; right:8px}}
 /* Menu ⋮ màn Thi thử (Phương án A): đồng hồ + icon ⋮ nằm trong thanh
    tiêu đề dính để luôn thấy khi cuộn — thay cho chip đồng hồ nổi +
    thanh dưới cũ. top:60px = vừa dưới topbar sticky (~54px); nền
@@ -961,6 +973,9 @@ tbody tr:hover{background:var(--surface-soft)}
 }
 /* Đoạn chữ được tô vàng bằng Highlight (CSS Custom Highlight API). */
 ::highlight(ielts-hl){background:var(--hl, #ffec8b); color:inherit}
+/* Dark mode: chữ sáng trên nền vàng nhạt #ffec8b bị chìm — nền vàng đậm
+   + chữ kem nhạt để đoạn highlight vẫn đọc được. */
+[data-theme="dark"] ::highlight(ielts-hl){background:#7A5C00; color:#FFF3C4}
 /* Panel ghi chú: cố định góc phải dưới, trên thanh dưới cùng. */
 .ielts-note-panel{
   position:fixed; right:1rem; bottom:4.5rem; width:22rem; max-width:calc(100vw - 2rem);
@@ -970,6 +985,10 @@ tbody tr:hover{background:var(--surface-soft)}
    (~150–190px) nên panel ghi chú phải nổi cao hơn, không thì đáy panel
    bị thanh dưới che mất. Màn rộng không có thanh dưới nên giữ 4.5rem. */
 @media(max-width:1099px){.ielts-note-panel{bottom:11rem}}
+/* Màn <=640px: thanh dưới có thể cao tới 4 hàng (bảng số câu + nút chuyển
+   Section + tiến độ + nút Thoát/Xem kết quả, ~190px) nên 11rem vẫn có thể
+   để đáy panel lọt xuống dưới thanh dưới — nâng lên 13rem. */
+@media(max-width:640px){.ielts-note-panel{bottom:13rem}}
 /* Nút trông như link (dùng trong danh sách ghi chú). */
 .linklike{background:none; border:none; padding:0; color:var(--accent-dark); font-weight:700; cursor:pointer; text-decoration:underline}
 /* Câu có ghi chú: chấm xanh dương góc trái (phân biệt với chấm cam đánh dấu). */
@@ -1083,6 +1102,16 @@ tbody tr:hover{background:var(--surface-soft)}
   .topbar .brand-exam{display:none}
   .topbar .icon-btn,.topbar .theme-toggle,.topbar .nav-menu-btn,.topbar .avatar-btn:not(.big){width:2.1rem; height:2.1rem; font-size:1.1rem}
   .topbar-actions{gap:.3rem}
+  /* Thi thử 360px (+ cỡ chữ lớn): tiêu đề đề dài + đồng hồ + ⋮ cùng 1 hàng
+     thì tiêu đề chỉ còn ~90px, toàn dấu … — cho tiêu đề trọn 1 hàng,
+     đồng hồ + ⋮ xuống hàng 2. */
+  .exam-head--mock{flex-wrap:wrap}
+  .exam-head--mock .exam-head-title{flex:1 1 100%}
+  /* Tab Từ vựng 360px: "Tiền tố – Hậu tố" rớt hàng 2 thì bo 999px trông
+     như viên nhộng cao + hàng 2 lệch trái — bo 18px + căn giữa các hàng,
+     siết padding để 3 tab vừa 1 hàng khi có thể. */
+  .vocab-tabs{border-radius:18px; justify-content:center}
+  .vocab-tab{padding:.45rem .7rem; font-size:.9rem}
 }
 
 /* ============ IELTS Giai đoạn 1 (v3): Hôm nay, quái, HP ============ */
@@ -2008,6 +2037,10 @@ tbody tr:hover{background:var(--surface-soft)}
 [data-theme="dark"][data-style="sunset"] .option.wrong{background:var(--red-bg); box-shadow:0 4px 0 var(--red-border)}
 
 [data-theme="dark"][data-style="sunset"] .today-bad-day{box-shadow:0 4px 0 var(--warn-border)}
+/* Dark + Hoàng hôn: .btn.gold chữ var(--ink) sáng trên nền vàng #FFC800 và
+   .tier-gold chữ vàng nhạt trên nền vàng đều chìm — chữ nâu đậm / nền nâu đậm. */
+[data-theme="dark"][data-style="sunset"] .tier-gold{background:#3A2F18; color:#E8C86A}
+[data-theme="dark"][data-style="sunset"] .btn.gold{background:var(--gold); color:#3D2B20}
 
 /* --- L. Man hep: van to hon Pastel nhung gon lai cho khoi tran --- */
 @media(max-width:640px){
@@ -2630,6 +2663,9 @@ tbody tr:hover{background:var(--surface-soft)}
 [data-theme="dark"][data-style="forest"] .option.wrong{background:var(--red-bg); box-shadow:0 4px 0 var(--red-border)}
 
 [data-theme="dark"][data-style="forest"] .today-bad-day{box-shadow:0 4px 0 var(--warn-border)}
+/* Dark + Rừng xanh: như Hoàng hôn — chữ vàng/chữ sáng trên nền vàng bị chìm. */
+[data-theme="dark"][data-style="forest"] .tier-gold{background:#3A2F18; color:#E8C86A}
+[data-theme="dark"][data-style="forest"] .btn.gold{background:var(--gold); color:#2E3A2C}
 
 /* --- L. Man hep: van to hon Pastel nhung gon lai cho khoi tran --- */
 @media(max-width:640px){
@@ -3252,6 +3288,9 @@ tbody tr:hover{background:var(--surface-soft)}
 [data-theme="dark"][data-style="sakura"] .option.wrong{background:var(--red-bg); box-shadow:0 4px 0 var(--red-border)}
 
 [data-theme="dark"][data-style="sakura"] .today-bad-day{box-shadow:0 4px 0 var(--warn-border)}
+/* Dark + Sakura: như Hoàng hôn — chữ vàng/chữ sáng trên nền vàng bị chìm. */
+[data-theme="dark"][data-style="sakura"] .tier-gold{background:#3A2F18; color:#E8C86A}
+[data-theme="dark"][data-style="sakura"] .btn.gold{background:var(--gold); color:#4A3438}
 
 /* --- L. Man hep: van to hon Pastel nhung gon lai cho khoi tran --- */
 @media(max-width:640px){

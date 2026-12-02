@@ -7,6 +7,8 @@ import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 import {
   ActivityIndicator,
+  KeyboardAvoidingView,
+  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -118,7 +120,12 @@ export default function IeltsSetupScreen() {
   const pad = horizontalPadding(width);
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: colors.background }]}>
-      <ScrollView contentContainerStyle={[styles.scroll, { paddingHorizontal: pad }]}>
+      {/* Như màn Writing: bàn phím iOS che ô nhập/nút Lưu. */}
+      <KeyboardAvoidingView
+        style={{ flex: 1 }}
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      >
+      <ScrollView style={{ flex: 1 }} contentContainerStyle={[styles.scroll, { paddingHorizontal: pad }]}>
         <View style={styles.headerRow}>
           <BackButton />
           <Text style={[styles.title, { flex: 1, color: colors.text, fontSize: scaled(20) }]}>🎓 Thiết lập IELTS của bạn</Text>
@@ -208,6 +215,7 @@ export default function IeltsSetupScreen() {
           </View>
         )}
       </ScrollView>
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 }

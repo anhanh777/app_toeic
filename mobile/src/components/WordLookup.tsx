@@ -266,10 +266,10 @@ export function WordLookupModal({
           }}
         >
           {pop ? (
-            <ScrollView
-              showsVerticalScrollIndicator={false}
-              contentContainerStyle={styles.sheetContent}
-            >
+            <>
+              {/* Header + nút Lưu CỐ ĐỊNH ngoài ScrollView: nghĩa dài +
+                  cỡ chữ Rất lớn + màn thấp (xoay ngang) thì chỉ phần
+                  nghĩa cuộn, nút ✕ và nút Lưu luôn tới được. */}
               <View style={styles.sheetHead}>
                 <Text style={[styles.sheetWord, { color: colors.text, fontSize: scaled(18), flexShrink: 1 }]}>{pop.word}</Text>
                 {pop.entry?.phonetic ? (
@@ -279,46 +279,54 @@ export function WordLookupModal({
                   <Text style={{ color: colors.text, fontSize: scaled(14) }}>✕</Text>
                 </Pressable>
               </View>
-              {pop.loading ? (
-                <View style={styles.loadingRow}>
-                  <ActivityIndicator color={colors.accent} />
-                  <Text style={{ color: colors.muted, fontSize: scaled(14) }}>Đang tra từ…</Text>
-                </View>
-              ) : null}
-              {pop.error ? (
-                <Text style={{ color: colors.danger, fontSize: scaled(14) }}>{pop.error}</Text>
-              ) : null}
-              {pop.entry ? (
-                <>
-                  {pop.entry.pos ? (
-                    <Text style={[styles.sheetLine, { color: colors.text, fontSize: scaled(14) }]}>
-                      <Text style={{ color: colors.muted }}>Loại từ: </Text>
-                      {pop.entry.pos}
+              <ScrollView
+                style={styles.sheetScroll}
+                showsVerticalScrollIndicator={false}
+                contentContainerStyle={styles.sheetContent}
+              >
+                {pop.loading ? (
+                  <View style={styles.loadingRow}>
+                    <ActivityIndicator color={colors.accent} />
+                    <Text style={{ color: colors.muted, fontSize: scaled(14) }}>Đang tra từ…</Text>
+                  </View>
+                ) : null}
+                {pop.error ? (
+                  <Text style={{ color: colors.danger, fontSize: scaled(14) }}>{pop.error}</Text>
+                ) : null}
+                {pop.entry ? (
+                  <>
+                    {pop.entry.pos ? (
+                      <Text style={[styles.sheetLine, { color: colors.text, fontSize: scaled(14) }]}>
+                        <Text style={{ color: colors.muted }}>Loại từ: </Text>
+                        {pop.entry.pos}
+                      </Text>
+                    ) : null}
+                    <Text style={[styles.sheetLine, { color: colors.text, fontSize: scaled(16), fontWeight: '700' }]}>
+                      {pop.entry.meaning_vi}
                     </Text>
-                  ) : null}
-                  <Text style={[styles.sheetLine, { color: colors.text, fontSize: scaled(16), fontWeight: '700' }]}>
-                    {pop.entry.meaning_vi}
-                  </Text>
-                  {savedRow ? (
-                    <Pressable
-                      style={[styles.saveButton, { backgroundColor: colors.surfaceMuted, borderColor: colors.border }, saving && styles.disabled]}
-                      disabled={saving}
-                      onPress={onUnsave}
-                    >
-                      <Text style={[styles.saveText, { color: colors.text, fontSize: scaled(14) }]}>Đã lưu ✓ — bấm để bỏ lưu</Text>
-                    </Pressable>
-                  ) : (
-                    <Pressable
-                      style={[styles.saveButton, { backgroundColor: colors.accent }, saving && styles.disabled, themedButton(colors)]}
-                      disabled={saving}
-                      onPress={onSave}
-                    >
-                      <Text style={[styles.saveText, { color: colors.onAccent, fontSize: scaled(14) }]}>＋ Lưu vào từ vựng</Text>
-                    </Pressable>
-                  )}
-                </>
+                  </>
+                ) : null}
+              </ScrollView>
+              {pop.entry ? (
+                savedRow ? (
+                  <Pressable
+                    style={[styles.saveButton, { backgroundColor: colors.surfaceMuted, borderColor: colors.border }, saving && styles.disabled]}
+                    disabled={saving}
+                    onPress={onUnsave}
+                  >
+                    <Text style={[styles.saveText, { color: colors.text, fontSize: scaled(14) }]}>Đã lưu ✓ — bấm để bỏ lưu</Text>
+                  </Pressable>
+                ) : (
+                  <Pressable
+                    style={[styles.saveButton, { backgroundColor: colors.accent }, saving && styles.disabled, themedButton(colors)]}
+                    disabled={saving}
+                    onPress={onSave}
+                  >
+                    <Text style={[styles.saveText, { color: colors.onAccent, fontSize: scaled(14) }]}>＋ Lưu vào từ vựng</Text>
+                  </Pressable>
+                )
               ) : null}
-            </ScrollView>
+            </>
           ) : null}
         </Pressable>
       </Pressable>
@@ -363,6 +371,9 @@ const styles = StyleSheet.create({
     gap: SPACING.sm,
   },
   sheetHead: { flexDirection: 'row', alignItems: 'center', gap: SPACING.sm },
+  // Vùng nghĩa cuộn được, co lại khi sheet chạm maxHeight (màn thấp /
+  // xoay ngang) để header + nút Lưu cố định vẫn hiện đủ.
+  sheetScroll: { flexShrink: 1 },
   // Nội dung sheet cuộn được: nghĩa dài + cỡ chữ Rất lớn + màn hình
   // thấp (xoay ngang) thì nút "Lưu vào từ vựng" vẫn tới được.
   sheetContent: { gap: SPACING.sm },
@@ -386,7 +397,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     minHeight: 48,
     justifyContent: 'center',
-    marginTop: SPACING.sm,
   },
   saveText: { fontWeight: '700', textAlign: 'center' },
   disabled: { opacity: 0.6 },

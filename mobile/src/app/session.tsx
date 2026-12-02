@@ -9,7 +9,9 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { router, useLocalSearchParams } from 'expo-router';
 import {
   FlatList,
+  KeyboardAvoidingView,
   Linking,
+  Platform,
   Pressable,
   StatusBar,
   StyleSheet,
@@ -708,6 +710,13 @@ export default function PracticeSessionScreen() {
 
   return (
     <SafeAreaView edges={['left', 'right', 'bottom']} style={[styles.safe, { backgroundColor: colors.background }]}>
+      {/* Câu điền từ (IELTS): bàn phím iOS che nút "Nộp đáp án" + thanh
+          dưới "Nộp tất cả / Xem kết quả" — đẩy cả buổi luyện lên khi gõ
+          (Android đã resize sẵn). */}
+      <KeyboardAvoidingView
+        style={{ flex: 1 }}
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      >
       <View style={[styles.container, { paddingHorizontal: pad, paddingTop: topPad }]}>
         <View style={styles.header}>
           <View style={styles.headerLeft}>
@@ -853,6 +862,7 @@ export default function PracticeSessionScreen() {
           )}
         </View>
       </View>
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 }
@@ -878,7 +888,10 @@ const styles = StyleSheet.create({
   card: { borderWidth: 1, borderRadius: RADIUS.card, padding: SPACING.lg, gap: SPACING.md, width: '100%', alignItems: 'center' },
   btnRow: { flexDirection: 'row', gap: SPACING.md, width: '100%', flexWrap: 'wrap' },
   button: { borderRadius: RADIUS.button, paddingVertical: SPACING.md, paddingHorizontal: SPACING.lg, alignItems: 'center', minHeight: 48, justifyContent: 'center' },
-  flexButton: { flex: 1 },
+  // 3 nút cuối ("Quay lại đề thi" / "Ôn câu sai" / "Về trang chủ") mà
+  // flex:1 cả 3 trên màn 360dp thì mỗi nút chỉ ~100dp, chữ vỡ 3 dòng —
+  // cho mỗi nút rộng tối thiểu để tự xuống 2 nút/hàng.
+  flexButton: { flex: 1, minWidth: 140 },
   buttonText: { fontWeight: '700', textAlign: 'center' },
   bottomBar: {
     flexDirection: 'row',

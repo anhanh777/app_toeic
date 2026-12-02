@@ -247,6 +247,13 @@ export default function HomeScreen() {
 
   const pad = horizontalPadding(width);
   const wide = width >= BREAKPOINTS.wide;
+  // Màn hẹp (~360dp): 2 thẻ "Đã xong hôm nay / Ngày mệt?" chia đôi thì
+  // chữ "Có chế độ ngày nhẹ" + nút "Hôm nay mình mệt" vỡ 3 dòng ở cỡ
+  // Rất lớn — xếp dọc 1 cột cho đủ chỗ.
+  const narrow = width < 400;
+  // Chữ trên nút vàng: goldInk ở dark mode là vàng nhạt (#E8C86A) nên
+  // chìm trên nền vàng #FFC800/#E9B949 — dark dùng mực nâu đậm.
+  const goldOnGold = theme === 'dark' ? '#4A3600' : colors.goldInk;
   const list = exams?.length ? exams : FALLBACK_EXAMS;
   const chosen = exam ? list.find((e) => e.id === exam) : null;
 
@@ -444,7 +451,7 @@ export default function HomeScreen() {
                 style={[styles.quickBtn, { backgroundColor: colors.gold }, themedButton(colors, colors.goldInk)]}
                 onPress={() => router.push('/mock')}
               >
-                <Text style={[styles.quickBtnText, { color: colors.goldInk, fontSize: scaled(14) }]}>⏱ Thi thử</Text>
+                <Text style={[styles.quickBtnText, { color: goldOnGold, fontSize: scaled(14) }]}>⏱ Thi thử</Text>
               </Pressable>
               <Pressable
                 style={[styles.quickBtn, styles.quickBtnOutline, { backgroundColor: colors.surface, borderColor: colors.border }]}
@@ -486,7 +493,7 @@ export default function HomeScreen() {
                       </Text>
                     </View>
                     <View style={[styles.themedChip, { backgroundColor: colors.accentSoft }]}>
-                      <Text style={[styles.livelyChipText, { color: colors.coin, fontSize: scaled(14) }]}>
+                      <Text style={[styles.livelyChipText, { color: colors.goldInk, fontSize: scaled(14) }]}>
                         🪙 {stats?.totalXp ?? 0} XP
                       </Text>
                     </View>
@@ -532,7 +539,7 @@ export default function HomeScreen() {
               <>
                 {/* Hàng 2 thẻ: Đã xong hôm nay + Ngày mệt? (thẻ Streak
                     không vẽ lại ở đây vì đã có ở stat-card phía trên). */}
-                <View style={styles.statRow}>
+                <View style={[styles.statRow, narrow && styles.statRowColumn]}>
                   <View style={[styles.stat, { backgroundColor: colors.surface, borderColor: colors.border }, themedCard(colors, 'card')]}>
                     <Text style={[styles.statEmoji, { fontSize: scaled(isLively ? 26 : 20) }]}>📅</Text>
                     <Text style={[styles.statLabel, { color: colors.muted, fontSize: scaled(13) }]}>Đã xong hôm nay</Text>
@@ -589,7 +596,7 @@ export default function HomeScreen() {
                   style={[styles.button, { backgroundColor: colors.gold }, themedButton(colors, '#D9A400')]}
                   onPress={scrollToReview}
                 >
-                  <Text style={[styles.buttonText, { color: colors.goldInk, fontSize: scaled(14) }]}>▶ Bắt đầu hôm nay</Text>
+                  <Text style={[styles.buttonText, { color: goldOnGold, fontSize: scaled(14) }]}>▶ Bắt đầu hôm nay</Text>
                 </Pressable>
 
                 {todayData.carriedOver?.length > 0 && (
@@ -962,6 +969,7 @@ const styles = StyleSheet.create({
   dueList: { gap: 2, width: '100%' },
   dueId: { fontWeight: '600', flexWrap: 'wrap' },
   statRow: { flexDirection: 'row', gap: SPACING.sm, width: '100%' },
+  statRowColumn: { flexDirection: 'column' },
   stat: {
     flex: 1,
     borderWidth: 1,

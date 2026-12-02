@@ -144,7 +144,7 @@ export default function TestSetDetail() {
           onClick={() => setModeDialog(false)}
           style={{ position: 'fixed', inset: 0, background: 'rgba(30, 25, 20, 0.45)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1rem', zIndex: 50 }}
         >
-          <div className="card" onClick={e => e.stopPropagation()} style={{ maxWidth: 480, width: '100%', margin: 0 }}>
+          <div className="card" onClick={e => e.stopPropagation()} style={{ maxWidth: 480, width: '100%', margin: 0, maxHeight: 'calc(100dvh - 2rem)', overflowY: 'auto' }}>
             <h2 style={{ marginTop: 0 }}>Chọn cách làm bài</h2>
             <p className="muted">{ts.title} · {total} câu</p>
             <div

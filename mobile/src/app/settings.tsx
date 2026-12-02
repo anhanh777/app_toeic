@@ -8,6 +8,8 @@ import { router } from 'expo-router';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useCallback, useEffect, useState } from 'react';
 import {
+  KeyboardAvoidingView,
+  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -303,6 +305,12 @@ export default function SettingsScreen() {
   return (
     <SafeAreaView style={[styles.safe, { backgroundColor: colors.background }]}>
       <TabScreen href="/settings">
+      {/* Các ô nhập ở cuối trang (đổi mật khẩu): bàn phím iOS che nút
+          Lưu (như màn Writing). */}
+      <KeyboardAvoidingView
+        style={{ flex: 1 }}
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      >
       <ScrollView style={{ flex: 1 }} contentContainerStyle={[styles.scroll, { paddingHorizontal: pad }]}>
         <View style={styles.headerRow}>
           <BackButton />
@@ -570,6 +578,7 @@ export default function SettingsScreen() {
           {brand.name} — Luyện TOEIC IELTS (mobile)
         </Text>
       </ScrollView>
+      </KeyboardAvoidingView>
       </TabScreen>
       <BottomNav />
     </SafeAreaView>

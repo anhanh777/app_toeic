@@ -449,6 +449,9 @@ const styles = StyleSheet.create({
     paddingHorizontal: SPACING.md,
     paddingVertical: SPACING.sm,
     maxWidth: '100%',
+    // Bong bóng co lại theo chỗ còn lại sau avatar — không có thì tin
+    // dài (nhất là chuỗi không khoảng trắng) đẩy tràn mép phải.
+    flexShrink: 1,
     gap: 2,
   },
   bubbleText: {},

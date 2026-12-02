@@ -330,8 +330,8 @@ const styles = StyleSheet.create({
   milestone: { marginTop: 10 },
   bar: { height: 8, borderRadius: 999, overflow: 'hidden', marginTop: 6 },
   barFill: { height: '100%', borderRadius: 999 },
-  calHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 14, marginBottom: 6 },
-  navBtn: { borderWidth: 1, borderRadius: 8, paddingVertical: 6, paddingHorizontal: 10, minHeight: 44, justifyContent: 'center' },
+  calHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 8, marginTop: 14, marginBottom: 6 },
+  navBtn: { borderWidth: 1, borderRadius: 8, paddingVertical: 6, paddingHorizontal: 10, minHeight: 44, justifyContent: 'center', flexShrink: 1 },
   calTitle: { fontWeight: '700', flexShrink: 1, textAlign: 'center' }, // Hàng tháng: 2 nút + tiêu đề tràn ở Rất lớn nếu tiêu đề không co lại
   calGrid: { flexDirection: 'row', flexWrap: 'wrap' },
   calCell: { width: '14.28%', alignItems: 'center', justifyContent: 'center', paddingVertical: 2 },

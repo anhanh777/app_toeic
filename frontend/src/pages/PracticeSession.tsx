@@ -882,7 +882,7 @@ export default function PracticeSession() {
       : (partName(part).split('—')[1]?.trim() ?? '');
 
   return (
-    <div className={`ts-${textLevel} exam-room exam-room--sidelayout`}>
+    <div className={`ts-${textLevel} exam-room exam-room--sidelayout${isIelts ? ' exam-room--has-timer' : ''}`}>
       <div className="exam-main">
         {testSetTitle && <p className="tag" style={{ margin: '.15rem 0' }}>📚 {testSetTitle}</p>}
         <div className="exam-head exam-head--2row">
