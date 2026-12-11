@@ -93,6 +93,27 @@ function pickLatestBackup(files) {
 async function main() {
   fs.mkdirSync(WORK_DIR, { recursive: true });
   await lib.waitForBackend();
+  // Cong nhe truoc: settings lively/#5B9E4D + maintenance off thi live
+  // da duoc khoi phuc — bo qua GET /api/admin/backup (endpoint nay tra
+  // kem 13.422 cau hoi, de lam sap instance free tier moi 5 phut).
+  try {
+    const r = await fetch(`${lib.API_BASE}/api/settings`, {
+      signal: AbortSignal.timeout(30000),
+    });
+    if (r.ok) {
+      const s = await r.json();
+      if (
+        s.ui && s.ui.style === 'lively' && s.ui.accent === '#5B9E4D' &&
+        s.maintenance && !s.maintenance.enabled
+      ) {
+        lib.log('live OK (settings lively/#5B9E4D, maintenance off) — khong can khoi phuc.');
+        return;
+      }
+      lib.log(`settings chua phai trang thai khoi phuc (style=${s.ui && s.ui.style}) — kiem tra sau bang backup.`);
+    }
+  } catch (err) {
+    lib.log(`khong doc duoc settings (${err.message}) — kiem tra sau bang backup.`);
+  }
   const live = await lib.apiGetBackupAuto();
   const check = looksWiped(live.userData, live.counts);
   lib.log(`kiem tra live: ${check.reason}.`);
@@ -160,12 +181,12 @@ async function doRestore(backupDoc, fileName, why) {
   );
   const result = await lib.apiPostRestoreAuto(backupDoc);
 
-  // Doi chieu lai so dong tung bang voi ban backup.
-  const after = await lib.apiGetBackupAuto();
+  // Doi chieu so dong da khoi phuc voi ban backup (dung ket qua POST,
+  // khong GET /api/admin/backup lai — endpoint do de lam sap instance).
   const mismatches = [];
   for (const [table, want] of Object.entries(backupDoc.counts || {})) {
-    const got = (after.counts || {})[table];
-    if (got !== want) mismatches.push(`${table}: muon ${want}, duoc ${got}`);
+    const got = (result.restored || {})[table];
+    if (got !== undefined && got !== want) mismatches.push(`${table}: muon ${want}, duoc ${got}`);
   }
   if (mismatches.length) {
     throw new Error(`khoi phuc xong nhung so lieu lech: ${mismatches.join('; ')}`);
