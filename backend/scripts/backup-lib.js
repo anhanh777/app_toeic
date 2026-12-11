@@ -127,7 +127,10 @@ async function waitForBackend({ tries = 30, delayMs = 10000 } = {}) {
 }
 
 async function apiGetBackup(token) {
-  const res = await fetch(`${API_BASE}/api/admin/backup`, {
+  // light=1: chi lay du lieu nguoi dung. Ban day du kem 13k+ cau hoi
+  // lam instance Render free sap + xoa DB (2026-12-11) — cron khong
+  // bao gio duoc goi ban day du nua.
+  const res = await fetch(`${API_BASE}/api/admin/backup?light=1`, {
     headers: { Authorization: `Bearer ${token}` },
     signal: AbortSignal.timeout(120000),
   });

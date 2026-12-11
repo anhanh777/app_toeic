@@ -138,6 +138,9 @@ export default function PracticeSession() {
   // Luyện HẾT câu của Part (không giới hạn số lượng): lấy toàn bộ qua
   // phân trang. Tham số count cũ trên URL (nếu còn từ link cũ) được bỏ qua.
   const testSetId = params.get('testSetId') || undefined;
+  // Thoat / xong bai -> danh sach chon de cua Part dang luyen (khong quay
+  // lai trang chi tiet de vua lam, tranh bam Part lai ra dung de cu).
+  const exitTarget = isFullPractice ? '/practice' : `/practice/part/${part}?exam=${exam}`;
   const [testSetTitle, setTestSetTitle] = useState<string>('');
   const [questions, setQuestions] = useState<Question[]>([]);
   // Chọn đáp án + kết quả chấm lưu theo id câu (mỗi câu chấm độc lập).
@@ -468,9 +471,7 @@ export default function PracticeSession() {
         <p className="big">{correctCount}/{doneCount} câu đúng</p>
         <p>{doneCount ? `Tỉ lệ đúng: ${Math.round((correctCount / doneCount) * 100)}%` : ''}</p>
         <div className="btn-row">
-          {testSetId
-            ? <><Link className="btn" to={`/practice/test-set/${testSetId}`}>Quay lại đề thi</Link><Link className="btn secondary" to="/wrong">Ôn câu sai</Link></>
-            : <><Link className="btn" to="/practice">{isIelts ? 'Luyện Section khác' : 'Luyện Part khác'}</Link><Link className="btn secondary" to="/wrong">Ôn câu sai</Link></>}
+          <><Link className="btn" to={exitTarget}>Chọn đề khác</Link><Link className="btn secondary" to="/wrong">Ôn câu sai</Link></>
         </div>
       </div>
     );
@@ -965,7 +966,7 @@ export default function PracticeSession() {
           )}
           <span className="progress">Đã làm {doneCount}/{visibleQuestions.length} • Đúng {correctCount}</span>
           <span className="btn-row" style={{ margin: 0 }}>
-            <button className="btn secondary btn-sm" onClick={() => { stopSpeak(); nav(testSetId ? `/practice/test-set/${testSetId}` : '/practice'); }}>← Thoát</button>
+            <button className="btn secondary btn-sm" onClick={() => { stopSpeak(); nav(exitTarget); }}>← Thoát</button>
             {gradingMode === 'submit-all' && !submittedAll ? (
               <button className="btn btn-sm" disabled={answeredCount === 0 || submittingAll} onClick={() => void submitAll()}>
                 {submittingAll ? (<><span className="ld-spinner" aria-hidden /> Đang chấm…{submitAllProgress ? ` ${submitAllProgress.done}/${submitAllProgress.total}` : ''}</>) : (`Nộp tất cả · ${answeredCount}/${visibleQuestions.length} câu`)}
@@ -1033,7 +1034,7 @@ export default function PracticeSession() {
           )}
           <span className="progress">Đã làm {doneCount}/{visibleQuestions.length} • Đúng {correctCount}</span>
           <span className="btn-row" style={{ margin: 0 }}>
-            <button className="btn secondary btn-sm" onClick={() => { stopSpeak(); nav(testSetId ? `/practice/test-set/${testSetId}` : '/practice'); }}>← Thoát</button>
+            <button className="btn secondary btn-sm" onClick={() => { stopSpeak(); nav(exitTarget); }}>← Thoát</button>
             {gradingMode === 'submit-all' && !submittedAll ? (
               <button className="btn btn-sm" disabled={answeredCount === 0 || submittingAll} onClick={() => void submitAll()}>
                 {submittingAll ? (<><span className="ld-spinner" aria-hidden /> Đang chấm…{submitAllProgress ? ` ${submitAllProgress.done}/${submitAllProgress.total}` : ''}</>) : (`Nộp tất cả · ${answeredCount}/${visibleQuestions.length} câu`)}

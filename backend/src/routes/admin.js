@@ -383,12 +383,17 @@ const restoreUpload = multer({
  * File backup chi de trong Drive RIENG TU, khong chia se cong khai.
  */
 router.get('/admin/backup', (req, res) => {
+  // ?light=1: chi du lieu nguoi dung, bo questions/vocabulary/userWords
+  // (seed lai tu git). Script backup cron dung ban nhe nay: ban day du
+  // kem 13k+ cau hoi lam instance Render free sap + xoa DB (2026-12-11).
+  const light = req.query.light === '1';
   return res.json({
     version: 1,
     exportedAt: new Date().toISOString(),
-    questions: db.getAllQuestionsForBackup(),
-    vocabulary: db.getAllVocabularyForBackup(),
-    userWords: db.getAllUserWordsForBackup(),
+    light,
+    questions: light ? [] : db.getAllQuestionsForBackup(),
+    vocabulary: light ? [] : db.getAllVocabularyForBackup(),
+    userWords: light ? [] : db.getAllUserWordsForBackup(),
     usersCount: db.countUsers(),
     attemptsCount: db.countAttempts(),
     userData: db.getUserDataBackup(),
