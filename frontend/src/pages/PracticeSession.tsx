@@ -452,14 +452,14 @@ export default function PracticeSession() {
   };
 
   if (loading || ((isListening || isFullPractice) && !!testSetId && !partMediaLoaded)) return <LoadingLine location="page" text="Đang tải câu hỏi…" />;
-  if (!questions.length) return <div><ErrorBox error={error} /><p>{isFullPractice ? 'Chưa có câu hỏi trong đề này.' : <>Chưa có câu hỏi cho {isIelts ? partLabel(part, exam) : `Part ${part}`} này.</>} {testSetId ? <Link className="btn secondary btn-sm" to={`/practice/test-set/${testSetId}`}>Quay lại đề thi</Link> : <Link className="btn secondary btn-sm" to="/practice">Quay lại chọn Part</Link>}</p></div>;
+  if (!questions.length) return <div><ErrorBox error={error} /><p>{isFullPractice ? 'Chưa có câu hỏi trong đề này.' : <>Chưa có câu hỏi cho {isIelts ? partLabel(part, exam) : `Part ${part}`} này.</>} <Link className="btn secondary btn-sm" to={exitTarget}>Quay lại chọn đề</Link></p></div>;
   if (!visibleQuestions.length) return (
     <div>
       <ErrorBox error={error} />
       <p>Không có câu dạng <strong>{questionTypeName(typeFilter)}</strong> trong {isFullPractice ? 'đề này' : `${partLabel(part, exam)} của đề này`}.</p>
       <div className="btn-row">
         <button className="btn" onClick={() => setTypeFilter('')}>Hiện tất cả các dạng</button>
-        {testSetId ? <Link className="btn secondary" to={`/practice/test-set/${testSetId}`}>Quay lại đề thi</Link> : <Link className="btn secondary" to="/practice">Quay lại chọn Part</Link>}
+        <Link className="btn secondary" to={exitTarget}>Quay lại chọn đề</Link>
       </div>
     </div>
   );

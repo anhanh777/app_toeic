@@ -386,7 +386,7 @@ router.get('/admin/backup', (req, res) => {
   // ?light=1: chi du lieu nguoi dung, bo questions/vocabulary/userWords
   // (seed lai tu git). Script backup cron dung ban nhe nay: ban day du
   // kem 13k+ cau hoi lam instance Render free sap + xoa DB (2026-12-11).
-  const light = req.query.light === '1';
+  const light = req.query.full !== '1'; // mac dinh nhe; ban day du chi khi ?full=1
   return res.json({
     version: 1,
     exportedAt: new Date().toISOString(),

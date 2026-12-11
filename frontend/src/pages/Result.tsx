@@ -400,7 +400,7 @@ export default function Result() {
             {isIelts && data.testSetId && <Link className="btn secondary" to={`/wrong?testSetId=${data.testSetId}`}>Ôn lại câu sai của bài thi này</Link>}
           </div></div>
       ) : <div className="card"><p>🎉 Không có câu sai!</p></div>}
-      <div className="btn-row"><Link className="btn secondary" to="/mock">Thi thử lại</Link><Link className="btn secondary" to="/">Về trang chủ</Link></div>
+      <div className="btn-row"><Link className="btn secondary" to={`/mock?exam=${isIelts ? 'ielts' : 'toeic'}`}>Thi thử lại</Link><Link className="btn secondary" to="/">Về trang chủ</Link></div>
     </div>
   );
 }
