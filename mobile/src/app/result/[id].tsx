@@ -593,7 +593,7 @@ export default function ResultScreen() {
 
   const bottomButtons = (
     <View style={styles.btnRow}>
-      <Pressable style={[styles.button, styles.flexButton, { backgroundColor: colors.accent }, themedButton(colors)]} onPress={() => router.push('/mock')}>
+      <Pressable style={[styles.button, styles.flexButton, { backgroundColor: colors.accent }, themedButton(colors)]} onPress={() => router.push({ pathname: '/mock', params: { exam: isIelts ? 'ielts' : 'toeic' } })}>
         <Text style={[styles.buttonText, { color: colors.onAccent, fontSize: scaled(14) }]}>Thi thử lại</Text>
       </Pressable>
       <Pressable style={[styles.button, styles.flexButton, { backgroundColor: colors.surfaceMuted }]} onPress={() => router.push('/')}>

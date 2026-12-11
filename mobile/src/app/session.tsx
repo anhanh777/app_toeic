@@ -516,10 +516,10 @@ export default function PracticeSessionScreen() {
   // push sẽ xếp chồng cùng 1 trang luyện đề nhiều lần lên stack, khiến
   // nút Back của điện thoại cứ quay lại trang cũ thay vì về danh sách.
   const exit = useCallback(() => {
-    if (router.canGoBack()) router.back();
-    else if (testSetId) router.replace({ pathname: '/test-set/[id]', params: { id: testSetId } });
-    else router.replace('/practice');
-  }, [testSetId]);
+    // Thoat ra danh sach chon de cua Part dang luyen (nhu web), khong
+    // quay lai chi tiet de vua lam keo bam Part lai vao dung de cu.
+    router.replace({ pathname: '/part-sets', params: { part: String(part), exam } });
+  }, [part, exam]);
 
   const renderQuestion = useCallback(
     (q: Question, n: number, label: string) => {
@@ -684,7 +684,7 @@ export default function PracticeSessionScreen() {
             <View style={styles.btnRow}>
               <Pressable style={[styles.button, styles.flexButton, { backgroundColor: colors.accent }, themedButton(colors)]} onPress={exit}>
                 <Text style={[styles.buttonText, { color: colors.onAccent, fontSize: scaled(14) }]}>
-                  {testSetId ? 'Quay lại đề thi' : 'Luyện Part khác'}
+                  'Chọn đề khác'
                 </Text>
               </Pressable>
               {score.done > score.correct ? (
