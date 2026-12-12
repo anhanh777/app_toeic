@@ -404,6 +404,15 @@ function seedQuestions() {
     });
     console.log('[seed] da tao ETS 2023 Test 06 TS-121.');
   }
+  if (!db.getTestSet('TS-122')) {
+    db.createTestSet({
+      id: 'TS-122',
+      title: 'ETS 2023 - Test 07',
+      description: 'ETS 2023 (YBM TOEIC 1000) Test 07 - LC + RC (200 cau, chua co audio nghe that)',
+      isPublished: 1,
+    });
+    console.log('[seed] da tao ETS 2023 Test 07 TS-122.');
+  }
   let inserted = 0;
   let skipped = 0;
   for (const q of list) {
@@ -3674,6 +3683,7 @@ function seedAll() {
   if (db.getTestSet('TS-118')) db.refreshTestSetTotal('TS-118');
   if (db.getTestSet('TS-120')) db.refreshTestSetTotal('TS-120');
   if (db.getTestSet('TS-121')) db.refreshTestSetTotal('TS-121');
+  if (db.getTestSet('TS-122')) db.refreshTestSetTotal('TS-122');
   if (db.getTestSet('TS-077')) db.refreshTestSetTotal('TS-077');
   if (db.getTestSet('TS-078')) db.refreshTestSetTotal('TS-078');
   if (db.getTestSet('TS-079')) db.refreshTestSetTotal('TS-079');
