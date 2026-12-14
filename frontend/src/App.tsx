@@ -27,6 +27,7 @@ import Leaderboard from './pages/Leaderboard';
 import Settings from './pages/Settings';
 import Privacy from './pages/Privacy';
 import Chat from './pages/Chat';
+import Tips from './pages/Tips';
 import type { ReactNode } from 'react';
 import { api } from './api';
 
@@ -172,6 +173,7 @@ const NAV_ITEMS: NavItem[] = [
   { path: '/ielts/writing', label: 'Viết', icon: '✍️', ieltsOnly: true, menuKey: 'writing' },
   { path: '/ielts/speaking', label: 'Nói', icon: '🎤', ieltsOnly: true, menuKey: 'speaking' },
   { path: '/vocabulary', label: 'Từ vựng', icon: '📖', menuKey: 'vocabulary' },
+  { path: '/tips', label: 'Bí kíp', icon: '📕' },
   { path: '/chat', label: 'Tin nhắn', icon: '💬' },
   { path: '/stats', label: 'Thống kê', icon: '📊', menuKey: 'stats' },
   { path: '/leaderboard', label: 'Xếp hạng', icon: '🏆', menuKey: 'leaderboard' },
@@ -408,6 +410,7 @@ function Layout() {
             <Route path="/result/:id" element={<RequireAuth><Result /></RequireAuth>} />
             <Route path="/wrong" element={<RequireAuth><WrongQuestions /></RequireAuth>} />
             <Route path="/vocabulary" element={<RequireAuth><Vocabulary /></RequireAuth>} />
+            <Route path="/tips" element={<RequireAuth><Tips /></RequireAuth>} />
             <Route path="/chat" element={<RequireAuth><Chat /></RequireAuth>} />
             <Route path="/stats" element={<RequireAuth><Stats /></RequireAuth>} />
             <Route path="/leaderboard" element={<RequireAuth><Leaderboard /></RequireAuth>} />
