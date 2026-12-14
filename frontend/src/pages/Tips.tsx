@@ -14,6 +14,9 @@ type Tip = {
   traps: string[];
   checklist: string[];
   example: string;
+  types: string[];
+  vocab: string[];
+  time: string;
 };
 
 const TIPS: Tip[] = [
@@ -39,6 +42,9 @@ const TIPS: Tip[] = [
     ],
     checklist: ['Đếm người + hành động chính', 'Ghi nhớ 3 đồ vật nổi bật', 'Loại câu sai đồ vật trước'],
     example: 'Tranh: người đàn ông trải bản đồ trên ô tô. Đúng: “A man is spreading a map on a car.” Bẫy: “putting fuel into a car” — có xe nhưng sai hành động.',
+    types: ["Người + hành động", "Vật + trạng thái/vị trí", "Tranh không người"],
+    vocab: ["wear, hold, carry, arrange, stack, hang, park, cover", "in a row, on the shelf, along the road, in the background"],
+    time: 'Nghe 1 lần, khoảng 5 giây nhìn tranh trước mỗi câu; lỡ câu này bỏ ngay sang câu sau.',
   },
   {
     part: 2, icon: '❓', title: 'Part 2 — Hỏi & đáp', meta: '25 câu · nghe 1 lần',
@@ -62,6 +68,9 @@ const TIPS: Tip[] = [
     ],
     checklist: ['Nghe từ hỏi đầu tiên', 'Loại đáp án sai loại thông tin', 'Cảnh giác đáp án lặp từ khóa'],
     example: '“When does the train leave?” — “At 3:30.” đúng loại thời gian. Bẫy: “From platform 2.” (nơi chốn).',
+    types: ["WH-questions", "Yes/No + trả lời gián tiếp", "Đề nghị/gợi ý", "Câu trần thuật + phản hồi"],
+    vocab: ["How long / How often / How much", "Would you like…? Why don’t we…?", "I’m afraid…, Actually…, Let me check"],
+    time: 'Nghe 1 lần; bắt 3 từ đầu câu hỏi, loại đáp án sai loại thông tin ngay.',
   },
   {
     part: 3, icon: '💬', title: 'Part 3 — Hội thoại', meta: '39 câu · 13 đoạn hội thoại',
@@ -85,6 +94,9 @@ const TIPS: Tip[] = [
     ],
     checklist: ['Đọc trước 3 câu hỏi', 'Đánh dấu who/why/next', 'Nghe but/however để bắt ý chốt'],
     example: '“The meeting was at 2, but it’s been moved to 3.” → đáp án giờ họp là 3, không phải 2.',
+    types: ["Bối cảnh/nghề nghiệp", "Vấn đề/chi tiết", "Hành động tiếp theo", "Hàm ý câu nói", "Câu có bảng/hình"],
+    vocab: ["schedule, appointment, deadline, refund, available", "run out of, look into, get back to, take care of"],
+    time: 'Đọc trước 3 câu hỏi lúc giới thiệu; trả lời xong chuyển mắt sang nhóm kế tiếp.',
   },
   {
     part: 4, icon: '📢', title: 'Part 4 — Bài nói ngắn', meta: '30 câu · 10 bài nói',
@@ -108,6 +120,9 @@ const TIPS: Tip[] = [
     ],
     checklist: ['Đọc trước câu hỏi + bảng nếu có', 'Ghi số liệu/tên riêng', 'Câu cuối = việc cần làm'],
     example: 'Bảng phí đậu xe 1–3 giờ = $5; nghe “parked for two hours” → trả $5, không phải $3.',
+    types: ["Thông báo", "Quảng cáo", "Tin nhắn thoại", "Hướng dẫn/tour", "Câu có bảng/hình"],
+    vocab: ["passengers, boarding, admission, discount, facility", "please note, be sure to, for more information"],
+    time: 'Đọc trước câu hỏi + bảng; ghi nhanh số liệu, tên riêng, giờ giấc.',
   },
   {
     part: 5, icon: '✏️', title: 'Part 5 — Hoàn thành câu', meta: '30 câu · mục tiêu ≤ 20 giây/câu',
@@ -133,6 +148,9 @@ const TIPS: Tip[] = [
     ],
     checklist: ['Đáp án cùng gốc? → loại từ', 'Tìm S + V chính', '30 giây/câu, bí thì bỏ qua'],
     example: '“The report was ___ by the manager.” → approved (bị động be + V3), không phải approving.',
+    types: ["Loại từ", "Thì/bị động", "Hòa hợp chủ–vị", "Giới từ/collocation", "Liên từ/mệnh đề quan hệ"],
+    vocab: ["meet a deadline, submit an application, conduct a survey", "eligible for, responsible for, in accordance with"],
+    time: '10–12 phút cho 30 câu, khoảng 20–30 giây/câu; quá 30 giây đánh dấu bỏ qua.',
   },
   {
     part: 6, icon: '📄', title: 'Part 6 — Hoàn thành đoạn văn', meta: '16 câu · 4 đoạn văn',
@@ -156,6 +174,9 @@ const TIPS: Tip[] = [
     ],
     checklist: ['Đọc lướt cả đoạn', 'Câu điền: xét câu trước/sau', 'Kiểm tra từ nối đúng logic'],
     example: 'Đoạn nói doanh số tăng, chỗ trống sau đó hợp với “As a result, we will hire more staff.”',
+    types: ["Loại từ trong ngữ cảnh", "Từ nối logic", "Đại từ thay thế", "Điền cả câu"],
+    vocab: ["however, therefore, in addition, as a result", "We are pleased to…, Please do not hesitate to…"],
+    time: 'Khoảng 8–10 phút cho 4 đoạn; đọc lướt cả đoạn trước khi điền.',
   },
   {
     part: 7, icon: '📚', title: 'Part 7 — Đọc hiểu', meta: '54 câu · phần dài nhất, quản lý giờ là sống còn',
@@ -181,6 +202,9 @@ const TIPS: Tip[] = [
     ],
     checklist: ['Câu hỏi trước, scan sau', 'Tìm paraphrase, không tìm y nguyên', 'Đoạn ngắn làm trước'],
     example: 'Bài viết “free of charge” → đáp án đúng diễn đạt “at no cost”, không phải câu chứa chữ “free” sai ngữ cảnh.',
+    types: ["Ý chính/mục đích", "Chi tiết", "NOT/TRUE", "Suy luận", "Từ đồng nghĩa", "Ghép đoạn đôi/ba", "Đặt câu vào vị trí"],
+    vocab: ["purchase=buy, approximately=about, in order to=to", "applicant, invoice, warranty, registration, policy"],
+    time: 'Khoảng 50–55 phút; đoạn ngắn trước, câu hỏi trước rồi quét bài tìm từ khóa.',
   },
 ];
 
@@ -190,7 +214,7 @@ export default function Tips() {
   return (
     <div>
       <h1>📕 Bí kíp TOEIC</h1>
-      <p className="muted">Mẹo, ngữ pháp hay gặp, bẫy thường gặp và checklist cho từng Part. Bấm vào Part để xem kíp của Part đó, đọc xong luyện luôn cho nhớ.</p>
+      <p className="muted">Mẹo, ngữ pháp hay gặp, bẫy thường gặp và checklist cho từng Part. Bấm vào Part để xem kíp của Part đó, đọc xong luyện luôn cho nhớ. Nội dung đối chiếu cấu trúc đề ETS (Listening 100 câu/45 phút, Reading 100 câu/75 phút) và thống kê dạng câu hỏi trong ngân hàng đề của app.</p>
       <div className="btn-row" role="tablist" aria-label="Chọn Part">
         {TIPS.map(t => (
           <button
@@ -209,10 +233,16 @@ export default function Tips() {
         <h2>{tip.title}</h2>
         <p className="muted">{tip.meta}</p>
         <p>{tip.goal}</p>
+        <h3>🧩 Dạng câu hay gặp</h3>
+        <ul>{tip.types.map((x, i) => <li key={i}>{x}</li>)}</ul>
         <h3>🎯 Mẹo làm bài</h3>
         <ul>{tip.tricks.map((x, i) => <li key={i}>{x}</li>)}</ul>
         <h3>📐 Ngữ pháp / cấu trúc hay gặp</h3>
         <ul>{tip.grammar.map((x, i) => <li key={i}>{x}</li>)}</ul>
+        <h3>📚 Từ vựng / cụm hay gặp</h3>
+        <ul>{tip.vocab.map((x, i) => <li key={i}>{x}</li>)}</ul>
+        <h3>⏱️ Quản lý thời gian</h3>
+        <p>{tip.time}</p>
         <h3>⚠️ Bẫy thường gặp</h3>
         <ul>{tip.traps.map((x, i) => <li key={i}>{x}</li>)}</ul>
         <h3>✅ Checklist trước khi làm</h3>
