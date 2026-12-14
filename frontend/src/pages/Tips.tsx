@@ -17,6 +17,7 @@ type Tip = {
   types: string[];
   vocab: string[];
   time: string;
+  deep?: string[];
 };
 
 const TIPS: Tip[] = [
@@ -28,6 +29,7 @@ const TIPS: Tip[] = [
       'Nghe động từ trước: đáp án đúng thường khớp hành động đang diễn ra (is/are + V-ing).',
       'Loại ngay câu nhắc đồ vật/người không có trong tranh.',
       'Tranh không người: tập trung trạng thái đồ vật (is parked, are stacked, is covered with…).',
+      'Cảnh giác is/are being + V3: nghĩa là đang có người thao tác ngay lúc đó, tranh không người thì rất đáng ngờ.',
     ],
     grammar: [
       'Hiện tại tiếp diễn: A man is spreading a map on a car.',
@@ -54,6 +56,8 @@ const TIPS: Tip[] = [
       'Câu hỏi Yes/No vẫn thường được trả lời gián tiếp (không bắt đầu bằng Yes/No).',
       'Câu đề nghị/gợi ý (Why don’t we…? / Would you like…?) → đáp án đồng ý/từ chối + lý do.',
       'Không nghe rõ thì chọn câu không lặp lại y nguyên từ trong câu hỏi.',
+      'Đáp án đúng thường gián tiếp: chưa biết/chưa quyết, hỏi lại, chuyển sang người khác, hoặc đề xuất lựa chọn thứ ba.',
+      'WH-question mà đáp án bắt đầu Yes/No thì gần như loại ngay.',
     ],
     grammar: [
       'WH-questions: Where is the meeting? — In Room 204.',
@@ -80,6 +84,7 @@ const TIPS: Tip[] = [
       'Câu 1 thường hỏi bối cảnh/nghề nghiệp, câu 2 chi tiết/vấn đề, câu 3 hành động tiếp theo.',
       'Nghe tín hiệu chuyển ý: but, however, actually, unfortunately — đáp án hay nằm sau đó.',
       'Câu “ý người nói là gì khi nói…” → hiểu hàm ý, không chọn nghĩa đen.',
+      'Thông tin xuất hiện theo thứ tự câu hỏi; trả lời xong chuyển mắt ngay sang nhóm kế tiếp.',
     ],
     grammar: [
       'Đề xuất/nhờ vả: Could you…? / Why don’t you…? / I’ll + V (hứa làm ngay).',
@@ -106,6 +111,7 @@ const TIPS: Tip[] = [
       'Câu đầu: mục đích/nơi chốn/người nghe. Câu cuối: việc người nghe cần làm tiếp.',
       'Câu có hình/bảng (graphic): đọc bảng trước, đáp án là ghép thông tin nghe + bảng.',
       'Ghi nhanh số liệu, tên riêng, thời gian khi nghe.',
+      'Nghe câu mở đầu để xác định người nói, đối tượng nghe và mục đích; câu hành động tiếp theo thường ở cuối bài.',
     ],
     grammar: [
       'Thông báo: Please note that…, Passengers are reminded to…',
@@ -151,6 +157,23 @@ const TIPS: Tip[] = [
     types: ["Loại từ", "Thì/bị động", "Hòa hợp chủ–vị", "Giới từ/collocation", "Liên từ/mệnh đề quan hệ"],
     vocab: ["meet a deadline, submit an application, conduct a survey", "eligible for, responsible for, in accordance with"],
     time: '10–12 phút cho 30 câu, khoảng 20–30 giây/câu; quá 30 giây đánh dấu bỏ qua.',
+    deep: [
+      '1) Loại từ: 4 đáp án cùng gốc (success/succeed/successful/successfully) thì vị trí quyết định. Sau The/tính từ sở hữu + ___ + of → danh từ; giữa mạo từ và danh từ → tính từ; bổ nghĩa động từ/tính từ → trạng từ. Đuôi danh từ -tion/-ment/-ness/-ity, tính từ -ful/-ous/-ive/-able/-al, trạng từ -ly. Bẫy: representative/objective là danh từ dù đuôi -ive; hard ≠ hardly; friendly/costly là tính từ.',
+      '2) Thì: yesterday/last/ago → quá khứ đơn; since/for/so far → hiện tại hoàn thành (Sales have increased since the website launched); by + mốc tương lai → tương lai hoàn thành. Bẫy: sau when/as soon as/once chỉ tương lai dùng hiện tại, không dùng will.',
+      '3) Bị động: be + V3 khi chủ ngữ chịu tác động hoặc có by + tác nhân (The report was approved by the manager). Bẫy: arrive/rise/occur/happen không bao giờ bị động; modal + be + V3 (should be sent).',
+      '4) Hòa hợp chủ–vị: bỏ cụm giới từ chen giữa (The list of suppliers is updated). each/every/either + V số ít; a number of + V số nhiều, the number of + V số ít; information/equipment không đếm được + V số ít.',
+      '5) Giới từ cố định: responsible for, depend on, comply with, eligible for, in charge of, in accordance with. by Friday = hạn chót, until = kéo dài tới; in + tháng/năm, on + ngày, at + giờ.',
+      '6) Liên từ vs giới từ: sau trống là mệnh đề S+V → although/because/while; sau là danh từ/V-ing → despite/because of/during (Despite the heavy rain…). Bẫy: despite of là sai; however cần dấu chấm/chấm phẩy.',
+      '7) Mệnh đề quan hệ: who người, which vật, whose + danh từ sở hữu, where/when + mệnh đề đầy đủ; sau dấu phẩy không dùng that. Bẫy: the office which we renovated (thiếu tân ngữ) khác the office where we work (mệnh đề đủ).',
+      '8) Đại từ: they chủ ngữ, them tân ngữ, their + danh từ, themselves phản thân (submit their expense reports). Bẫy: its ≠ it\'s; another/other/the other.',
+      '9) So sánh: than → more…than; the + nhất; as…as; the more…, the more…. Bẫy: more easier thừa, very higher sai (much/far higher), good-better-best.',
+      '10) Điều kiện: If + hiện tại → will + V; If + quá khứ → would + V; If + had V3 → would have V3. unless = if not; đảo ngữ Had we known…',
+      '11) Modal: modal + V nguyên mẫu. must bắt buộc, should khuyên, may/might khả năng. Bẫy: must not = cấm, don\'t have to = không cần; had better + V (không có to).',
+      '12) To V / V-ing: enjoy/avoid/finish/suggest + V-ing; decide/agree/plan/manage + to V; sau giới từ luôn V-ing, kể cả look forward to seeing you. remember/stop + V-ing khác nghĩa + to V; make/let + tân ngữ + V nguyên mẫu.',
+      '13) Lượng từ/mạo từ: each/every + danh từ số ít; many/few + số nhiều; much/little + không đếm được. few/little = hầu như không, a few/a little = một ít. information/equipment/furniture/advice không thêm -s.',
+      '14) Song song: both…and, either…or, neither…nor, not only…but also; liệt kê cùng dạng (reading, writing, and editing reports).',
+      '15) Phân từ -ing/-ed: -ing chủ động gây cảm giác (confusing instructions), -ed chịu tác động (confused staff). interested/interesting, bored/boring.',
+    ],
   },
   {
     part: 6, icon: '📄', title: 'Part 6 — Hoàn thành đoạn văn', meta: '16 câu · 4 đoạn văn',
@@ -160,6 +183,7 @@ const TIPS: Tip[] = [
       'Câu điền cả câu: đọc câu trước + câu sau chỗ trống, chọn câu nối mạch logic.',
       'Chỗ trống liên từ/trạng từ nối: xét quan hệ nguyên nhân–kết quả–tương phản.',
       'Đại từ (it/they/this) phải khớp danh từ đã nhắc trước đó.',
+      'Câu chèn kiểm tra 3 trục: đại từ tham chiếu, từ nối khớp quan hệ, dấu hiệu vị trí (First→Second, In conclusion ở cuối).',
     ],
     grammar: [
       'Từ nối: however, therefore, in addition, as a result, for example.',
@@ -188,6 +212,8 @@ const TIPS: Tip[] = [
       'Đoạn đôi/ba: câu cuối thường cần ghép thông tin 2 đoạn (tên, ngày, giá).',
       'Câu “câu này nên đặt ở đâu” ([1][2][3][4]): xét đại từ/từ nối của câu cho sẵn.',
       'Hết giờ: ưu tiên đoạn ngắn (email/thông báo) trước, đoạn dài để sau.',
+      'Đặt trần thời gian cho từng bộ đoạn; hết trần thì đoán và chuyển bộ, đừng kẹt một bộ khó.',
+      'Bộ đôi/ba: làm câu thuộc 1 văn bản trước, câu ghép thông tin làm sau.',
     ],
     grammar: [
       'Paraphrase hay gặp: purchase = buy, approximately = about, in order to = to.',
@@ -243,6 +269,7 @@ export default function Tips() {
         <ul>{tip.vocab.map((x, i) => <li key={i}>{x}</li>)}</ul>
         <h3>⏱️ Quản lý thời gian</h3>
         <p>{tip.time}</p>
+        {tip.deep && (<><h3>🔬 Chuyên đề ngữ pháp đào sâu</h3><ul>{tip.deep.map((x, i) => <li key={i}>{x}</li>)}</ul></>)}
         <h3>⚠️ Bẫy thường gặp</h3>
         <ul>{tip.traps.map((x, i) => <li key={i}>{x}</li>)}</ul>
         <h3>✅ Checklist trước khi làm</h3>
@@ -252,6 +279,22 @@ export default function Tips() {
         <div className="btn-row">
           <Link className="btn" to={`/practice/part/${tip.part}?exam=toeic`}>Luyện Part {tip.part} luôn</Link>
         </div>
+      </div>
+
+      <div className="card">
+        <h2>🔗 Nguồn tham khảo</h2>
+        <p className="muted">Cấu trúc đề đối chiếu nguồn chính thức ETS/IIBC; mẹo và chuyên đề ngữ pháp chỉ giữ ý được ít nhất 2 nguồn độc lập cùng xác nhận. Thống kê tỉ lệ dạng câu của từng trang luyện thi chỉ là tham khảo, không phải số liệu chính thức.</p>
+        <ul>
+          <li><a href="https://www.ets.org/toeic/about/listening-reading.html" target="_blank" rel="noreferrer">ETS — TOEIC Listening &amp; Reading</a></li>
+          <li><a href="https://www.iibc-global.org/toeic/test/lr/about/format.html" target="_blank" rel="noreferrer">IIBC — Cấu trúc bài thi TOEIC L&amp;R</a></li>
+          <li><a href="https://izcert.net/en/articles/toeic-tips-common-traps/" target="_blank" rel="noreferrer">IZCert — Bẫy thường gặp 7 Part</a></li>
+          <li><a href="https://toeic.ai/listening/improve" target="_blank" rel="noreferrer">TOEIC.ai — Chiến lược Listening</a></li>
+          <li><a href="https://toeicmocktests.com/blog/toeic-listening.html" target="_blank" rel="noreferrer">TOEIC Mock Tests — Luyện Listening từng Part</a></li>
+          <li><a href="https://onlevelup.com/en/languages/toeic-listening-reading/course/05-reading-part-5-incomplete-sentences/01-grammar-and-vocabulary/" target="_blank" rel="noreferrer">OnLevelUp — Ngữ pháp &amp; từ vựng Part 5</a></li>
+          <li><a href="https://blog.oiyo.net/en/academy-toeic-strategy-ch2/" target="_blank" rel="noreferrer">Oiyo — Chiến lược ngữ pháp Part 5 &amp; 6</a></li>
+          <li><a href="https://examrift.com/blog/toeic-reading-part6-text-completion/" target="_blank" rel="noreferrer">ExamRift — Part 6 Text Completion</a></li>
+          <li><a href="https://www.antonyaddy.com/toeic/study-tips/part7-reading-comprehension" target="_blank" rel="noreferrer">Antony Addy — Part 7 Reading Comprehension</a></li>
+        </ul>
       </div>
     </div>
   );
