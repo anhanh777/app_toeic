@@ -476,6 +476,15 @@ function seedQuestions() {
     });
     console.log('[seed] da tao ETS 2022 Test 04 TS-129.');
   }
+  if (!db.getTestSet('TS-130')) {
+    db.createTestSet({
+      id: 'TS-130',
+      title: 'ETS 2022 - Test 05',
+      description: 'ETS 2022 (YBM TOEIC 1000) Test 05 - LC + RC (200 cau, chua co audio nghe that)',
+      isPublished: 1,
+    });
+    console.log('[seed] da tao ETS 2022 Test 05 TS-130.');
+  }
   let inserted = 0;
   let skipped = 0;
   for (const q of list) {
@@ -3754,6 +3763,7 @@ function seedAll() {
   if (db.getTestSet('TS-127')) db.refreshTestSetTotal('TS-127');
   if (db.getTestSet('TS-128')) db.refreshTestSetTotal('TS-128');
   if (db.getTestSet('TS-129')) db.refreshTestSetTotal('TS-129');
+  if (db.getTestSet('TS-130')) db.refreshTestSetTotal('TS-130');
   if (db.getTestSet('TS-077')) db.refreshTestSetTotal('TS-077');
   if (db.getTestSet('TS-078')) db.refreshTestSetTotal('TS-078');
   if (db.getTestSet('TS-079')) db.refreshTestSetTotal('TS-079');
