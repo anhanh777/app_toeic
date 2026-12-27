@@ -444,6 +444,8 @@ function initDb() {
   // Bai mau Writing de doi chieu sau khi nop (them sau — DB cu chua co).
   ensureColumn('writing_tasks', 'model_answer', 'TEXT');
   ensureColumn('writing_tasks', 'model_notes', 'TEXT');
+  // Diem cham + nhan xet + bai mau gan theo tung bai nop (JSON).
+  ensureColumn('writing_submissions', 'marking', 'TEXT');
   db.exec('CREATE INDEX IF NOT EXISTS idx_user_words_due ON user_words(user_id, review_due)');
   db.exec('CREATE INDEX IF NOT EXISTS idx_questions_testset_part ON questions(test_set_id, part)');
 }
@@ -2840,6 +2842,7 @@ function mapWritingSubmission(row) {
     wordCount: row.word_count != null ? row.word_count : 0,
     durationSec: row.duration_sec != null ? row.duration_sec : null,
     selfScores,
+    marking: (() => { try { return row.marking ? JSON.parse(row.marking) : null; } catch (_) { return null; } })(),
     isBaseline: row.is_baseline === 1,
     createdAt: row.created_at,
   };
@@ -2861,6 +2864,29 @@ function createWritingSubmission({ userId, taskId, content, wordCount, durationS
 
 function listWritingSubmissions(userId) {
   return db.prepare('SELECT * FROM writing_submissions WHERE user_id = ? ORDER BY id DESC').all(userId).map(mapWritingSubmission);
+}
+
+/* Admin: danh sach bai nop Writing gan nhat (kem user) de cham diem. */
+function listAllWritingSubmissions(limit) {
+  const rows = db.prepare(
+    `SELECT ws.*, u.email AS user_email, u.name AS user_name
+     FROM writing_submissions ws LEFT JOIN users u ON u.id = ws.user_id
+     ORDER BY ws.id DESC LIMIT ?`
+  ).all(Math.min(Math.max(parseInt(limit, 10) || 50, 1), 200));
+  return rows.map((r) => ({ ...mapWritingSubmission(r), userEmail: r.user_email || null, userName: r.user_name || null }));
+}
+
+function getWritingSubmission(id) {
+  const row = db.prepare('SELECT * FROM writing_submissions WHERE id = ?').get(id);
+  return row ? mapWritingSubmission(row) : null;
+}
+
+/* Gan ket qua cham (diem 4 tieu chi + tong + nhan xet + bai mau) vao
+   1 bai nop. marking la object, luu JSON. */
+function setWritingMarking(id, marking) {
+  db.prepare('UPDATE writing_submissions SET marking = ? WHERE id = ?')
+    .run(marking ? JSON.stringify(marking) : null, id);
+  return getWritingSubmission(id);
 }
 
 /* ---------------- speaking prompts & recordings ---------------- */
@@ -3503,6 +3529,9 @@ module.exports = {
   updateWritingTaskModel,
   createWritingSubmission,
   listWritingSubmissions,
+  listAllWritingSubmissions,
+  getWritingSubmission,
+  setWritingMarking,
   listSpeakingPrompts,
   getSpeakingPrompt,
   insertSpeakingPrompt,

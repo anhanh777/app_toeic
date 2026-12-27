@@ -19,7 +19,7 @@
 
 const express = require('express');
 const db = require('../db');
-const { authMiddleware } = require('../auth');
+const { authMiddleware, requireAdmin } = require('../auth');
 const { awardXp, computeStreakDays } = require('../xp');
 const { ieltsBandForSkill, ieltsOverallBand } = require('../scoring');
 const { isMultiAnswerType } = require('../ieltsGrading');
@@ -624,6 +624,36 @@ router.post('/ielts/writing/submissions', authMiddleware, (req, res) => {
 
 router.get('/ielts/writing/submissions', authMiddleware, (req, res) => {
   return res.json(db.listWritingSubmissions(req.user.id));
+});
+
+/* Cham bai Writing (admin): xem bai nop gan nhat + gan diem/nhan xet/
+   bai mau vao tung bai. Hoc vien thay ket qua o trang Writing cua minh. */
+router.get('/admin/ielts/writing/submissions', authMiddleware, requireAdmin, (req, res) => {
+  return res.json(db.listAllWritingSubmissions(req.query.limit));
+});
+
+router.put('/admin/ielts/writing/submissions/:id/marking', authMiddleware, requireAdmin, (req, res) => {
+  const id = parseInt(req.params.id, 10);
+  if (!Number.isInteger(id) || !db.getWritingSubmission(id)) {
+    return res.status(404).json({ error: 'khong tim thay bai nop' });
+  }
+  const b = req.body || {};
+  const band = (v) => (typeof v === 'number' && v >= 0 && v <= 9 && Number.isInteger(v * 2) ? v : null);
+  const marking = {
+    overall: band(b.overall),
+    taskAchievement: band(b.taskAchievement),
+    coherenceCohesion: band(b.coherenceCohesion),
+    lexicalResource: band(b.lexicalResource),
+    grammar: band(b.grammar),
+    feedback: typeof b.feedback === 'string' ? b.feedback.slice(0, 8000) : null,
+    modelAnswer: typeof b.modelAnswer === 'string' ? b.modelAnswer.slice(0, 12000) : null,
+    modelNotes: Array.isArray(b.modelNotes) ? b.modelNotes.filter((x) => typeof x === 'string').slice(0, 20) : null,
+    markedAt: new Date().toISOString(),
+  };
+  if (marking.overall === null) {
+    return res.status(400).json({ error: 'thieu diem tong (overall, 0-9, buoc 0.5)' });
+  }
+  return res.json(db.setWritingMarking(id, marking));
 });
 
 /* ---------------- Speaking ---------------- */

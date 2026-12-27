@@ -207,9 +207,16 @@ export interface WritingTask {
   // Bai mau + diem doi chieu (chi hien sau khi nop bai, tranh lo de truoc).
   modelAnswer?: string | null; modelNotes?: string[] | null;
 }
+export interface WritingMarking {
+  overall: number; taskAchievement?: number | null; coherenceCohesion?: number | null;
+  lexicalResource?: number | null; grammar?: number | null;
+  feedback?: string | null; modelAnswer?: string | null; modelNotes?: string[] | null;
+  markedAt?: string;
+}
 export interface WritingSubmission {
   id: number; taskId: string; content: string; wordCount?: number;
   durationSec?: number | null; selfScores?: Record<string, number> | null;
+  marking?: WritingMarking | null;
   isBaseline?: boolean; createdAt?: string;
 }
 export interface SpeakingPrompt {

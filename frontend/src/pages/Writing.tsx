@@ -2,7 +2,7 @@
 // Đề mẫu (Task 1/Task 2), editor + đếm giờ + đếm từ, nộp bài, xem lại
 // bài đã nộp. Chưa chấm AI — sẽ có ở Giai đoạn 2.
 import { useEffect, useState } from 'react';
-import { api, type WritingSubmission, type WritingTask } from '../api';
+import { api, type WritingMarking, type WritingSubmission, type WritingTask } from '../api';
 import { ErrorBox } from '../components';
 import { wordCount } from '../exam';
 import { fmtClock, useCountdown } from '../ielts-phase1';
@@ -10,22 +10,47 @@ import { ChartTable } from '../ielts-phase1';
 
 /* Bai mau de doi chieu sau khi nop: hien nguyen van + cac diem can so
    voi bai cua minh (don vi, overview, cach chia nhom...). */
-function ModelAnswer({ task }: { task: WritingTask }) {
-  if (!task.modelAnswer) return null;
+function ModelAnswer({ task, marking }: { task: WritingTask; marking?: WritingMarking | null }) {
+  const answer = marking?.modelAnswer || task.modelAnswer;
+  const notes = marking?.modelNotes?.length ? marking.modelNotes : task.modelNotes;
+  if (!answer) return null;
   return (
     <div className="panel" style={{ marginTop: '.8rem' }}>
       <h3 style={{ marginTop: 0 }}>📝 Bài mẫu để đối chiếu</h3>
-      {task.modelAnswer.split(/\n\s*\n/).map((para, i) => (
+      {answer.split(/\n\s*\n/).map((para, i) => (
         <p key={i} style={{ margin: '.4rem 0' }}>{para}</p>
       ))}
-      {!!task.modelNotes?.length && (
+      {!!notes?.length && (
         <>
           <p style={{ margin: '.8rem 0 .3rem' }}><strong>Đối chiếu với bài của bạn:</strong></p>
           <ul style={{ margin: 0, paddingLeft: '1.2rem' }}>
-            {task.modelNotes.map((n, i) => <li key={i} style={{ margin: '.2rem 0' }}>{n}</li>)}
+            {notes.map((n, i) => <li key={i} style={{ margin: '.2rem 0' }}>{n}</li>)}
           </ul>
         </>
       )}
+    </div>
+  );
+}
+
+/* Ket qua cham gan theo bai nop: diem tong + 4 tieu chi + nhan xet. */
+function MarkingView({ marking }: { marking: WritingMarking }) {
+  const rows: [string, number | null | undefined][] = [
+    ['Task Achievement', marking.taskAchievement],
+    ['Coherence & Cohesion', marking.coherenceCohesion],
+    ['Lexical Resource', marking.lexicalResource],
+    ['Grammar', marking.grammar],
+  ];
+  return (
+    <div className="panel" style={{ marginTop: '.8rem' }}>
+      <h3 style={{ marginTop: 0 }}>🎯 Điểm chấm: {marking.overall.toFixed(1)}</h3>
+      <ul style={{ margin: 0, paddingLeft: '1.2rem' }}>
+        {rows.filter(([, v]) => v != null).map(([label, v]) => (
+          <li key={label} style={{ margin: '.2rem 0' }}>{label}: <strong>{(v as number).toFixed(1)}</strong></li>
+        ))}
+      </ul>
+      {marking.feedback && marking.feedback.split(/\n\s*\n/).map((para, i) => (
+        <p key={i} style={{ margin: '.4rem 0' }}>{para}</p>
+      ))}
     </div>
   );
 }
@@ -106,7 +131,14 @@ export default function Writing() {
             </button>
           </div>
           {submitted && <p style={{ color: 'var(--green-ink)' }}>✅ Đã nộp bài. Chưa chấm AI — tính năng này sẽ có sau.</p>}
-          {(submitted || subs.some(s => s.taskId === task.id)) && <ModelAnswer task={task} />}
+          {(() => {
+            const latest = subs.find(s => s.taskId === task.id);
+            if (!submitted && !latest) return null;
+            return (<>
+              {latest?.marking && <MarkingView marking={latest.marking} />}
+              <ModelAnswer task={task} marking={latest?.marking} />
+            </>);
+          })()}
         </div>
       )}
 
@@ -120,9 +152,10 @@ export default function Writing() {
               {s.createdAt ? ` · ${new Date(s.createdAt).toLocaleDateString('vi-VN')}` : ''}
               {s.isBaseline ? ' · Bài mẫu chẩn đoán' : ''}
             </p>
-            <p className="muted" style={{ margin: '.1rem 0' }}>Chưa chấm AI — tính năng này sẽ có sau.</p>
+            {!s.marking && <p className="muted" style={{ margin: '.1rem 0' }}>Chưa có điểm chấm — gửi bài cho mình chấm, điểm và bài mẫu sẽ hiện ngay tại đây.</p>}
             <details><summary>Xem bài viết</summary><p style={{ whiteSpace: 'pre-wrap' }}>{s.content}</p></details>
-            {(() => { const t = tasks.find(x => x.id === s.taskId); return t ? <ModelAnswer task={t} /> : null; })()}
+            {s.marking && <MarkingView marking={s.marking} />}
+            {(() => { const t = tasks.find(x => x.id === s.taskId); return t ? <ModelAnswer task={t} marking={s.marking} /> : null; })()}
           </div>
         ))}
       </div>
