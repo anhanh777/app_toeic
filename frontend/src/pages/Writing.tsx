@@ -137,7 +137,7 @@ export default function Writing() {
               // Chua nop: bai mau van xem duoc nhung phai bam mo, tranh lo de.
               return task.modelAnswer ? (
                 <details style={{ marginTop: '.8rem' }}>
-                  <summary>Xem bài mẫu để đối chiếu (nên viết xong rồi hãy mở)</summary>
+                  <summary className="btn secondary" style={{ cursor: 'pointer', display: 'inline-block' }}>📝 Xem bài mẫu để đối chiếu</summary>
                   <ModelAnswer task={task} />
                 </details>
               ) : null;
