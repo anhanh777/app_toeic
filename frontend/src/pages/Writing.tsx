@@ -71,6 +71,11 @@ export default function Writing() {
   useEffect(() => {
     api.writingTasks().then(setTasks).catch(setError);
     loadSubs();
+    // Quay lai tab thi tai lai bai nop: diem cham vua gan xong hien ngay,
+    // khong phai tai lai ca trang.
+    const onFocus = () => loadSubs();
+    window.addEventListener('focus', onFocus);
+    return () => window.removeEventListener('focus', onFocus);
   }, []);
 
   const pick = (t: WritingTask) => {
