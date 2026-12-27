@@ -3530,7 +3530,12 @@ function seedIeltsWritingTasks() {
   );
   let inserted = 0;
   for (const t of list) {
-    if (db.getWritingTask(t.id)) continue;
+    if (db.getWritingTask(t.id)) {
+      // De da co: van cap nhat bai mau tu file data (them/sua bai mau
+      // khong can xoa DB live).
+      if (t.modelAnswer) db.updateWritingTaskModel(t.id, t.modelAnswer, t.modelNotes || null);
+      continue;
+    }
     try {
       db.insertWritingTask(t);
       inserted += 1;

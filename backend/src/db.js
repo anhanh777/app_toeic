@@ -308,7 +308,9 @@ CREATE TABLE IF NOT EXISTS writing_tasks (
   topic TEXT,
   prompt TEXT,
   chart_data TEXT,
-  is_sample INTEGER DEFAULT 1
+  is_sample INTEGER DEFAULT 1,
+  model_answer TEXT,
+  model_notes TEXT
 );
 CREATE TABLE IF NOT EXISTS writing_submissions (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -439,6 +441,9 @@ function initDb() {
   ensureColumn('user_words', 'wrong_count', 'INTEGER DEFAULT 0');
   ensureColumn('user_words', 'last_review_correct', 'INTEGER');
   ensureColumn('user_words', 'last_exposure_at', 'TEXT');
+  // Bai mau Writing de doi chieu sau khi nop (them sau — DB cu chua co).
+  ensureColumn('writing_tasks', 'model_answer', 'TEXT');
+  ensureColumn('writing_tasks', 'model_notes', 'TEXT');
   db.exec('CREATE INDEX IF NOT EXISTS idx_user_words_due ON user_words(user_id, review_due)');
   db.exec('CREATE INDEX IF NOT EXISTS idx_questions_testset_part ON questions(test_set_id, part)');
 }
@@ -2784,6 +2789,8 @@ function mapWritingTask(row) {
     prompt: row.prompt,
     chartData,
     isSample: row.is_sample === 1,
+    modelAnswer: row.model_answer || null,
+    modelNotes: (() => { try { return row.model_notes ? JSON.parse(row.model_notes) : null; } catch (_) { return null; } })(),
   };
 }
 
@@ -2796,14 +2803,24 @@ function getWritingTask(id) {
   return mapWritingTask(row);
 }
 
-function insertWritingTask({ id, taskType, promptType, topic, prompt, chartData, isSample }) {
+function insertWritingTask({ id, taskType, promptType, topic, prompt, chartData, isSample, modelAnswer, modelNotes }) {
   db.prepare(
-    'INSERT INTO writing_tasks (id, task_type, prompt_type, topic, prompt, chart_data, is_sample) VALUES (?, ?, ?, ?, ?, ?, ?)'
+    'INSERT INTO writing_tasks (id, task_type, prompt_type, topic, prompt, chart_data, is_sample, model_answer, model_notes) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)'
   ).run(
     id, taskType, promptType || null, topic || null, prompt,
     chartData ? JSON.stringify(chartData) : null,
-    isSample === undefined ? 1 : (isSample ? 1 : 0)
+    isSample === undefined ? 1 : (isSample ? 1 : 0),
+    modelAnswer || null,
+    modelNotes ? JSON.stringify(modelNotes) : null
   );
+  return getWritingTask(id);
+}
+
+/* Cap nhat bai mau cho de Writing da co san (seed chay lai moi lan khoi
+   dong: de cu trong DB live van nhan duoc bai mau moi them vao file data). */
+function updateWritingTaskModel(id, modelAnswer, modelNotes) {
+  db.prepare('UPDATE writing_tasks SET model_answer = ?, model_notes = ? WHERE id = ?')
+    .run(modelAnswer || null, modelNotes ? JSON.stringify(modelNotes) : null, id);
   return getWritingTask(id);
 }
 
@@ -3483,6 +3500,7 @@ module.exports = {
   listWritingTasks,
   getWritingTask,
   insertWritingTask,
+  updateWritingTaskModel,
   createWritingSubmission,
   listWritingSubmissions,
   listSpeakingPrompts,

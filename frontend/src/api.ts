@@ -204,6 +204,8 @@ export interface WritingTask {
   // {categories, series} (WT-1 va cac de Task 1 co chart) — Writing.tsx
   // hien ca 2 dang.
   chartData?: string[][] | { categories: string[]; series: { values: (string | number)[]; year?: number; label?: string }[] } | null; minutes: number; isSample?: boolean;
+  // Bai mau + diem doi chieu (chi hien sau khi nop bai, tranh lo de truoc).
+  modelAnswer?: string | null; modelNotes?: string[] | null;
 }
 export interface WritingSubmission {
   id: number; taskId: string; content: string; wordCount?: number;
