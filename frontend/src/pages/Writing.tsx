@@ -133,7 +133,15 @@ export default function Writing() {
           {submitted && <p style={{ color: 'var(--green-ink)' }}>✅ Đã nộp bài. Chưa chấm AI — tính năng này sẽ có sau.</p>}
           {(() => {
             const latest = subs.find(s => s.taskId === task.id);
-            if (!submitted && !latest) return null;
+            if (!submitted && !latest) {
+              // Chua nop: bai mau van xem duoc nhung phai bam mo, tranh lo de.
+              return task.modelAnswer ? (
+                <details style={{ marginTop: '.8rem' }}>
+                  <summary>Xem bài mẫu để đối chiếu (nên viết xong rồi hãy mở)</summary>
+                  <ModelAnswer task={task} />
+                </details>
+              ) : null;
+            }
             return (<>
               {latest?.marking && <MarkingView marking={latest.marking} />}
               <ModelAnswer task={task} marking={latest?.marking} />
