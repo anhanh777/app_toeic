@@ -266,6 +266,25 @@ export interface MediaConfig {
   cloudName: string; uploadPreset: string; configured: boolean;
 }
 
+// ---- Lịch ôn IELTS 6 tháng — contract backend/src/routes/ieltsSchedule.js ----
+// Lịch 258 buổi ở frontend/src/data/ieltsSchedule.ts; backend lưu tiến độ
+// tick từng buổi + tips/bộ đề user tự thêm (gắn buổi hoặc gắn thẻ).
+export interface IeltsScheduleProgress {
+  sessionId: string; done: boolean;
+  result: string; errorNote: string; note: string;
+  updatedAt?: string | null;
+}
+export interface IeltsScheduleResource {
+  id: number;
+  sessionId: string | null; tag: string | null;
+  title: string; url: string; note: string;
+  createdAt?: string | null;
+}
+export interface IeltsScheduleState {
+  progress: IeltsScheduleProgress[];
+  resources: IeltsScheduleResource[];
+}
+
 // ---- Nhan tin 1-1 (chat) — contract backend/src/routes/chat.js ----
 // GET /api/chat/users, /unread, /conversations, /:peerId, POST /messages, /:peerId/read.
 export interface ChatUser { id: number; name: string; avatarUrl?: string | null; }
@@ -515,6 +534,19 @@ export const api = {
   errorLogWeekly: () => req<WeeklyError[]>('/api/ielts/error-log/weekly'),
   monsters: () => req<Monster[]>('/api/ielts/monsters'),
   errorCodes: () => req<ErrorCode[]>('/api/ielts/error-codes'),
+
+  // ---- Lịch ôn IELTS 6 tháng (tick buổi + tips tự thêm) ----
+  ieltsScheduleState: () => req<IeltsScheduleState>('/api/ielts/schedule/state'),
+  saveIeltsScheduleProgress: (sessionId: string, body: Omit<IeltsScheduleProgress, 'sessionId' | 'updatedAt'>) =>
+    req<IeltsScheduleProgress>(`/api/ielts/schedule/progress/${encodeURIComponent(sessionId)}`, {
+      method: 'PUT', body: JSON.stringify(body),
+    }),
+  addIeltsScheduleResource: (body: { sessionId?: string; tag?: string; title: string; url?: string; note?: string }) =>
+    req<IeltsScheduleResource>('/api/ielts/schedule/resources', {
+      method: 'POST', body: JSON.stringify(body),
+    }),
+  deleteIeltsScheduleResource: (id: number) =>
+    req<{ ok: boolean }>(`/api/ielts/schedule/resources/${id}`, { method: 'DELETE' }),
 
   // ---- Nhan tin 1-1 (chat) ----
   chatUsers: async () => (await req<{ users: ChatUser[] }>('/api/chat/users')).users,

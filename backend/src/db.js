@@ -363,6 +363,27 @@ CREATE TABLE IF NOT EXISTS messages (
   created_at TEXT NOT NULL,
   read_at TEXT
 );
+CREATE TABLE IF NOT EXISTS ielts_schedule_progress (
+  user_id INTEGER NOT NULL REFERENCES users(id),
+  session_id TEXT NOT NULL,
+  done INTEGER DEFAULT 0,
+  result TEXT,
+  error_note TEXT,
+  note TEXT,
+  updated_at TEXT,
+  PRIMARY KEY (user_id, session_id)
+);
+CREATE TABLE IF NOT EXISTS ielts_schedule_resources (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id INTEGER NOT NULL REFERENCES users(id),
+  session_id TEXT,
+  tag TEXT,
+  title TEXT NOT NULL,
+  url TEXT,
+  note TEXT,
+  created_at TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_ielts_sched_res_user ON ielts_schedule_resources(user_id, id);
 CREATE INDEX IF NOT EXISTS idx_messages_pair ON messages(sender_id, recipient_id, id);
 CREATE INDEX IF NOT EXISTS idx_messages_recipient_read ON messages(recipient_id, read_at, id);
 CREATE INDEX IF NOT EXISTS idx_error_log_user_due ON error_log(user_id, review_due, resolved);
@@ -3053,6 +3074,75 @@ function setMenuIcon(key, value) {
   ).run(key, JSON.stringify(value), nowIso());
 }
 
+/* ---------- ielts_schedule (lich on IELTS 6 thang) ---------- */
+
+/** Tien do tick tung buoi hoc cua 1 user: [{session_id, done, result,
+ *  error_note, note, updated_at}]. Lich 258 buoi nam o frontend
+ *  (data/ieltsSchedule.ts, id s001..s258) — backend chi luu trang thai. */
+function listIeltsScheduleProgress(userId) {
+  return db
+    .prepare(
+      'SELECT session_id, done, result, error_note, note, updated_at FROM ielts_schedule_progress WHERE user_id = ?'
+    )
+    .all(userId);
+}
+
+/** Upsert tien do 1 buoi (tick xong / ket qua / loi chinh / ghi chu). */
+function upsertIeltsScheduleProgress(userId, sessionId, fields) {
+  db.prepare(
+    `INSERT INTO ielts_schedule_progress (user_id, session_id, done, result, error_note, note, updated_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?)
+     ON CONFLICT(user_id, session_id) DO UPDATE SET
+       done = excluded.done, result = excluded.result,
+       error_note = excluded.error_note, note = excluded.note,
+       updated_at = excluded.updated_at`
+  ).run(
+    userId, sessionId, fields.done ? 1 : 0,
+    fields.result || null, fields.errorNote || null, fields.note || null,
+    nowIso()
+  );
+  return db
+    .prepare(
+      'SELECT session_id, done, result, error_note, note, updated_at FROM ielts_schedule_progress WHERE user_id = ? AND session_id = ?'
+    )
+    .get(userId, sessionId);
+}
+
+/** Tips/bo de user tu them: gan vao 1 buoi (session_id) HOAC gan the
+ *  (tag: ma dang bai / ky nang / giai doan / 'general') de hien o moi
+ *  buoi khop the. Moi nhat truoc. */
+function listIeltsScheduleResources(userId) {
+  return db
+    .prepare(
+      'SELECT id, session_id, tag, title, url, note, created_at FROM ielts_schedule_resources WHERE user_id = ? ORDER BY id DESC'
+    )
+    .all(userId);
+}
+
+function createIeltsScheduleResource(userId, fields) {
+  const info = db
+    .prepare(
+      'INSERT INTO ielts_schedule_resources (user_id, session_id, tag, title, url, note, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)'
+    )
+    .run(
+      userId, fields.sessionId || null, fields.tag || null,
+      fields.title, fields.url || null, fields.note || null, nowIso()
+    );
+  return db
+    .prepare(
+      'SELECT id, session_id, tag, title, url, note, created_at FROM ielts_schedule_resources WHERE id = ?'
+    )
+    .get(Number(info.lastInsertRowid));
+}
+
+/** Xoa 1 tip cua chinh user; tra so dong da xoa (0 = khong phai cua user). */
+function deleteIeltsScheduleResource(userId, id) {
+  const info = db
+    .prepare('DELETE FROM ielts_schedule_resources WHERE id = ? AND user_id = ?')
+    .run(id, userId);
+  return Number(info.changes);
+}
+
 /* ---------------- backup / restore (du lieu nguoi dung) ----------------
  * Render free tier xoa file .db moi lan redeploy / ngu day: de thi thi seed
  * lai duoc tu git, nhung du lieu nguoi dung thi mat. Giai phap: backup dinh
@@ -3088,6 +3178,8 @@ const USER_DATA_TABLES = [
   'brand_settings',
   'menu_icons',
   'messages',
+  'ielts_schedule_progress',
+  'ielts_schedule_resources',
 ];
 
 /** Cac bang co cot id AUTOINCREMENT — sau restore phai sua lai
@@ -3105,6 +3197,7 @@ const AUTOINCREMENT_TABLES = [
   'writing_submissions',
   'speaking_recordings',
   'messages',
+  'ielts_schedule_resources',
 ];
 
 /** Cot bat buoc phai co trong moi dong khi khoi phuc (validate truoc khi
@@ -3131,6 +3224,8 @@ const USER_DATA_REQUIRED_COLUMNS = {
   brand_settings: ['key', 'value'],
   menu_icons: ['key', 'value'],
   messages: ['id', 'sender_id', 'recipient_id', 'body'],
+  ielts_schedule_progress: ['user_id', 'session_id'],
+  ielts_schedule_resources: ['id', 'user_id', 'title'],
 };
 
 /** Doc toan bo du lieu nguoi dung: { ten_bang: [row, ...] } (row dang tho,
@@ -3410,6 +3505,12 @@ module.exports = {
   getMenuIcon,
   getAllMenuIcons,
   setMenuIcon,
+  // ielts_schedule (lich on IELTS 6 thang: tick buoi + tips tu them)
+  listIeltsScheduleProgress,
+  upsertIeltsScheduleProgress,
+  listIeltsScheduleResources,
+  createIeltsScheduleResource,
+  deleteIeltsScheduleResource,
   // backup / restore (du lieu nguoi dung)
   USER_DATA_TABLES,
   getUserDataBackup,

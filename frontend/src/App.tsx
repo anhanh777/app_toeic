@@ -14,6 +14,7 @@ import Diagnostic from './pages/Diagnostic';
 import ErrorLog from './pages/ErrorLog';
 import Writing from './pages/Writing';
 import Speaking from './pages/Speaking';
+import IeltsSchedule from './pages/IeltsSchedule';
 import Practice from './pages/Practice';
 import PracticePartSets from './pages/PracticePartSets';
 import PracticeSession from './pages/PracticeSession';
@@ -172,6 +173,7 @@ const NAV_ITEMS: NavItem[] = [
   { path: '/ielts/errors', label: 'Sổ lỗi', icon: '🐉', ieltsOnly: true, menuKey: 'errors' },
   { path: '/ielts/writing', label: 'Viết', icon: '✍️', ieltsOnly: true, menuKey: 'writing' },
   { path: '/ielts/speaking', label: 'Nói', icon: '🎤', ieltsOnly: true, menuKey: 'speaking' },
+  { path: '/ielts/schedule', label: 'Lịch ôn 6 tháng', icon: '🗓️', ieltsOnly: true },
   { path: '/vocabulary', label: 'Từ vựng', icon: '📖', menuKey: 'vocabulary' },
   { path: '/tips', label: 'Bí kíp', icon: '📕' },
   { path: '/chat', label: 'Tin nhắn', icon: '💬' },
@@ -402,6 +404,7 @@ function Layout() {
             <Route path="/ielts/errors" element={<RequireAuth><ErrorLog /></RequireAuth>} />
             <Route path="/ielts/writing" element={<RequireAuth><Writing /></RequireAuth>} />
             <Route path="/ielts/speaking" element={<RequireAuth><Speaking /></RequireAuth>} />
+            <Route path="/ielts/schedule" element={<RequireAuth><IeltsSchedule /></RequireAuth>} />
             <Route path="/practice" element={<RequireAuth><Practice /></RequireAuth>} />
             <Route path="/practice/part/:part" element={<RequireAuth><PracticePartSets /></RequireAuth>} />
             <Route path="/practice/test-set/:id" element={<RequireAuth><TestSetDetail /></RequireAuth>} />
