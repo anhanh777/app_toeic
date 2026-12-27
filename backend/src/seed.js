@@ -548,6 +548,15 @@ function seedQuestions() {
     });
     console.log('[seed] da tao ETS 2021 Test 02 TS-137.');
   }
+  if (!db.getTestSet('TS-138')) {
+    db.createTestSet({
+      id: 'TS-138',
+      title: 'ETS 2021 - Test 03',
+      description: 'ETS 2021 (YBM TOEIC) Test 3 - LC + RC (200 cau, chua co audio nghe that)',
+      isPublished: 1,
+    });
+    console.log('[seed] da tao ETS 2021 Test 03 TS-138.');
+  }
   let inserted = 0;
   let skipped = 0;
   for (const q of list) {
@@ -3834,6 +3843,7 @@ function seedAll() {
   if (db.getTestSet('TS-135')) db.refreshTestSetTotal('TS-135');
   if (db.getTestSet('TS-136')) db.refreshTestSetTotal('TS-136');
   if (db.getTestSet('TS-137')) db.refreshTestSetTotal('TS-137');
+  if (db.getTestSet('TS-138')) db.refreshTestSetTotal('TS-138');
   if (db.getTestSet('TS-077')) db.refreshTestSetTotal('TS-077');
   if (db.getTestSet('TS-078')) db.refreshTestSetTotal('TS-078');
   if (db.getTestSet('TS-079')) db.refreshTestSetTotal('TS-079');
