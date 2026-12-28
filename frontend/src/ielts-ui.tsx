@@ -4,7 +4,7 @@
 // (select), điền từ (ô nhập text + đếm từ).
 import { useState } from 'react';
 import type { Question } from './api';
-import { isFillIn, isMatching, isMultiAnswer, parseSelectedLabels, stripLeadingNumber, toggleSelectedLabel, wordCount, fillInWordCount } from './exam';
+import { isFillIn, isMatching, isMultiAnswer, parseSelectedLabels, stripLeadingNumber, toggleSelectedLabel, fillInWordCount } from './exam';
 import { useMenuIcons } from './menuIcons';
 
 export interface AnswerResultLike {

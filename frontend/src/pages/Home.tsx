@@ -12,7 +12,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api, targetScoreOf, type BadDayTask, type ErrorLogEntry, type Question, type StatsOverview, type TodayData, type WeeklyError } from '../api';
 import { useAuth } from '../auth';
-import { bandLevel, isFillIn, isMultiAnswer, partNameFor, questionTypeName, useExam, wordCount, fillInWordCount } from '../exam';
+import { bandLevel, isFillIn, isMultiAnswer, partNameFor, questionTypeName, useExam, fillInWordCount } from '../exam';
 import { ErrorBox, LivelyDailyStrip, TierBadge, XpBar, type DailyTaskItem } from '../components';
 import { useMenuIcons } from '../menuIcons';
 import { LoadingLine, useUiSettings } from '../uiSettings';
