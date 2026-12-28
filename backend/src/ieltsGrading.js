@@ -129,6 +129,19 @@ function countWords(text) {
 }
 
 /**
+ * Dem tu cho gioi han dien tu theo dung huong dan thi that
+ * "NO MORE THAN X WORDS AND/OR A NUMBER": 1 con so (205, £15, 15%, 2.30)
+ * duoc phep them ngoai so tu, khong tinh vao gioi han.
+ */
+function countWordsForLimit(text) {
+  const s = String(text || '').trim();
+  if (!s) return 0;
+  const tokens = s.split(/\s+/);
+  const hasNumber = tokens.some((t) => /^[£$€]?\d[\d.,:/%-]*$/.test(t));
+  return tokens.length - (hasNumber ? 1 : 0);
+}
+
+/**
  * Cham 1 cau dien tu.
  * @param {string} userText - dap an nguoi dung go
  * @param {string} correctText - dap an dung (questions.correct_text)
@@ -138,7 +151,7 @@ function countWords(text) {
  *   Qua gioi han tu -> correct=false, overLimit=true (chua cham).
  */
 function gradeTypedAnswer(userText, correctText, acceptedAnswers, wordLimit) {
-  const wordCount = countWords(userText);
+  const wordCount = countWordsForLimit(userText);
   const overLimit =
     Number.isInteger(wordLimit) && wordLimit > 0 ? wordCount > wordLimit : false;
   if (overLimit) return { correct: false, overLimit: true, wordCount };
@@ -182,6 +195,7 @@ module.exports = {
   gradeListSelection,
   normalizeTypedAnswer,
   countWords,
+  countWordsForLimit,
   gradeTypedAnswer,
   parseAcceptedAnswers,
 };

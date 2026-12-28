@@ -213,6 +213,17 @@ export function wordCount(text: string): number {
   return t ? t.split(/\s+/).length : 0;
 }
 
+/** Đếm từ cho giới hạn điền từ đúng hướng dẫn thi thật
+ * "NO MORE THAN X WORDS AND/OR A NUMBER": 1 con số (205, £15, 15%, 2.30)
+ * được phép thêm ngoài số từ, không tính vào giới hạn. */
+export function fillInWordCount(text: string): number {
+  const t = text.trim();
+  if (!t) return 0;
+  const tokens = t.split(/\s+/);
+  const hasNumber = tokens.some((x) => /^[£$€]?\d[\d.,:/%-]*$/.test(x));
+  return tokens.length - (hasNumber ? 1 : 0);
+}
+
 /** Nhãn mức cho band IELTS (chỉ để tham khảo). */
 export function bandLevel(band?: number | null): string {
   if (band == null) return '—';

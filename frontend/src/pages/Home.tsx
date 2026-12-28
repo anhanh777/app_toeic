@@ -12,7 +12,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api, targetScoreOf, type BadDayTask, type ErrorLogEntry, type Question, type StatsOverview, type TodayData, type WeeklyError } from '../api';
 import { useAuth } from '../auth';
-import { bandLevel, isFillIn, isMultiAnswer, partNameFor, questionTypeName, useExam, wordCount } from '../exam';
+import { bandLevel, isFillIn, isMultiAnswer, partNameFor, questionTypeName, useExam, wordCount, fillInWordCount } from '../exam';
 import { ErrorBox, LivelyDailyStrip, TierBadge, XpBar, type DailyTaskItem } from '../components';
 import { useMenuIcons } from '../menuIcons';
 import { LoadingLine, useUiSettings } from '../uiSettings';
@@ -401,7 +401,7 @@ function IeltsDrillBlock({ diagnosticDone, weakestType, questionCount, onDone }:
         // học cần gõ xong hoặc tick đủ 2–3 đáp án) — nộp bằng nút Kiểm tra.
         // TFNG/matching: 1 lựa chọn là xong nên nộp ngay khi chọn.
         const needsSubmit = isFillIn(qType) || isMultiAnswer(qType);
-        const overLimit = isFillIn(qType) && q.wordLimit != null && wordCount(selected[q.id] ?? '') > q.wordLimit;
+        const overLimit = isFillIn(qType) && q.wordLimit != null && fillInWordCount(selected[q.id] ?? '') > q.wordLimit;
         return (
           <div key={q.id} className="panel" style={{ marginBottom: '.5rem' }}>
             <p style={{ margin: '.1rem 0' }}><strong>{i + 1}. {q.content}</strong></p>

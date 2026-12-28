@@ -19,7 +19,7 @@ import { LoadingLine } from '../uiSettings';
 import { api, type DictionaryEntry, type Question } from '../api';
 import { ErrorBox, ListeningAudio, PassageWithBlanks, QuestionPalette, QuestionText, confirmDialog, partName, type BlankState, type PaletteItemState } from '../components';
 import { WordText, saveWordFromLookup, useSavedWords } from '../wordLookup';
-import { isFillIn, isMultiAnswer, paperNumbersFor, parseSelectedLabels, partLabel, questionTypeName, realQuestionNumber, stripLeadingNumber, useExam, useTextSize, wordCount } from '../exam';
+import { isFillIn, isMultiAnswer, paperNumbersFor, parseSelectedLabels, partLabel, questionTypeName, realQuestionNumber, stripLeadingNumber, useExam, useTextSize, wordCount, fillInWordCount } from '../exam';
 import { IeltsAnswerControl, IeltsMatchingBoard, IeltsNotesBlock, FlagButton, splitGroupSegments } from '../ielts-ui';
 import { clearHighlights, getHighlightCount, highlightSelection, highlightSupported, IeltsNotePanel, IeltsToolsBar, useIeltsNotes } from '../ielts-tools';
 import { RootCausePicker, fmtClock, skillOfPart } from '../ielts-phase1';
@@ -407,7 +407,7 @@ export default function PracticeSession() {
     if (!selected || resultById[q.id]) return;
     // Câu điền từ: chặn ngay ở client khi vượt giới hạn số từ (backend
     // cũng trả 400 vuot_gioi_han_tu nếu lọt qua).
-    if (isFillIn(q.questionType) && q.wordLimit != null && wordCount(selected) > q.wordLimit) {
+    if (isFillIn(q.questionType) && q.wordLimit != null && fillInWordCount(selected) > q.wordLimit) {
       setError(new Error(`Quá giới hạn số từ cho câu này (tối đa ${q.wordLimit} từ). Hãy rút gọn đáp án rồi nộp lại.`));
       return;
     }
@@ -437,7 +437,7 @@ export default function PracticeSession() {
     // (a) Kiểm tra giới hạn số từ cho TẤT CẢ câu điền từ đã làm TRƯỚC
     // khi nộp câu nào — vượt thì báo lỗi (ghi rõ số câu) và dừng hẳn.
     for (const q of answered) {
-      if (isFillIn(q.questionType) && q.wordLimit != null && wordCount(selectedById[q.id]) > q.wordLimit) {
+      if (isFillIn(q.questionType) && q.wordLimit != null && fillInWordCount(selectedById[q.id]) > q.wordLimit) {
         setError(new Error(`Câu ${questionLabel(q)} quá giới hạn số từ (tối đa ${q.wordLimit} từ). Hãy rút gọn đáp án rồi nộp lại.`));
         return;
       }
@@ -559,7 +559,7 @@ export default function PracticeSession() {
     const result = resultById[q.id];
     const selected = selectedById[q.id] ?? '';
     const qType = q.questionType || 'multiple_choice';
-    const overLimit = isFillIn(qType) && q.wordLimit != null && wordCount(selected) > q.wordLimit;
+    const overLimit = isFillIn(qType) && q.wordLimit != null && fillInWordCount(selected) > q.wordLimit;
     return (
       <>
         {/* Chế độ instant: nút "Nộp đáp án" từng câu như trước. Chế độ

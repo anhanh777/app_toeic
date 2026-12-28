@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { api, type Question } from '../api';
 import { ErrorBox, partName } from '../components';
-import { QUESTION_TYPE_NAMES, isFillIn, isMultiAnswer, parseSelectedLabels, partNameFor, questionTypeName, useExam, useTextSize, wordCount } from '../exam';
+import { QUESTION_TYPE_NAMES, isFillIn, isMultiAnswer, parseSelectedLabels, partNameFor, questionTypeName, useExam, useTextSize, wordCount, fillInWordCount } from '../exam';
 import { IeltsAnswerControl } from '../ielts-ui';
 
 type Item = Question & { wrongCount?: number };
@@ -93,7 +93,7 @@ export default function WrongQuestions() {
       {items.map(q => {
         const fillIn = isFillIn(q.questionType);
         const sel = selected[q.id] ?? '';
-        const overLimit = fillIn && q.wordLimit != null && wordCount(sel) > q.wordLimit;
+        const overLimit = fillIn && q.wordLimit != null && fillInWordCount(sel) > q.wordLimit;
         return (
           <div key={q.id} className="card">
             <p className="tag">{isIelts ? partNameFor(q.part, ex) : partName(q.part)} • Sai {q.wrongCount ?? 1} lần</p>

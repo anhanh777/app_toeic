@@ -4,7 +4,7 @@
 // (select), điền từ (ô nhập text + đếm từ).
 import { useState } from 'react';
 import type { Question } from './api';
-import { isFillIn, isMatching, isMultiAnswer, parseSelectedLabels, stripLeadingNumber, toggleSelectedLabel, wordCount } from './exam';
+import { isFillIn, isMatching, isMultiAnswer, parseSelectedLabels, stripLeadingNumber, toggleSelectedLabel, wordCount, fillInWordCount } from './exam';
 import { useMenuIcons } from './menuIcons';
 
 export interface AnswerResultLike {
@@ -161,7 +161,7 @@ export function IeltsAnswerControl({ q, value, onChange, onCommit, disabled, gra
 
   // --- Điền từ: ô nhập text + đếm số từ trực tiếp ---
   if (isFillIn(type)) {
-    const n = wordCount(value);
+    const n = fillInWordCount(value);
     const over = q.wordLimit != null && n > q.wordLimit;
     // Gợi ý theo ngữ cảnh của dạng điền (bảng / sơ đồ / ghi chú…).
     const base = FILL_IN_PLACEHOLDERS[type] ?? 'Nhập đáp án';
@@ -330,7 +330,7 @@ export function IeltsNotesBlock({ items, valueOf, onChange, onCommit, disabled, 
         {items.map(({ q, n }) => {
           const value = valueOf(q);
           const graded = gradedById?.[q.id];
-          const over = q.wordLimit != null && wordCount(value) > q.wordLimit;
+          const over = q.wordLimit != null && fillInWordCount(value) > q.wordLimit;
           const content = stripLeadingNumber(q.content || '', n);
           // Tách dòng chữ tại chỗ trống (2+ gạch dưới); không có chỗ trống
           // thì ô nhập nằm cuối dòng.
