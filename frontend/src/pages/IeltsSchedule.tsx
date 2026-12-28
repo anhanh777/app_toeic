@@ -65,9 +65,9 @@ function cambridgeBook(title: string): number | null {
  * - buổi theo dạng bài: mọi section có chứa dạng đó;
  * - buổi section/passage: section đó ở nhiều đề;
  * - buổi thi thử/trọn đề: đề trọn vẹn.
- * Giai đoạn 1–2 ưu tiên sách Cambridge cũ trước (để dành sách mới),
- * giai đoạn 3 trở đi ưu tiên sách mới; xoay vòng theo thứ tự buổi để
- * các buổi khác nhau gợi ý đề khác nhau.
+ * Ưu tiên bộ đề MỚI NHẤT trước (Cambridge cuốn cao nhất trước) ở mọi
+ * giai đoạn: nửa đầu danh sách luôn là đề mới nhất, nửa sau xoay vòng
+ * theo thứ tự buổi để các buổi khác nhau có thêm đề khác nhau.
  */
 interface Recommendation {
   set: TestSet;
@@ -78,23 +78,28 @@ interface Recommendation {
 
 function recommendSets(session: ScheduleSession, sets: TestSet[]): Recommendation[] {
   if (!sets.length) return [];
-  const newerFirst = session.phaseId === 'phase3' || session.phaseId === 'phase4' || session.phaseId === 'reserve';
   const sortRecs = (list: Recommendation[]) =>
     list.sort((a, b) => {
       const ba = cambridgeBook(a.set.title);
       const bb = cambridgeBook(b.set.title);
-      if (ba != null && bb != null && ba !== bb) return newerFirst ? bb - ba : ba - bb;
+      // Đề mới nhất trước: cuốn Cambridge cao nhất lên đầu.
+      if (ba != null && bb != null && ba !== bb) return bb - ba;
       if (ba != null && bb == null) return -1;
       if (ba == null && bb != null) return 1;
       const byTitle = a.set.title.localeCompare(b.set.title, 'vi', { numeric: true });
       if (byTitle !== 0) return byTitle;
       return (a.part ?? 0) - (b.part ?? 0);
     });
+  // Nửa đầu: đề mới nhất (luôn hiện). Nửa sau: xoay vòng phần còn lại
+  // theo thứ tự buổi để buổi sau có thêm đề khác, không trùng mãi 1 list.
   const rotate = (list: Recommendation[], take: number): Recommendation[] => {
-    if (!list.length) return list;
-    const start = session.index % list.length;
-    const rotated = [...list.slice(start), ...list.slice(0, start)];
-    return rotated.slice(0, take);
+    if (list.length <= take) return list;
+    const headCount = Math.ceil(take / 2);
+    const head = list.slice(0, headCount);
+    const rest = list.slice(headCount);
+    const start = session.index % rest.length;
+    const rotated = [...rest.slice(start), ...rest.slice(0, start)];
+    return [...head, ...rotated.slice(0, take - headCount)];
   };
   const partTotalOf = (set: TestSet, part: number) =>
     set.parts.find((x) => x.part === part)?.count;
@@ -128,7 +133,7 @@ function recommendSets(session: ScheduleSession, sets: TestSet[]): Recommendatio
         }
       }
     }
-    return rotate(sortRecs([...byKey.values()]), 8);
+    return rotate(sortRecs([...byKey.values()]), 12);
   }
   if (session.part != null) {
     const matched = sortRecs(
@@ -136,13 +141,13 @@ function recommendSets(session: ScheduleSession, sets: TestSet[]): Recommendatio
         .filter((set) => set.parts.some((x) => x.part === session.part && x.count > 0))
         .map((set) => ({ set, part: session.part as number, partTotal: partTotalOf(set, session.part as number) })),
     );
-    return rotate(matched, 8);
+    return rotate(matched, 12);
   }
   if (session.kind === 'mock' || session.skills.includes('listening') || session.skills.includes('reading')) {
     const matched = sortRecs(
       sets.filter((set) => set.totalQuestions >= 40).map((set) => ({ set })),
     );
-    return rotate(matched, 6);
+    return rotate(matched, 8);
   }
   return [];
 }
