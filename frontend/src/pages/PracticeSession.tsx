@@ -138,6 +138,10 @@ export default function PracticeSession() {
   // Luyện HẾT câu của Part (không giới hạn số lượng): lấy toàn bộ qua
   // phân trang. Tham số count cũ trên URL (nếu còn từ link cũ) được bỏ qua.
   const testSetId = params.get('testSetId') || undefined;
+  // Mở từ trang Lịch ôn IELTS (?scheduleSession=s001): làm xong tự lưu
+  // kết quả + tick buổi học đó, khỏi ghi tay lại.
+  const scheduleSessionParam = params.get('scheduleSession') || '';
+  const scheduleSessionId = /^s\d{3}$/.test(scheduleSessionParam) ? scheduleSessionParam : null;
   // Thoat / xong bai -> danh sach chon de cua Part dang luyen (khong quay
   // lai trang chi tiet de vua lam, tranh bam Part lai ra dung de cu).
   const exitTarget = isFullPractice ? '/practice' : `/practice/part/${part}?exam=${exam}`;
@@ -363,6 +367,40 @@ export default function PracticeSession() {
     }
   });
 
+  // Tự lưu kết quả vào buổi Lịch ôn khi làm xong section (bấm Xem kết quả
+  // hoặc nộp tất cả). Ghi nối thêm vào ô Kết quả của buổi, giữ nguyên lỗi
+  // chính/ghi chú đã ghi tay, và tick buổi là đã xong.
+  const [scheduleSaved, setScheduleSaved] = useState(false);
+  const scheduleSavedKeyRef = useRef<string>('');
+  useEffect(() => {
+    if (!scheduleSessionId || !isIelts || !doneCount) return;
+    if (!finished && !submittedAll) return;
+    const where = isFullPractice ? 'cả đề' : partLabel(part, exam);
+    const line = `${testSetTitle || 'Đề luyện'} — ${where}: ${correctCount}/${doneCount} câu đúng`;
+    const key = `${scheduleSessionId}|${line}`;
+    if (scheduleSavedKeyRef.current === key) return;
+    scheduleSavedKeyRef.current = key;
+    void (async () => {
+      try {
+        const state = await api.ieltsScheduleState();
+        const prev = state.progress.find((x) => x.sessionId === scheduleSessionId);
+        const prevResult = prev?.result?.trim() || '';
+        const result = prevResult.includes(line)
+          ? prevResult
+          : (prevResult ? `${prevResult}; ${line}` : line).slice(0, 200);
+        await api.saveIeltsScheduleProgress(scheduleSessionId, {
+          done: true,
+          result,
+          errorNote: prev?.errorNote || '',
+          note: prev?.note || '',
+        });
+        setScheduleSaved(true);
+      } catch {
+        scheduleSavedKeyRef.current = '';
+      }
+    })();
+  }, [scheduleSessionId, isIelts, finished, submittedAll, doneCount, correctCount, testSetTitle, isFullPractice, part, exam]);
+
   const submit = async (q: Question) => {
     const selected = selectedById[q.id];
     // Đã chấm rồi thì không chấm lại (nút cũng đã bị khóa, đây là chốt chặn).
@@ -470,8 +508,15 @@ export default function PracticeSession() {
         {testSetTitle && <p className="muted">{testSetTitle}{typeFilter ? ` · ${questionTypeName(typeFilter)}` : ''}</p>}
         <p className="big">{correctCount}/{doneCount} câu đúng</p>
         <p>{doneCount ? `Tỉ lệ đúng: ${Math.round((correctCount / doneCount) * 100)}%` : ''}</p>
+        {scheduleSessionId && isIelts && (
+          <p>{scheduleSaved
+            ? '✅ Đã tự lưu kết quả này và tick buổi học trong Lịch ôn 6 tháng.'
+            : 'Đang lưu kết quả vào buổi học trong Lịch ôn…'}</p>
+        )}
         <div className="btn-row">
-          <><Link className="btn" to={exitTarget}>Chọn đề khác</Link><Link className="btn secondary" to="/wrong">Ôn câu sai</Link></>
+          {scheduleSessionId && isIelts
+            ? <><Link className="btn" to="/ielts/schedule">Về Lịch ôn 6 tháng</Link><Link className="btn secondary" to="/wrong">Ôn câu sai</Link></>
+            : <><Link className="btn" to={exitTarget}>Chọn đề khác</Link><Link className="btn secondary" to="/wrong">Ôn câu sai</Link></>}
         </div>
       </div>
     );

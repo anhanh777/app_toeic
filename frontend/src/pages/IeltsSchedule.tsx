@@ -151,10 +151,11 @@ function partLabel(part: number): string {
   return part <= 4 ? `Listening Section ${part}` : `Reading Passage ${part - 4}`;
 }
 
-function practiceLink(rec: Recommendation): string {
+function practiceLink(session: ScheduleSession, rec: Recommendation): string {
   if (rec.part != null) {
-    // Làm cả section trọn vẹn, không lọc riêng dạng bài.
-    return `/practice/session?part=${rec.part}&testSetId=${rec.set.id}&exam=ielts`;
+    // Làm cả section trọn vẹn, không lọc riêng dạng bài. Kèm scheduleSession
+    // để phòng luyện tự lưu kết quả + tick buổi này khi làm xong.
+    return `/practice/session?part=${rec.part}&testSetId=${rec.set.id}&exam=ielts&scheduleSession=${session.id}`;
   }
   return `/practice/test-set/${rec.set.id}`;
 }
@@ -532,7 +533,7 @@ export default function IeltsSchedule() {
                             <Link
                               key={`${rec.set.id}:${rec.part ?? 'full'}`}
                               className="btn secondary btn-sm"
-                              to={practiceLink(rec)}
+                              to={practiceLink(session, rec)}
                             >
                               ▶ Nguồn: {rec.set.title}
                               {rec.part != null ? ` — ${partLabel(rec.part)}` : ' — cả đề'}
