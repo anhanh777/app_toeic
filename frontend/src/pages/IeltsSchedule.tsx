@@ -103,7 +103,12 @@ function recommendSets(session: ScheduleSession, sets: TestSet[]): Recommendatio
     const byKey = new Map<string, Recommendation>();
     for (const set of sets) {
       for (const type of session.questionTypes) {
-        const rows = set.byTypePart?.filter((x) => x.questionType === type && x.count > 0) ?? [];
+        // Chỉ lấy section thuộc kỹ năng của buổi (Listening 1-4, Reading 5-7).
+        const rows = set.byTypePart?.filter((x) =>
+          x.questionType === type && x.count > 0 &&
+          (session.skills.includes('listening') ? x.part <= 4
+            : session.skills.includes('reading') ? x.part >= 5
+            : true)) ?? [];
         if (rows.length) {
           for (const row of rows) {
             const key = `${set.id}:${row.part}`;
