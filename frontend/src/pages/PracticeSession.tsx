@@ -19,7 +19,7 @@ import { LoadingLine } from '../uiSettings';
 import { api, type DictionaryEntry, type Question } from '../api';
 import { ErrorBox, ListeningAudio, PassageWithBlanks, QuestionPalette, QuestionText, confirmDialog, partName, type BlankState, type PaletteItemState } from '../components';
 import { WordText, saveWordFromLookup, useSavedWords } from '../wordLookup';
-import { isFillIn, isMultiAnswer, paperNumbersFor, parseSelectedLabels, partLabel, questionTypeName, realQuestionNumber, stripLeadingNumber, useExam, useTextSize, wordCount, fillInWordCount } from '../exam';
+import { isFillIn, isMultiAnswer, paperNumbersFor, parseSelectedLabels, partLabel, questionTypeName, realQuestionNumber, stripLeadingNumber, useExam, useTextSize, fillInWordCount } from '../exam';
 import { IeltsAnswerControl, IeltsMatchingBoard, IeltsNotesBlock, FlagButton, splitGroupSegments } from '../ielts-ui';
 import { clearHighlights, getHighlightCount, highlightSelection, highlightSupported, IeltsNotePanel, IeltsToolsBar, useIeltsNotes } from '../ielts-tools';
 import { RootCausePicker, fmtClock, skillOfPart } from '../ielts-phase1';

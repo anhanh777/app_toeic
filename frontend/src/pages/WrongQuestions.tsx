@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { api, type Question } from '../api';
 import { ErrorBox, partName } from '../components';
-import { QUESTION_TYPE_NAMES, isFillIn, isMultiAnswer, parseSelectedLabels, partNameFor, questionTypeName, useExam, useTextSize, wordCount, fillInWordCount } from '../exam';
+import { QUESTION_TYPE_NAMES, isFillIn, isMultiAnswer, parseSelectedLabels, partNameFor, questionTypeName, useExam, useTextSize, fillInWordCount } from '../exam';
 import { IeltsAnswerControl } from '../ielts-ui';
 
 type Item = Question & { wrongCount?: number };
