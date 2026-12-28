@@ -94,7 +94,7 @@ function serializeTestSet(testSet, user) {
     progress,
     // IELTS-only: cac dang cau hoi co trong de (kem so cau) — dung cho the
     // de. De TOEIC khong co truong nay (response TOEIC giu nguyen nhu cu).
-    ...(isIelts ? { byType: typesWithCounts(testSet.id) } : {}),
+    ...(isIelts ? { byType: typesWithCounts(testSet.id), byTypePart: db.countByTypePartForTestSet(testSet.id) } : {}),
   };
 }
 

@@ -59,80 +59,99 @@ function cambridgeBook(title: string): number | null {
 }
 
 /**
- * Lọc đề gợi ý cho 1 buổi:
- * - buổi theo dạng bài: đề có chứa dạng đó (kèm số câu dạng đó trong đề);
- * - buổi section/passage: đề có part đó;
+ * Bài luyện gợi ý cho 1 buổi: luôn là CẢ SECTION/PASSAGE trọn vẹn (kể cả
+ * câu dạng khác trong section đó), ghi rõ nguồn đề + section + số câu
+ * dạng của buổi nằm trong section. Cho nhiều bài để luyện thoải mái.
+ * - buổi theo dạng bài: mọi section có chứa dạng đó;
+ * - buổi section/passage: section đó ở nhiều đề;
  * - buổi thi thử/trọn đề: đề trọn vẹn.
  * Giai đoạn 1–2 ưu tiên sách Cambridge cũ trước (để dành sách mới),
  * giai đoạn 3 trở đi ưu tiên sách mới; xoay vòng theo thứ tự buổi để
  * các buổi khác nhau gợi ý đề khác nhau.
  */
-function recommendSets(
-  session: ScheduleSession,
-  sets: TestSet[],
-): { set: TestSet; typeCount?: number }[] {
+interface Recommendation {
+  set: TestSet;
+  part?: number; // section/passage làm trọn vẹn; undefined = cả đề
+  typeCount?: number; // số câu dạng của buổi trong section này
+  partTotal?: number; // tổng số câu của section
+}
+
+function recommendSets(session: ScheduleSession, sets: TestSet[]): Recommendation[] {
   if (!sets.length) return [];
   const newerFirst = session.phaseId === 'phase3' || session.phaseId === 'phase4' || session.phaseId === 'reserve';
-  const sortSets = (list: { set: TestSet; typeCount?: number }[]) =>
+  const sortRecs = (list: Recommendation[]) =>
     list.sort((a, b) => {
       const ba = cambridgeBook(a.set.title);
       const bb = cambridgeBook(b.set.title);
       if (ba != null && bb != null && ba !== bb) return newerFirst ? bb - ba : ba - bb;
       if (ba != null && bb == null) return -1;
       if (ba == null && bb != null) return 1;
-      return a.set.title.localeCompare(b.set.title, 'vi', { numeric: true });
+      const byTitle = a.set.title.localeCompare(b.set.title, 'vi', { numeric: true });
+      if (byTitle !== 0) return byTitle;
+      return (a.part ?? 0) - (b.part ?? 0);
     });
-  const rotate = <T,>(list: T[], take: number): T[] => {
+  const rotate = (list: Recommendation[], take: number): Recommendation[] => {
     if (!list.length) return list;
     const start = session.index % list.length;
     const rotated = [...list.slice(start), ...list.slice(0, start)];
     return rotated.slice(0, take);
   };
+  const partTotalOf = (set: TestSet, part: number) =>
+    set.parts.find((x) => x.part === part)?.count;
 
   if (session.questionTypes.length) {
-    const out: { set: TestSet; typeCount?: number }[] = [];
-    for (const type of session.questionTypes.slice(0, 2)) {
-      const matched = sortSets(
-        sets
-          .map((set) => ({
-            set,
-            typeCount: set.byType?.find((t) => t.questionType === type)?.count,
-          }))
-          .filter((x) => (x.typeCount ?? 0) > 0),
-      );
-      out.push(...rotate(matched, session.questionTypes.length > 1 ? 1 : 2));
+    const byKey = new Map<string, Recommendation>();
+    for (const set of sets) {
+      for (const type of session.questionTypes) {
+        const rows = set.byTypePart?.filter((x) => x.questionType === type && x.count > 0) ?? [];
+        if (rows.length) {
+          for (const row of rows) {
+            const key = `${set.id}:${row.part}`;
+            const prev = byKey.get(key);
+            if (prev) prev.typeCount = (prev.typeCount ?? 0) + row.count;
+            else byKey.set(key, { set, part: row.part, typeCount: row.count, partTotal: partTotalOf(set, row.part) });
+          }
+        } else {
+          // Backend cũ chưa có byTypePart: lấy section của buổi (nếu biết).
+          const count = set.byType?.find((t) => t.questionType === type)?.count;
+          if (count && session.part != null) {
+            const key = `${set.id}:${session.part}`;
+            if (!byKey.has(key)) {
+              byKey.set(key, { set, part: session.part, typeCount: count, partTotal: partTotalOf(set, session.part) });
+            }
+          }
+        }
+      }
     }
-    return out;
+    return rotate(sortRecs([...byKey.values()]), 8);
   }
   if (session.part != null) {
-    const matched = sortSets(
+    const matched = sortRecs(
       sets
-        .filter((set) => set.parts.some((p) => p.part === session.part && p.count > 0))
-        .map((set) => ({ set })),
+        .filter((set) => set.parts.some((x) => x.part === session.part && x.count > 0))
+        .map((set) => ({ set, part: session.part as number, partTotal: partTotalOf(set, session.part as number) })),
     );
-    return rotate(matched, 2);
+    return rotate(matched, 8);
   }
   if (session.kind === 'mock' || session.skills.includes('listening') || session.skills.includes('reading')) {
-    const matched = sortSets(
+    const matched = sortRecs(
       sets.filter((set) => set.totalQuestions >= 40).map((set) => ({ set })),
     );
-    return rotate(matched, 2);
+    return rotate(matched, 6);
   }
   return [];
 }
 
-function practiceLink(session: ScheduleSession, set: TestSet): string {
-  if (session.questionTypes.length) {
-    // Lọc đúng dạng bài của buổi trong đề đó.
-    const type = session.questionTypes.find((t) =>
-      set.byType?.some((x) => x.questionType === t && x.count > 0),
-    ) || session.questionTypes[0];
-    return `/practice/session?part=all&testSetId=${set.id}&exam=ielts&questionType=${type}`;
+function partLabel(part: number): string {
+  return part <= 4 ? `Listening Section ${part}` : `Reading Passage ${part - 4}`;
+}
+
+function practiceLink(rec: Recommendation): string {
+  if (rec.part != null) {
+    // Làm cả section trọn vẹn, không lọc riêng dạng bài.
+    return `/practice/session?part=${rec.part}&testSetId=${rec.set.id}&exam=ielts`;
   }
-  if (session.part != null) {
-    return `/practice/session?part=${session.part}&testSetId=${set.id}&exam=ielts`;
-  }
-  return `/practice/test-set/${set.id}`;
+  return `/practice/test-set/${rec.set.id}`;
 }
 
 interface TipFormState {
@@ -499,20 +518,29 @@ export default function IeltsSchedule() {
                     <p style={{ margin: '.45rem 0' }}>{session.content}</p>
 
                     {recommended.length > 0 && (
-                      <div className="btn-row">
-                        {recommended.map(({ set, typeCount }) => (
-                          <Link
-                            key={set.id}
-                            className="btn secondary btn-sm"
-                            to={practiceLink(session, set)}
-                          >
-                            ▶ {set.title}
-                            {typeCount != null && session.questionTypes.length
-                              ? ` (${typeCount} câu dạng này)`
-                              : ''}
-                          </Link>
-                        ))}
-                      </div>
+                      <>
+                        <p style={{ margin: '.45rem 0 .3rem', fontSize: '.9em', opacity: 0.85 }}>
+                          Bài luyện cả section (nguồn đề ghi rõ từng bài, dính dạng khác vẫn làm trọn section):
+                        </p>
+                        <div className="btn-row">
+                          {recommended.map((rec) => (
+                            <Link
+                              key={`${rec.set.id}:${rec.part ?? 'full'}`}
+                              className="btn secondary btn-sm"
+                              to={practiceLink(rec)}
+                            >
+                              ▶ Nguồn: {rec.set.title}
+                              {rec.part != null ? ` — ${partLabel(rec.part)}` : ' — cả đề'}
+                              {rec.partTotal != null ? ` (đủ ${rec.partTotal} câu` : ''}
+                              {rec.typeCount != null && session.questionTypes.length
+                                ? `, ${rec.typeCount} câu dạng này)`
+                                : rec.partTotal != null
+                                  ? ')'
+                                  : ''}
+                            </Link>
+                          ))}
+                        </div>
+                      </>
                     )}
                     <div className="btn-row">
                       {session.skills.includes('writing') && (

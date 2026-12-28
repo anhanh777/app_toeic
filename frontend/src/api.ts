@@ -262,6 +262,8 @@ export interface TestSet {
   /** IELTS-only: cac dang cau hoi co trong de (kem so cau), sap xep theo
    * so cau giam dan — backend chi tra truong nay cho de IELTS. */
   byType?: { questionType: string; count: number }[];
+  /** IELTS-only: so cau theo dang + part — lich on goi y ca section chua dang. */
+  byTypePart?: { questionType: string; part: number; count: number }[];
 }
 export interface ImportQuestion {
   id?: string; part: number; content: string;

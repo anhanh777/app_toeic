@@ -1270,6 +1270,19 @@ function countByTypeForTestSet(testSetId) {
   return rows.map((r) => ({ questionType: r.question_type, count: r.c }));
 }
 
+/** So cau theo dang + part cua 1 bo de IELTS — de lich on goi y ca section
+ * chua dang bai cua buoi (lam tron section, ke ca cau dang khac). */
+function countByTypePartForTestSet(testSetId) {
+  const rows = db
+    .prepare(
+      `SELECT question_type, part, COUNT(*) AS c FROM questions
+       WHERE test_set_id = ? AND question_type IS NOT NULL AND question_type != ''
+       GROUP BY question_type, part ORDER BY part, c DESC, question_type`
+    )
+    .all(testSetId);
+  return rows.map((r) => ({ questionType: r.question_type, part: r.part, count: r.c }));
+}
+
 /**
  * Tien do cua user trong 1 de: dem tu answers JOIN attempts JOIN questions,
  * chi tinh cau co test_set_id = de do. answered = so cau distinct da tra loi
@@ -3423,6 +3436,7 @@ module.exports = {
   countByPartForTestSet,
   paperSpanCountsByTestSet,
   countByTypeForTestSet,
+  countByTypePartForTestSet,
   getUserProgressByTestSet,
   validateImportQuestion,
   importTestSetQuestions,
