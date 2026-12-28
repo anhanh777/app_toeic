@@ -167,6 +167,12 @@ export function IeltsAnswerControl({ q, value, onChange, onCommit, disabled, gra
     const base = FILL_IN_PLACEHOLDERS[type] ?? 'Nhập đáp án';
     return (
       <div>
+        {q.wordLimit != null && (
+          <p className="word-limit-line" style={{ margin: '0 0 .35rem', fontWeight: 600 }}>
+            ✍️ Giới hạn số từ: tối đa {q.wordLimit} từ
+            <span className="muted" style={{ fontWeight: 400 }}> — {wordLimitLineFor(q.wordLimit)}</span>
+          </p>
+        )}
         <input
           type="text"
           value={value}
@@ -314,7 +320,12 @@ export function IeltsNotesBlock({ items, valueOf, onChange, onCommit, disabled, 
     <div className="ielts-notes">
       <p className="ielts-notes-head"><strong>Questions {first.n}–{last.n}</strong></p>
       <p className="ielts-notes-inst">{notesInstructionFor(type)}</p>
-      {limitLine && <p className="ielts-notes-inst">{limitLine}</p>}
+      {limitLine && (
+        <p className="ielts-notes-inst" style={{ fontWeight: 600 }}>
+          ✍️ Giới hạn số từ: tối đa {wordLimit} từ
+          <span className="muted" style={{ fontWeight: 400 }}> — {limitLine}</span>
+        </p>
+      )}
       <div className="ielts-notes-body">
         {items.map(({ q, n }) => {
           const value = valueOf(q);
