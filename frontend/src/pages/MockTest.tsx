@@ -658,7 +658,7 @@ export default function MockTest() {
                 <span>Trộn câu từ tất cả các đề</span>
               </div>
               {[...testSets].sort((a, b) => a.title.localeCompare(b.title, undefined, { numeric: true })).map(s => {
-                const doneCount = attemptStatsFor(history, s.id).count;
+                const doneCount = s.progress?.mock?.completedRuns ?? attemptStatsFor(history, s.id).count;
                 return (
                   <button key={s.id} type="button" className="pick-box" onClick={() => nav(`/mock?testSetId=${s.id}&exam=${exam}`)}>
                     <b>{s.title}</b>

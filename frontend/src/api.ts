@@ -250,6 +250,13 @@ export interface PracticePartStats {
   bestPercent: number | null;
   inProgressAnswered: number;
 }
+export interface FullPracticeStats extends PracticePartStats { part: 0; total?: number; }
+export interface MockStats {
+  completedRuns: number;
+  latestScore: number | null; bestScore: number | null;
+  latestBand: number | null; bestBand: number | null;
+  latestCorrect: number | null; latestFinishedAt: string | null;
+}
 export interface PracticeSessionRecord {
   id: number; exam: string; testSetId: string; part: number;
   totalQuestions: number; correctQuestions: number; wrongQuestionIds: string[];
@@ -265,6 +272,8 @@ export interface TestSetProgress {
   answered?: number; correct?: number;
   /** Tong so row cau hoi cua de (row-based) — backend luon tra truong nay. */
   total: number;
+  fullPractice?: FullPracticeStats;
+  mock?: MockStats;
 }
 export interface TestSet {
   id: string; title: string; description?: string; totalQuestions: number;
@@ -397,9 +406,9 @@ export const api = {
   exams: () => req<ExamInfo[]>('/api/exams'),
   bandTable: () => req<IeltsBandTable>('/api/ielts/band-table'),
 
-  practiceAnswer: (questionId: string, selected: string, opts?: { reveal?: boolean; wrongReview?: boolean }) =>
+  practiceAnswer: (questionId: string, selected: string, opts?: { reveal?: boolean; wrongReview?: boolean; fullPractice?: boolean }) =>
     req<{ correct: boolean; correctLabel: string; correctText?: string; explanation?: string; transcript?: string; xpAwarded?: number; marks?: number; maxMarks?: number }>(
-      '/api/practice/answer', { method: 'POST', body: JSON.stringify({ questionId, selected, ...(opts?.reveal ? { reveal: true } : {}), ...(opts?.wrongReview ? { context: 'wrong-review' } : {}) }) }),
+      '/api/practice/answer', { method: 'POST', body: JSON.stringify({ questionId, selected, ...(opts?.reveal ? { reveal: true } : {}), ...(opts?.wrongReview ? { context: 'wrong-review' } : opts?.fullPractice ? { context: 'full-practice' } : {}) }) }),
   completePracticeSession: (body: { testSetId: string; part: number; exam: string; unansweredIds: string[]; durationSec?: number; idempotencyKey: string }) =>
     req<{ session: PracticeSessionRecord; duplicate: boolean; stats: PracticePartStats | null }>(
       '/api/practice/sessions/complete', { method: 'POST', body: JSON.stringify(body) }),

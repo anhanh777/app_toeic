@@ -591,10 +591,32 @@ export default function ResultScreen() {
     </View>
   );
 
+  const examId = isIelts ? 'ielts' : 'toeic';
+  const goWrongNow = () => {
+    if (data.testSetId && attemptId) {
+      router.push({ pathname: '/session', params: { part: 'all', testSetId: data.testSetId, exam: examId, attemptId: String(attemptId), wrongOnly: '1' } });
+    } else {
+      router.push('/wrong');
+    }
+  };
   const bottomButtons = (
     <View style={styles.btnRow}>
-      <Pressable style={[styles.button, styles.flexButton, { backgroundColor: colors.accent }, themedButton(colors)]} onPress={() => router.push({ pathname: '/mock', params: { exam: isIelts ? 'ielts' : 'toeic' } })}>
-        <Text style={[styles.buttonText, { color: colors.onAccent, fontSize: scaled(14) }]}>Thi thử lại</Text>
+      <Pressable
+        style={[styles.button, styles.flexButton, { backgroundColor: colors.accent }, themedButton(colors)]}
+        onPress={() => router.push({ pathname: '/mock', params: { exam: examId, ...(data.testSetId ? { testSetId: data.testSetId } : {}) } })}
+      >
+        <Text style={[styles.buttonText, { color: colors.onAccent, fontSize: scaled(14) }]}>{data.testSetId ? 'Thi thử lại đề này' : 'Thi thử lại'}</Text>
+      </Pressable>
+      {data.testSetId ? (
+        <Pressable
+          style={[styles.button, styles.flexButton, { backgroundColor: colors.surfaceMuted }]}
+          onPress={() => router.push({ pathname: '/session', params: { part: 'all', testSetId: data.testSetId, exam: examId } })}
+        >
+          <Text style={[styles.buttonText, { color: colors.text, fontSize: scaled(14) }]}>Luyện lại cả đề</Text>
+        </Pressable>
+      ) : null}
+      <Pressable style={[styles.button, styles.flexButton, { backgroundColor: colors.surfaceMuted }]} onPress={() => router.push('/practice')}>
+        <Text style={[styles.buttonText, { color: colors.text, fontSize: scaled(14) }]}>Chọn đề khác</Text>
       </Pressable>
       <Pressable style={[styles.button, styles.flexButton, { backgroundColor: colors.surfaceMuted }]} onPress={() => router.push('/')}>
         <Text style={[styles.buttonText, { color: colors.text, fontSize: scaled(14) }]}>Về trang chủ</Text>
@@ -670,11 +692,19 @@ export default function ResultScreen() {
           ListFooterComponent={
             <View style={styles.footerWrap}>
               {/* Chuẩn web Result.tsx:194-204 — nút ôn lại câu sai cuối khối chi tiết. */}
+              {wrongCount > 0 ? (
+                <Pressable
+                  style={[styles.button, { backgroundColor: colors.accent }, themedButton(colors)]}
+                  onPress={goWrongNow}
+                >
+                  <Text style={[styles.buttonText, { color: colors.onAccent, fontSize: scaled(14) }]}>Ôn câu sai ngay ({wrongCount})</Text>
+                </Pressable>
+              ) : null}
               <Pressable
-                style={[styles.button, { backgroundColor: colors.accent }, themedButton(colors)]}
+                style={[styles.button, { backgroundColor: colors.surfaceMuted }]}
                 onPress={() => router.push('/wrong')}
               >
-                <Text style={[styles.buttonText, { color: colors.onAccent, fontSize: scaled(14) }]}>Ôn lại câu sai</Text>
+                <Text style={[styles.buttonText, { color: colors.text, fontSize: scaled(14) }]}>Tất cả câu sai</Text>
               </Pressable>
               {bottomButtons}
             </View>
@@ -698,9 +728,15 @@ export default function ResultScreen() {
             <Text style={[styles.line, { color: colors.text, fontSize: scaled(15) }]}>{data.wrongQuestionIds.join(', ')}</Text>
             <Pressable
               style={[styles.button, { backgroundColor: colors.accent }, themedButton(colors)]}
+              onPress={goWrongNow}
+            >
+              <Text style={[styles.buttonText, { color: colors.onAccent, fontSize: scaled(14) }]}>Ôn câu sai ngay ({data.wrongQuestionIds.length})</Text>
+            </Pressable>
+            <Pressable
+              style={[styles.button, { backgroundColor: colors.surfaceMuted }]}
               onPress={() => router.push('/wrong')}
             >
-              <Text style={[styles.buttonText, { color: colors.onAccent, fontSize: scaled(14) }]}>Ôn lại câu sai</Text>
+              <Text style={[styles.buttonText, { color: colors.text, fontSize: scaled(14) }]}>Tất cả câu sai</Text>
             </Pressable>
           </View>
         ) : (

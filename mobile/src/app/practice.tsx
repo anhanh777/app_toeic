@@ -19,7 +19,7 @@ import { BottomNav } from '../components/BottomNav';
 import { TabScreen } from '../components/TabScreen';
 import { BackButton } from '../components/BackButton';
 import { LoadingLine } from '../components/LoadingLine';
-import { partLabel, partNameFor, practiceSetSummary } from '../lib';
+import { fullPracticeSummary, mockSummary, partLabel, partNameFor, practiceSetSummary } from '../lib';
 import { partName } from '../components/QuestionView';
 
 export default function PracticeScreen() {
@@ -157,6 +157,12 @@ export default function PracticeScreen() {
           <Text style={[styles.line, { color: colors.accent, fontWeight: '700', fontSize: scaled(14) }]}>
             {practiceSetSummary(ts, ex)}
           </Text>
+          {fullPracticeSummary(ts) ? (
+            <Text style={[styles.line, { color: colors.text, fontWeight: '600', fontSize: scaled(14) }]}>{fullPracticeSummary(ts)}</Text>
+          ) : null}
+          {mockSummary(ts, ex) ? (
+            <Text style={[styles.line, { color: colors.text, fontWeight: '600', fontSize: scaled(14) }]}>{mockSummary(ts, ex)}</Text>
+          ) : null}
           {ts.progress ? (
             <View style={styles.progressWrap}>
               <Text style={[styles.line, { color: colors.text, fontSize: scaled(14) }]}>

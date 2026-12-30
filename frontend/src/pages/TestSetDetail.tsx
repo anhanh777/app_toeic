@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { api, type Attempt, type TestSet } from '../api';
+import { api, type TestSet } from '../api';
 import { ErrorBox, partName } from '../components';
-import { attemptStatsFor, listeningReadingProgress, partLabel, partNameFor, practicePartStatus, practiceSetSummary, questionTypeName, useExam } from '../exam';
+import { fullPracticeSummary, listeningReadingProgress, mockSummary, partLabel, partNameFor, practicePartStatus, practiceSetSummary, questionTypeName, useExam } from '../exam';
 import { LoadingLine } from '../uiSettings';
 
 export default function TestSetDetail() {
@@ -12,9 +12,7 @@ export default function TestSetDetail() {
   const [ts, setTs] = useState<TestSet | null>(null);
   const [error, setError] = useState<unknown>(null);
   const [loading, setLoading] = useState(true);
-  // Lich su thi thu (de tinh so lan thi + band theo de) + hop thoai chon
-  // che do lam bai (IELTS-only, xem nut "Lam ca de" ben duoi).
-  const [history, setHistory] = useState<Attempt[]>([]);
+  // Hop thoai chon che do lam ca de (IELTS-only).
   const [modeDialog, setModeDialog] = useState(false);
 
   useEffect(() => {
@@ -22,12 +20,6 @@ export default function TestSetDetail() {
     api.testSet(id).then(setTs).catch(setError).finally(() => setLoading(false));
   }, [id]);
 
-  // Lich su thi thu can biet ky thi cua de (chi co sau khi tai xong de).
-  useEffect(() => {
-    if (!ts) return;
-    const ex2 = ts.exam === 'ielts' || ts.exam === 'toeic' ? ts.exam : ctxExam ?? 'toeic';
-    api.statsHistory(ex2).then(setHistory).catch(() => undefined);
-  }, [ts, ctxExam]);
 
   // Dong hop thoai chon che do bang phim Escape.
   useEffect(() => {
@@ -54,7 +46,6 @@ export default function TestSetDetail() {
   const partProgress = (p: number) => ts.progress?.byPart.find(b => b.part === p);
   // IELTS-only: tien do tach Listening/Reading + thong ke thi thu cua de.
   const lr = isIelts ? listeningReadingProgress(ts) : null;
-  const att = isIelts ? attemptStatsFor(history, ts.id) : null;
   const renderPartCard = (p: number) => {
     const info = ts.parts.find(x => x.part === p);
     const n = info?.count || 0;
@@ -98,6 +89,8 @@ export default function TestSetDetail() {
       <div className="card">
         <p><span className="stat-num">{total}</span> câu • Đã làm {answered}/{rowTotal} câu ({pct}%) • Đúng {correct} câu</p>
         <p style={{ color: 'var(--accent-dark)', fontWeight: 700 }}>{practiceSetSummary(ts, ex)}</p>
+        <p style={{ fontWeight: 600 }}>{fullPracticeSummary(ts) ?? '📝 Chưa luyện cả đề'}</p>
+        <p style={{ fontWeight: 600 }}>{mockSummary(ts, ex) ?? '🏆 Chưa thi thử cả đề'}</p>
         <div className="bar green"><i style={{ width: `${pct}%` }} /></div>
         {isIelts && lr && (
           <p className="muted" style={{ marginTop: '.6rem' }}>🎧 Listening {lr.listening.answered}/{lr.listening.total} câu · 📖 Reading {lr.reading.answered}/{lr.reading.total} câu</p>
@@ -108,12 +101,7 @@ export default function TestSetDetail() {
             {ts.byType.length > 4 ? ` · +${ts.byType.length - 4} dạng nữa` : ''}
           </p>
         )}
-        {isIelts && att && att.count > 0 && (
-          <p className="muted">🏆 Đã thi thử {att.count} lần{att.bestBand != null ? <> · Band cao nhất {att.bestBand}</> : ''}{att.lastBand != null ? <> · Gần nhất Band {att.lastBand}</> : ''}</p>
-        )}
-        {isIelts && (
-          <p className="muted">⏱️ Thi thử {fullMinutes} phút · Luyện tập không bấm giờ</p>
-        )}
+        <p className="muted">⏱️ Thi thử {fullMinutes} phút · Luyện cả đề không bấm giờ, chấm + giải thích ngay</p>
         {ts.missing.length > 0 && (
           <p style={{ color: 'var(--amber)', marginTop: '.6rem' }}>
             ⚠️ Đề chưa đủ câu chuẩn: {ts.missing.map(m => `${partLabel(m.part, ex)} thiếu ${m.missing} câu`).join(', ')}. Bạn vẫn có thể luyện các câu hiện có.
@@ -123,7 +111,10 @@ export default function TestSetDetail() {
           {isIelts ? (
             <button className="btn gold" disabled={!total} onClick={() => setModeDialog(true)}>▶ Làm cả đề ({total} câu)</button>
           ) : (
-            <button className="btn gold" disabled={!total} onClick={() => nav(`/mock?testSetId=${ts.id}&exam=${ex}`)}>🏆 Thi thử cả đề ({total} câu · {fullMinutes} phút)</button>
+            <>
+              <button className="btn gold" disabled={!total} onClick={() => nav(`/practice/session?testSetId=${ts.id}&part=all&exam=${ex}`)}>📝 Luyện cả đề ({total} câu · không bấm giờ)</button>
+              <button className="btn" disabled={!total} onClick={() => nav(`/mock?testSetId=${ts.id}&exam=${ex}`)}>🏆 Thi thử cả đề ({total} câu · {fullMinutes} phút)</button>
+            </>
           )}
         </div>
       </div>
@@ -155,7 +146,7 @@ export default function TestSetDetail() {
               onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') nav(`/practice/session?testSetId=${ts.id}&part=all&exam=ielts`); }}
               style={{ cursor: 'pointer' }}
             >
-              <strong>📝 Luyện tập</strong>
+              <strong>📝 Luyện cả đề</strong>
               <p className="muted" style={{ margin: '.2rem 0 0' }}>Không bấm giờ · Chấm + giải thích ngay từng câu · Nghe lại thoải mái</p>
             </div>
             <div

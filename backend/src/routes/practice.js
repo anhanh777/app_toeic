@@ -107,10 +107,11 @@ router.post('/practice/answer', authMiddleware, (req, res) => {
   // tinh thanh tien do cua mot luot tron Part moi, nhung van luu dap an
   // moi nhat cho tien do chung cua de.
   const wrongReview = context === 'wrong-review';
+  const fullPractice = context === 'full-practice';
   const wasWrong = db.hasWrongQuestion(req.user.id, questionId);
   const attempt = db.createAttempt({
     userId: req.user.id,
-    mode: wrongReview ? 'practice_wrong' : 'practice',
+    mode: wrongReview ? 'practice_wrong' : fullPractice ? 'practice_full' : 'practice',
     part: q.part,
     questionIds: [questionId],
     durationSec: 0,
@@ -179,8 +180,8 @@ router.post('/practice/sessions/complete', authMiddleware, (req, res) => {
   if (typeof testSetId !== 'string' || !testSetId.trim()) {
     return res.status(400).json({ error: 'thieu testSetId' });
   }
-  if (!Number.isInteger(part) || part < 1 || part > 7) {
-    return res.status(400).json({ error: 'part phai tu 1 den 7' });
+  if (!Number.isInteger(part) || part < 0 || part > 7) {
+    return res.status(400).json({ error: 'part phai tu 0 (ca de) den 7' });
   }
   if (exam !== 'toeic' && exam !== 'ielts') {
     return res.status(400).json({ error: 'exam phai la toeic hoac ielts' });
@@ -210,8 +211,10 @@ router.post('/practice/sessions/complete', authMiddleware, (req, res) => {
       durationSec,
       idempotencyKey: idempotencyKey.trim(),
     });
-    const stats = db.getPracticeSessionStatsByTestSet(req.user.id, testSetId)
-      .find((row) => row.part === part) || null;
+    const allStats = db.getPracticeStatsByTestSet(req.user.id, testSetId);
+    const stats = part === 0
+      ? allStats.fullPractice
+      : allStats.byPart.find((row) => row.part === part) || null;
     return res.status(result.duplicate ? 200 : 201).json({ ...result, stats });
   } catch (err) {
     if (err.code === 'IDEMPOTENCY_CONFLICT') return res.status(409).json({ error: err.message });

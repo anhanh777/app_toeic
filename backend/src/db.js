@@ -158,7 +158,7 @@ CREATE TABLE IF NOT EXISTS wrong_questions (
   last_wrong_at TEXT,
   PRIMARY KEY (user_id, question_id)
 );
-/* Mot luot luyen tron 1 Part cua 1 de da hoan thanh. Tach khoi attempts
+/* Mot luot luyen tron 1 Part (part 1-7) hoac tron ca de (part=0) da hoan thanh. Tach khoi attempts
    (attempts mode='practice' la tung cau) de dem so lan / gan nhat / cao
    nhat ma khong suy dien tu lich su tung cau. idempotency_key do client
    sinh cho moi luot; UNIQUE(user_id, idempotency_key) chong ghi trung khi
@@ -1941,11 +1941,12 @@ function completePracticeSession({ userId, exam, testSetId, part, unansweredIds,
     }
     return { session: existing, duplicate: true };
   }
-  const questions = db
-    .prepare('SELECT id FROM questions WHERE test_set_id = ? AND part = ? ORDER BY id')
-    .all(testSetId, part);
+  const isFull = part === 0;
+  const questions = isFull
+    ? db.prepare('SELECT id FROM questions WHERE test_set_id = ? ORDER BY part, id').all(testSetId)
+    : db.prepare('SELECT id FROM questions WHERE test_set_id = ? AND part = ? ORDER BY id').all(testSetId, part);
   if (!questions.length) {
-    const err = new Error('Part nay chua co cau hoi');
+    const err = new Error(isFull ? 'De nay chua co cau hoi' : 'Part nay chua co cau hoi');
     err.code = 'NO_QUESTIONS';
     throw err;
   }
@@ -1960,17 +1961,19 @@ function completePracticeSession({ userId, exam, testSetId, part, unansweredIds,
               ORDER BY completed_at DESC, id DESC LIMIT 1`)
     .get(userId, testSetId, part);
   const afterAttemptId = last && last.last_attempt_id ? last.last_attempt_id : 0;
-  // Dap an moi nhat cua tung cau (chi mode luyen tap; practice_wrong la
-  // lam lai cau sai trong cung buoi, khong tinh la mot luot tron Part).
+  // Dap an moi nhat cua tung cau. Luot Part chi tinh mode='practice',
+  // luot ca de chi tinh mode='practice_full' — hai loai khong tron nhau;
+  // practice_wrong (on cau sai) khong tinh la luot tron nao.
+  const answerMode = isFull ? 'practice_full' : 'practice';
   const answerRows = db
     .prepare(`SELECT a.question_id AS questionId, a.is_correct AS isCorrect, t.id AS attemptId
               FROM answers a
               JOIN attempts t ON t.id = a.attempt_id
               JOIN questions q ON q.id = a.question_id
-              WHERE t.user_id = ? AND q.test_set_id = ? AND q.part = ?
-                AND t.mode = 'practice' AND a.is_correct IS NOT NULL
+              WHERE t.user_id = ? AND q.test_set_id = ? ${isFull ? '' : 'AND q.part = ?'}
+                AND t.mode = ? AND a.is_correct IS NOT NULL
               ORDER BY t.id ASC`)
-    .all(userId, testSetId, part);
+    .all(...(isFull ? [userId, testSetId, answerMode] : [userId, testSetId, part, answerMode]));
   const latestByQuestion = new Map();
   const answeredThisRun = new Set();
   let lastAttemptId = afterAttemptId;
@@ -1981,9 +1984,13 @@ function completePracticeSession({ userId, exam, testSetId, part, unansweredIds,
       if (row.attemptId > lastAttemptId) lastAttemptId = row.attemptId;
     }
   }
-  const missing = questionIds.filter((id) => !unansweredSet.has(id) && !answeredThisRun.has(id));
+  // Nop trang toan bo khong phai mot luot luyen: phai cham it nhat 1 cau
+  // trong luot nay (client cung da chan, day la chot o server).
+  const missing = answeredThisRun.size === 0
+    ? questionIds
+    : questionIds.filter((id) => !unansweredSet.has(id) && !answeredThisRun.has(id));
   if (missing.length) {
-    const err = new Error('Chua lam xong toan bo Part');
+    const err = new Error(isFull ? 'Chua lam xong toan bo de' : 'Chua lam xong toan bo Part');
     err.code = 'INCOMPLETE_PRACTICE_SESSION';
     err.missingQuestionIds = missing;
     throw err;
@@ -2028,6 +2035,7 @@ function getPracticeSessionStatsByTestSet(userId, testSetId) {
     .map(mapPracticeSession);
   const byPart = new Map();
   for (const session of sessions) {
+    if (session.part === 0) continue;
     const cur = byPart.get(session.part) || {
       part: session.part,
       completedRuns: 0,
@@ -2075,6 +2083,84 @@ function getPracticeSessionStatsByTestSet(userId, testSetId) {
   return [...byPart.values()]
     .sort((a, b) => a.part - b.part)
     .map(({ lastAttemptId, ...rest }) => rest);
+}
+
+/**
+ * Thong ke day du cua 1 de: theo tung Part + luot luyen ca de (part=0).
+ * inProgress cua ca de chi dem dap an mode='practice_full' sau moc luot
+ * ca de hoan thanh gan nhat, khong lay tien do luyen tung Part.
+ */
+function getPracticeStatsByTestSet(userId, testSetId) {
+  const byPart = getPracticeSessionStatsByTestSet(userId, testSetId);
+  const sessions = db
+    .prepare(`SELECT * FROM practice_sessions
+              WHERE user_id = ? AND test_set_id = ? AND part = 0
+              ORDER BY completed_at ASC, id ASC`)
+    .all(userId, testSetId)
+    .map(mapPracticeSession);
+  const fullPractice = {
+    part: 0,
+    completedRuns: 0,
+    latestCorrect: null,
+    latestTotal: null,
+    latestCompletedAt: null,
+    bestPercent: null,
+    inProgressAnswered: 0,
+  };
+  let lastAttemptId = 0;
+  for (const session of sessions) {
+    fullPractice.completedRuns += 1;
+    fullPractice.latestCorrect = session.correctQuestions;
+    fullPractice.latestTotal = session.totalQuestions;
+    fullPractice.latestCompletedAt = session.completedAt;
+    const percent = session.totalQuestions > 0
+      ? Math.round((session.correctQuestions / session.totalQuestions) * 100)
+      : 0;
+    fullPractice.bestPercent = fullPractice.bestPercent == null
+      ? percent
+      : Math.max(fullPractice.bestPercent, percent);
+    lastAttemptId = session.lastAttemptId || lastAttemptId;
+  }
+  const row = db
+    .prepare(`SELECT COUNT(DISTINCT a.question_id) AS c
+              FROM answers a
+              JOIN attempts t ON t.id = a.attempt_id
+              JOIN questions q ON q.id = a.question_id
+              WHERE t.user_id = ? AND q.test_set_id = ?
+                AND t.mode = 'practice_full' AND a.is_correct IS NOT NULL
+                AND t.id > ?`)
+    .get(userId, testSetId, lastAttemptId || 0);
+  fullPractice.inProgressAnswered = row ? row.c : 0;
+  return { byPart, fullPractice };
+}
+
+/**
+ * Aggregate thi thu ca de (mode='full', da nop) cua 1 de — tinh o backend
+ * de khong bi gioi han 50 dong cua /tests/history. Gan nhat theo
+ * finished_at; cao nhat theo total_score (TOEIC) / overall_band (IELTS).
+ */
+function getMockStatsByTestSet(userId, testSetId) {
+  const rows = db
+    .prepare(`SELECT total_score, overall_band, listening_correct, reading_correct, finished_at
+              FROM attempts
+              WHERE user_id = ? AND test_set_id = ? AND mode = 'full'
+                AND finished_at IS NOT NULL
+              ORDER BY finished_at ASC, id ASC`)
+    .all(userId, testSetId);
+  const latest = rows.length ? rows[rows.length - 1] : null;
+  const scores = rows.map((r) => r.total_score).filter((v) => typeof v === 'number');
+  const bands = rows.map((r) => r.overall_band).filter((v) => typeof v === 'number');
+  return {
+    completedRuns: rows.length,
+    latestScore: latest ? latest.total_score : null,
+    bestScore: scores.length ? Math.max(...scores) : null,
+    latestBand: latest ? latest.overall_band : null,
+    bestBand: bands.length ? Math.max(...bands) : null,
+    latestCorrect: latest
+      ? (latest.listening_correct || 0) + (latest.reading_correct || 0)
+      : null,
+    latestFinishedAt: latest ? latest.finished_at : null,
+  };
 }
 
 /* ---------------- vocabulary ---------------- */
@@ -3686,6 +3772,8 @@ module.exports = {
   hasWrongQuestion,
   completePracticeSession,
   getPracticeSessionStatsByTestSet,
+  getPracticeStatsByTestSet,
+  getMockStatsByTestSet,
   // vocabulary
   countVocabulary,
   listVocabulary,

@@ -218,6 +218,44 @@ export function practiceSetSummary(ts: TestSet, exam: ExamId | null | undefined)
   return `Chưa luyện ${unit} nào`;
 }
 
+/** Dong tom tat luyen ca de (part=0), tach rieng khoi luyen tung Part.
+ * Tra null khi chua co gi de hien tren the de (detail tu hien dong
+ * "Chua luyen ca de" neu can). Du lieu cu da lam het ca de truoc khi co
+ * ghi luot thi noi ro chua ghi luot, khong suy dien so lan. */
+export function fullPracticeSummary(ts: TestSet): string | null {
+  const fp = ts.progress?.fullPractice;
+  const total = fp?.total ?? ts.progress?.total ?? ts.totalQuestions;
+  if (fp && fp.completedRuns > 0) {
+    let out = `📝 Luyện cả đề ${fp.completedRuns} lần`;
+    if (fp.latestCorrect != null && fp.latestTotal != null) out += ` • Gần nhất ${fp.latestCorrect}/${fp.latestTotal}`;
+    if (fp.bestPercent != null) out += ` • Cao nhất ${fp.bestPercent}%`;
+    const doing = Math.min(fp.inProgressAnswered ?? 0, total);
+    if (doing > 0 && doing < total) out += ` • Đang làm lại ${doing}/${total}`;
+    return out;
+  }
+  const doing = Math.min(fp?.inProgressAnswered ?? 0, total);
+  if (doing > 0 && doing < total) return `📝 Đang luyện cả đề dở ${doing}/${total}`;
+  if (doing >= total && total > 0) return '📝 Đã làm hết cả đề • Chưa ghi lượt hoàn chỉnh';
+  const answered = ts.progress?.answeredTotal ?? 0;
+  if (total > 0 && answered >= total) return '📝 Đã làm hết cả đề • Chưa ghi lượt hoàn chỉnh';
+  return null;
+}
+
+/** Dong tom tat thi thu ca de tu aggregate backend (progress.mock). */
+export function mockSummary(ts: TestSet, exam: ExamId | null | undefined): string | null {
+  const mock = ts.progress?.mock;
+  if (!mock || mock.completedRuns <= 0) return null;
+  let out = `🏆 Thi thử ${mock.completedRuns} lần`;
+  if (exam === 'ielts') {
+    if (mock.latestBand != null) out += ` • Gần nhất Band ${mock.latestBand}`;
+    if (mock.bestBand != null) out += ` • Cao nhất Band ${mock.bestBand}`;
+  } else {
+    if (mock.latestScore != null) out += ` • Gần nhất ${mock.latestScore} điểm`;
+    if (mock.bestScore != null) out += ` • Cao nhất ${mock.bestScore} điểm`;
+  }
+  return out;
+}
+
 // ---- Dạng câu hỏi IELTS ----
 
 export const QUESTION_TYPE_NAMES: Record<string, string> = {

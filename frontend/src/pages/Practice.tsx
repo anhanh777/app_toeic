@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { api, type Attempt, type PartInfo, type StatsOverview, type TestSet } from '../api';
+import { api, type PartInfo, type StatsOverview, type TestSet } from '../api';
 import { ErrorBox, partName } from '../components';
-import { attemptStatsFor, groupTestSetsByBook, listeningReadingProgress, partLabel, partNameFor, practiceSetSummary, questionTypeName, testSetStatus, useExam, type SetStatus } from '../exam';
+import { fullPracticeSummary, groupTestSetsByBook, listeningReadingProgress, mockSummary, partLabel, partNameFor, practiceSetSummary, questionTypeName, testSetStatus, useExam, type SetStatus } from '../exam';
 import { LoadingLine } from '../uiSettings';
 
 export default function Practice() {
@@ -18,8 +18,6 @@ export default function Practice() {
   const [stats, setStats] = useState<StatsOverview | null>(null);
   const [error, setError] = useState<unknown>(null);
   const [part, setPart] = useState(5);
-  // Lich su thi thu — de tinh so lan thi + band theo tung de (IELTS).
-  const [history, setHistory] = useState<Attempt[]>([]);
   // Ý 2 (IELTS-only): tìm kiếm theo tên đề + lọc theo trạng thái làm đề.
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState<'all' | SetStatus>('all');
@@ -28,7 +26,6 @@ export default function Practice() {
     api.testSets(ex).then(setTestSets).catch(setSetsError).finally(() => setSetsLoading(false));
     api.parts(ex).then(setParts).catch(setError);
     api.statsOverview(ex).then(setStats).catch(() => undefined);
-    api.statsHistory(ex).then(setHistory).catch(() => undefined);
   }, [ex]);
 
   const acc = (p: number) => stats?.byPart.find(b => b.part === p);
@@ -44,7 +41,6 @@ export default function Practice() {
     const pct = rowTotal ? Math.round((answered / rowTotal) * 100) : 0;
     // IELTS-only: tien do tach Listening/Reading + thong ke thi thu.
     const lr = isIelts ? listeningReadingProgress(ts) : null;
-    const att = isIelts ? attemptStatsFor(history, ts.id) : null;
     return (
       <div key={ts.id} className="card part-card" onClick={() => nav(`/practice/test-set/${ts.id}`)}>
         <div style={{ display: 'flex', justifyContent: 'space-between', gap: '.5rem', flexWrap: 'wrap' }}>
@@ -60,13 +56,12 @@ export default function Practice() {
             {ts.byType.length > 3 ? ` · +${ts.byType.length - 3} dạng nữa` : ''}
           </p>
         )}
-        {isIelts && att && att.count > 0 && (
-          <p className="muted" style={{ margin: 0 }}>🏆 Thi thử {att.count} lần{att.bestBand != null ? <> · Band cao nhất {att.bestBand}</> : ''}{att.lastBand != null ? <> · Gần nhất Band {att.lastBand}</> : ''}</p>
-        )}
         {ts.missing.length > 0 && (
           <p style={{ color: 'var(--amber)' }}>⚠️ Chưa đủ câu: {ts.missing.map(m => `${partLabel(m.part, ex)} thiếu ${m.missing} câu`).join(', ')}</p>
         )}
         <p style={{ margin: 0, color: 'var(--accent-dark)', fontWeight: 700 }}>{practiceSetSummary(ts, ex)}</p>
+        {fullPracticeSummary(ts) && <p style={{ margin: 0, fontWeight: 600 }}>{fullPracticeSummary(ts)}</p>}
+        {mockSummary(ts, ex) && <p style={{ margin: 0, fontWeight: 600 }}>{mockSummary(ts, ex)}</p>}
         {ts.progress ? (
           <div>
             <p className="muted">Đã làm {answered}/{rowTotal} câu ({pct}%)</p>

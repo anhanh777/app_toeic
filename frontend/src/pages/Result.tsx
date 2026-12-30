@@ -389,18 +389,29 @@ export default function Result() {
             </>
           )}
           <div className="btn-row">
-            <Link className="btn" to="/wrong">Ôn lại câu sai</Link>
-            {isIelts && data.testSetId && <Link className="btn secondary" to={`/wrong?testSetId=${data.testSetId}`}>Ôn lại câu sai của bài thi này</Link>}
+            {wrongCount > 0 && data.testSetId
+              ? <Link className="btn" to={`/practice/session?part=all&testSetId=${data.testSetId}&exam=${isIelts ? 'ielts' : 'toeic'}&attemptId=${id}&wrongOnly=1`}>Ôn câu sai ngay ({wrongCount})</Link>
+              : <Link className="btn" to="/wrong">Ôn lại câu sai</Link>}
+            <Link className="btn secondary" to="/wrong">Tất cả câu sai</Link>
           </div>
         </div>
       ) : data.wrongQuestionIds?.length ? (
         <div className="card"><h2>Câu làm sai ({data.wrongQuestionIds.length})</h2><p>{data.wrongQuestionIds.join(', ')}</p>
           <div className="btn-row">
-            <Link className="btn" to="/wrong">Ôn lại câu sai</Link>
-            {isIelts && data.testSetId && <Link className="btn secondary" to={`/wrong?testSetId=${data.testSetId}`}>Ôn lại câu sai của bài thi này</Link>}
+            {wrongCount > 0 && data.testSetId
+              ? <Link className="btn" to={`/practice/session?part=all&testSetId=${data.testSetId}&exam=${isIelts ? 'ielts' : 'toeic'}&attemptId=${id}&wrongOnly=1`}>Ôn câu sai ngay ({wrongCount})</Link>
+              : <Link className="btn" to="/wrong">Ôn lại câu sai</Link>}
+            <Link className="btn secondary" to="/wrong">Tất cả câu sai</Link>
           </div></div>
       ) : <div className="card"><p>🎉 Không có câu sai!</p></div>}
-      <div className="btn-row"><Link className="btn secondary" to={`/mock?exam=${isIelts ? 'ielts' : 'toeic'}`}>Thi thử lại</Link><Link className="btn secondary" to="/">Về trang chủ</Link></div>
+      <div className="btn-row">
+        {data.testSetId
+          ? <Link className="btn secondary" to={`/mock?testSetId=${data.testSetId}&exam=${isIelts ? 'ielts' : 'toeic'}`}>Thi thử lại đề này</Link>
+          : <Link className="btn secondary" to={`/mock?exam=${isIelts ? 'ielts' : 'toeic'}`}>Thi thử lại</Link>}
+        {data.testSetId && <Link className="btn secondary" to={`/practice/session?part=all&testSetId=${data.testSetId}&exam=${isIelts ? 'ielts' : 'toeic'}`}>Luyện lại cả đề</Link>}
+        <Link className="btn secondary" to="/practice">Chọn đề khác</Link>
+        <Link className="btn secondary" to="/">Về trang chủ</Link>
+      </div>
     </div>
   );
 }

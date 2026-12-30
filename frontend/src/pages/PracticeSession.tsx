@@ -153,6 +153,11 @@ export default function PracticeSession() {
   // Luyện HẾT câu của Part (không giới hạn số lượng): lấy toàn bộ qua
   // phân trang. Tham số count cũ trên URL (nếu còn từ link cũ) được bỏ qua.
   const testSetId = params.get('testSetId') || undefined;
+  // On cau sai ngay tu ket qua thi thu: ?attemptId=..&wrongOnly=1 — tai
+  // ket qua bai thi (backend chi tra cho chu bai/admin), loc cau sai +
+  // chua lam, lam lai ngay trong buoi nay (runKind='wrong').
+  const attemptIdParam = Number(params.get('attemptId') || 0);
+  const wrongOnlyAttemptId = params.get('wrongOnly') === '1' && attemptIdParam > 0 ? attemptIdParam : null;
   // Mở từ trang Lịch ôn IELTS (?scheduleSession=s001): làm xong tự lưu
   // kết quả + tick buổi học đó, khỏi ghi tay lại.
   const scheduleSessionParam = params.get('scheduleSession') || '';
@@ -207,6 +212,7 @@ export default function PracticeSession() {
   const [completionError, setCompletionError] = useState('');
   const runKeyRef = useRef(newPracticeRunKey());
   const completionAttemptedKeyRef = useRef('');
+  const typeFilteredRunRef = useRef(false);
   const summaryRef = useRef<HTMLDivElement>(null);
   // Chế độ chấm: 'instant' (chấm từng câu ngay sau khi nộp, như trước)
   // hoặc 'submit-all' (làm hết rồi bấm "Nộp tất cả" mới chấm 1 lượt).
@@ -243,6 +249,7 @@ export default function PracticeSession() {
     setCompletionError('');
     runKeyRef.current = newPracticeRunKey();
     completionAttemptedKeyRef.current = '';
+    typeFilteredRunRef.current = false;
     if (testSetId) api.testSet(testSetId).then(t => setTestSetTitle(t.title)).catch(() => undefined);
     // Luyện cả đề (part = 0) vẫn có Listening nên vẫn tải audio cấp Part.
     if (part <= 4) {
@@ -251,10 +258,19 @@ export default function PracticeSession() {
         .catch(() => setPartMedia({}))
         .finally(() => setPartMediaLoaded(true));
     }
-    api.questionsAll(isFullPractice ? undefined : part, testSetId, exam).then(setQuestions).catch(setError).finally(() => setLoading(false));
+    const loadQuestions = api.questionsAll(isFullPractice ? undefined : part, testSetId, exam).then(setQuestions);
+    const loadWrong = wrongOnlyAttemptId
+      ? api.testResult(wrongOnlyAttemptId).then((r) => {
+          const ids = (r.detail ?? []).filter((d) => d.correct !== true).map((d) => d.questionId);
+          const fallback = r.wrongQuestionIds ?? [];
+          setActiveQuestionIds(ids.length ? ids : fallback);
+          setRunKind('wrong');
+        })
+      : Promise.resolve();
+    Promise.all([loadQuestions, loadWrong]).catch(setError).finally(() => setLoading(false));
     return () => stopSpeak();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [part, testSetId, exam]);
+  }, [part, testSetId, exam, wrongOnlyAttemptId]);
 
   // Exposure (phuong phap 4b): ghi nhan cac tu trong "Tu cua toi" xuat
   // hien trong de vua tai — 1 lan moi luot vao phong (key theo
@@ -275,7 +291,7 @@ export default function PracticeSession() {
   // Today.tsx); đáp án/kết quả đã làm giữ nguyên theo id câu khi đổi lọc.
   const typeParam = params.get('questionType') || '';
   const [typeFilter, setTypeFilter] = useState(typeParam);
-  useEffect(() => { setTypeFilter(typeParam); }, [typeParam]);
+  useEffect(() => { setTypeFilter(typeParam); if (typeParam) typeFilteredRunRef.current = true; }, [typeParam]);
 
   // Phím tắt công cụ (IELTS-only, chỉ ở phòng Luyện tập): H = tô vàng đoạn
   // chữ đang bôi đen, N = mở ghi chú câu đang làm. Không bắt phím khi đang
@@ -454,7 +470,7 @@ export default function PracticeSession() {
     }
     try {
       setSubmittingId(q.id);
-      const r = await api.practiceAnswer(q.id, selected, { wrongReview: runKind === 'wrong' });
+      const r = await api.practiceAnswer(q.id, selected, { wrongReview: runKind === 'wrong', fullPractice: isFullPractice && runKind !== 'wrong' && !typeFilter });
       setResultById(m => ({ ...m, [q.id]: r }));
     } catch (e) { setError(e); } finally { setSubmittingId(null); }
   };
@@ -498,7 +514,7 @@ export default function PracticeSession() {
   }, [finished]);
 
   const canRecordCompletion = !!(
-    summary?.kind === 'full' && summary.complete && testSetId && !isFullPractice && !typeFilter
+    summary?.kind === 'full' && summary.complete && testSetId && !typeFilter && !typeFilteredRunRef.current
   );
 
   const recordCompletion = async () => {
@@ -554,6 +570,7 @@ export default function PracticeSession() {
     setCompletionError('');
     runKeyRef.current = newPracticeRunKey();
     completionAttemptedKeyRef.current = '';
+    typeFilteredRunRef.current = !!typeFilter;
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -615,7 +632,7 @@ export default function PracticeSession() {
           continue;
         }
         try {
-          const r = await api.practiceAnswer(q.id, selectedById[q.id]);
+          const r = await api.practiceAnswer(q.id, selectedById[q.id], { wrongReview: runKind === 'wrong', fullPractice: isFullPractice && runKind !== 'wrong' && !typeFilter });
           nextResults[q.id] = r;
         } catch (e) {
           const merged = { ...resultById, ...nextResults };
@@ -1057,7 +1074,7 @@ export default function PracticeSession() {
 
   // Tiêu đề thanh đầu trang 2 hàng: dòng chính 1 dòng (không gãy), dòng phụ
   // nhỏ bên dưới. Badge "Đã làm" bỏ khỏi đầu trang (đã có ở thanh dưới).
-  const headTitle = isFullPractice ? 'Luyện cả đề' : isIelts ? partLabel(part, exam) : `Part ${part}`;
+  const headTitle = wrongOnlyAttemptId && runKind === 'wrong' ? 'Ôn câu sai của bài thi thử' : isFullPractice ? 'Luyện cả đề' : isIelts ? partLabel(part, exam) : `Part ${part}`;
   const headSub = isFullPractice
     ? `${visibleQuestions.length} câu · không bấm giờ${typeFilter ? ` · ${questionTypeName(typeFilter)}` : ''}`
     : isIelts
@@ -1083,17 +1100,17 @@ export default function PracticeSession() {
               ? <> • Còn {summary.wrongIds.length} câu sai/chưa làm</>
               : <> • Không còn câu sai 🎉</>}
           </p>
-          {summary.kind === 'full' && summary.complete && testSetId && !isFullPractice && !typeFilter && (
+          {summary.kind === 'full' && summary.complete && testSetId && !typeFilter && !typeFilteredRunRef.current && (
             <p className="muted">
               {recordingCompletion
                 ? 'Đang lưu lượt luyện…'
                 : summary.recordedRuns
-                  ? `Đã lưu lượt luyện này • Tổng cộng ${summary.recordedRuns} lần`
+                  ? `Đã lưu lượt luyện ${isFullPractice ? 'cả đề' : 'này'} • Tổng cộng ${summary.recordedRuns} lần`
                   : completionError || 'Đang lưu lượt luyện…'}
             </p>
           )}
-          {summary.kind === 'full' && summary.complete && typeFilter && (
-            <p className="muted">Đây là lượt luyện theo dạng câu hỏi nên không tính vào số lần luyện trọn {isIelts ? partLabel(part, exam) : `Part ${part}`}.</p>
+          {summary.kind === 'full' && summary.complete && (typeFilter || typeFilteredRunRef.current) && (
+            <p className="muted">Đây là lượt luyện theo dạng câu hỏi nên không tính vào số lần luyện trọn {isFullPractice ? 'cả đề' : isIelts ? partLabel(part, exam) : `Part ${part}`}.</p>
           )}
           {scheduleSessionId && isIelts && summary.kind === 'full' && (
             <p>{scheduleSaved
@@ -1136,7 +1153,7 @@ export default function PracticeSession() {
             {isIelts && (
               <label style={{ display: 'inline-flex', alignItems: 'center', gap: '.4rem', fontWeight: 500 }}>
                 Dạng:
-                <select value={typeFilter} disabled={finished || runKind === 'wrong'} onChange={e => setTypeFilter(e.target.value)} aria-label="Lọc theo dạng câu hỏi">
+                <select value={typeFilter} disabled={finished || runKind === 'wrong'} onChange={e => { if (e.target.value) typeFilteredRunRef.current = true; setTypeFilter(e.target.value); }} aria-label="Lọc theo dạng câu hỏi">
                   <option value="">Tất cả các dạng</option>
                   {availableTypes.map(t => (
                     <option key={t} value={t}>{questionTypeName(t)}</option>
@@ -1248,7 +1265,7 @@ export default function PracticeSession() {
           {isIelts && (
             <label className="room-side-filter">
               Dạng:
-              <select value={typeFilter} disabled={finished || runKind === 'wrong'} onChange={e => setTypeFilter(e.target.value)} aria-label="Lọc theo dạng câu hỏi">
+              <select value={typeFilter} disabled={finished || runKind === 'wrong'} onChange={e => { if (e.target.value) typeFilteredRunRef.current = true; setTypeFilter(e.target.value); }} aria-label="Lọc theo dạng câu hỏi">
                 <option value="">Tất cả các dạng</option>
                 {availableTypes.map(t => (
                   <option key={t} value={t}>{questionTypeName(t)}</option>

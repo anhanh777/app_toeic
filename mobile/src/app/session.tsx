@@ -247,7 +247,7 @@ function newPracticeRunKey(): string {
 }
 
 export default function PracticeSessionScreen() {
-  const params = useLocalSearchParams<{ part?: string; testSetId?: string; exam?: string }>();
+  const params = useLocalSearchParams<{ part?: string; testSetId?: string; exam?: string; attemptId?: string; wrongOnly?: string }>();
   const { exam: ctxExam } = useExam();
   const { colors } = useTheme();
   const { scaled } = useTextSize();
@@ -255,7 +255,10 @@ export default function PracticeSessionScreen() {
   const { width } = useWindowDimensions();
   const columns = columnsForWidth(width);
 
-  const part = Number(params.part || 5);
+  const isFullPractice = params.part === 'all';
+  const part = isFullPractice ? 0 : Number(params.part || 5);
+  const attemptIdNum = Number(params.attemptId || 0);
+  const wrongOnlyAttemptId = params.wrongOnly === '1' && attemptIdNum > 0 ? attemptIdNum : null;
   const qExam = params.exam;
   const exam: ExamId = qExam === 'ielts' || qExam === 'toeic' ? qExam : ctxExam ?? 'toeic';
   const isIelts = exam === 'ielts';
@@ -295,13 +298,13 @@ export default function PracticeSessionScreen() {
   // Đổi Part/đề/kỳ thi: reset toàn bộ state của buổi luyện ngay trong
   // lúc render (pattern "adjusting state when props change"); việc tải
   // câu hỏi nằm trong effect bên dưới.
-  const sessionKey = `${part}|${testSetId ?? ''}|${exam}`;
+  const sessionKey = `${part}|${testSetId ?? ''}|${exam}|${wrongOnlyAttemptId ?? ''}`;
   const [prevSessionKey, setPrevSessionKey] = useState(sessionKey);
   if (prevSessionKey !== sessionKey) {
     setPrevSessionKey(sessionKey);
     setLoading(true);
     // Part đọc (5–7) không có audio cấp Part nên coi như đã tải xong.
-    setPartMediaLoaded(part > 4);
+    setPartMediaLoaded(part > 4 && !isFullPractice);
     setQuestions([]);
     setSelectedById({});
     setResultById({});
@@ -332,23 +335,31 @@ export default function PracticeSessionScreen() {
         .catch(() => setPartMedia({}))
         .finally(() => setPartMediaLoaded(true));
     }
-    api
-      .questionsAll(part, testSetId, exam)
-      .then(setQuestions)
+    const loadQuestions = api.questionsAll(isFullPractice ? undefined : part, testSetId, exam).then(setQuestions);
+    const loadWrong = wrongOnlyAttemptId
+      ? api.testResult(wrongOnlyAttemptId).then((r) => {
+          const ids = (r.detail ?? []).filter((d) => d.correct !== true).map((d) => d.questionId);
+          setActiveQuestionIds(ids.length ? ids : (r.wrongQuestionIds ?? []));
+          setRunKind('wrong');
+        })
+      : Promise.resolve();
+    Promise.all([loadQuestions, loadWrong])
       .catch((e) => setError(e instanceof Error ? e.message : String(e)))
       .finally(() => setLoading(false));
-  }, [part, testSetId, exam]);
+  }, [part, testSetId, exam, isFullPractice, wrongOnlyAttemptId]);
 
-  const isListening = part <= 4;
+  const isListening = !isFullPractice && part <= 4;
   const usePartAudio = isListening && !!testSetId && !!partMedia[part];
   const ieltsNoAudio =
-    isIelts && isListening && partMediaLoaded && !partMedia[part] && !questions.some((q) => q.audioUrl);
+    isIelts && partMediaLoaded && !questions.some((q) => q.audioUrl) &&
+    (isFullPractice ? ![1, 2, 3, 4].some((pp) => partMedia[pp]) : isListening && !partMedia[part]);
   // TOEIC: Part thiếu audio cũng chỉ báo 1 lần ở đầu Part (như IELTS),
   // không vẽ hộp "chưa có audio" trong từng câu nữa (QuestionView chỉ
   // vẽ player khi có file thật). Chỉ báo khi đã biết rõ đề (testSetId):
   // luyện toàn ngân hàng thì không biết audio của từng đề.
   const toeicNoAudio =
-    !isIelts && isListening && !!testSetId && partMediaLoaded && !partMedia[part] && !questions.some((q) => q.audioUrl);
+    !isIelts && !!testSetId && partMediaLoaded && !questions.some((q) => q.audioUrl) &&
+    (isFullPractice ? ![1, 2, 3, 4].some((pp) => partMedia[pp]) : isListening && !partMedia[part]);
   const noAudio = ieltsNoAudio || toeicNoAudio;
 
   const visibleQuestions = useMemo(
@@ -409,9 +420,9 @@ export default function PracticeSessionScreen() {
 
   // Callback ổn định (dùng ref đọc state mới nhất) để QuestionView memo
   // không bị phá mỗi lần parent re-render.
-  const stateRef = useRef({ selectedById, resultById, questions: visibleQuestions, gradingMode, nById, runKind });
+  const stateRef = useRef({ selectedById, resultById, questions: visibleQuestions, gradingMode, nById, runKind, isFullPractice });
   useEffect(() => {
-    stateRef.current = { selectedById, resultById, questions: visibleQuestions, gradingMode, nById, runKind };
+    stateRef.current = { selectedById, resultById, questions: visibleQuestions, gradingMode, nById, runKind, isFullPractice };
   });
 
   const handleSelect = useCallback((id: string, v: string) => {
@@ -456,7 +467,7 @@ export default function PracticeSessionScreen() {
 
   const handleSubmit = useCallback(
     async (id: string) => {
-      const { selectedById: sel, resultById: res, questions: qs, gradingMode: mode, runKind: kind } = stateRef.current;
+      const { selectedById: sel, resultById: res, questions: qs, gradingMode: mode, runKind: kind, isFullPractice: full } = stateRef.current;
       // Chế độ nộp tất cả: không có chấm từng câu (nút nộp từng câu đã ẩn).
       if (mode === 'submit-all') return;
       const q = qs.find((x) => x.id === id);
@@ -468,7 +479,7 @@ export default function PracticeSessionScreen() {
       }
       try {
         setSubmittingId(q.id);
-        const r = await api.practiceAnswer(q.id, selected, { wrongReview: kind === 'wrong' });
+        const r = await api.practiceAnswer(q.id, selected, { wrongReview: kind === 'wrong', fullPractice: full && kind !== 'wrong' });
         const nextResults = { ...res, [q.id]: r };
         setResultById((m) => ({ ...m, [q.id]: r }));
         if (qs.length > 0 && qs.every((item) => nextResults[item.id])) {
@@ -490,7 +501,7 @@ export default function PracticeSessionScreen() {
   // chừng khi chấm thì dừng; câu đã chấm giữ nguyên kết quả.
   const handleSubmitAll = useCallback(async () => {
     const doSubmit = async () => {
-      const { selectedById: sel, resultById: res, questions: qs, nById: nums, runKind: kind } = stateRef.current;
+      const { selectedById: sel, resultById: res, questions: qs, nById: nums, runKind: kind, isFullPractice: full } = stateRef.current;
       const nextResults = { ...res };
       // (a) Kiểm tra giới hạn từ cho MỌI câu điền từ đã làm — lỗi thì
       // dừng, chưa nộp gì cả.
@@ -521,7 +532,7 @@ export default function PracticeSessionScreen() {
           const v = sel[q.id];
           if (!v || res[q.id]) continue;
           try {
-            const r = await api.practiceAnswer(q.id, v);
+            const r = await api.practiceAnswer(q.id, v, { wrongReview: kind === 'wrong', fullPractice: full && kind !== 'wrong' });
             nextResults[q.id] = r;
             setResultById((m) => ({ ...m, [q.id]: r }));
             done += 1;
@@ -669,8 +680,9 @@ export default function PracticeSessionScreen() {
   const exit = useCallback(() => {
     // Thoat ra danh sach chon de cua Part dang luyen (nhu web), khong
     // quay lai chi tiet de vua lam keo bam Part lai vao dung de cu.
-    router.replace({ pathname: '/part-sets', params: { part: String(part), exam } });
-  }, [part, exam]);
+    if (isFullPractice) router.replace('/practice');
+    else router.replace({ pathname: '/part-sets', params: { part: String(part), exam } });
+  }, [part, exam, isFullPractice]);
 
   const renderQuestion = useCallback(
     (q: Question, n: number, label: string) => {
@@ -699,7 +711,7 @@ export default function PracticeSessionScreen() {
           causeLogged={!!causeById[q.id]}
           onCauseLogged={handleCauseLogged}
           hideText={hideText}
-          isListening={isListening}
+          isListening={q.part <= 4}
           usePartAudio={usePartAudio}
           audioUrl={q.audioUrl || partMedia[q.part]}
           onAudioError={handleAudioError}
@@ -712,7 +724,7 @@ export default function PracticeSessionScreen() {
     [
       exam, selectedById, resultById, guessedById, causeById, headingCounts,
       handleSelect, handleSubmit, handleGuessedChange, handleCauseLogged,
-      handleAudioError, isListening, usePartAudio, partMedia,
+      handleAudioError, usePartAudio, partMedia,
       gradingMode, submittedAll, submittingId,
     ],
   );
@@ -785,6 +797,9 @@ export default function PracticeSessionScreen() {
     [colors, columns, exam, renderQuestion, resultById, scrollToQuestion, selectedById],
   );
 
+  const audioParts = isFullPractice
+    ? [1, 2, 3, 4].filter((pp) => partMedia[pp] && visibleQuestions.some((q) => q.part === pp))
+    : usePartAudio ? [part] : [];
   const pad = horizontalPadding(width);
   // Khoảng cách trên cùng tường minh (như màn Thi thử): header không
   // được vẽ lấn lên status bar — lấy max của inset hệ thống và chiều
@@ -792,7 +807,7 @@ export default function PracticeSessionScreen() {
   const insets = useSafeAreaInsets();
   const topPad = Math.max(insets.top, StatusBar.currentHeight ?? 0) + SPACING.md;
 
-  if (loading || (isListening && !!testSetId && !partMediaLoaded)) {
+  if (loading || ((isListening || isFullPractice) && !!testSetId && !partMediaLoaded)) {
     return (
       <SafeAreaView style={[styles.safe, { backgroundColor: colors.background }]}>
         <LoadingLine location="page" text="Đang tải câu hỏi…" />
@@ -806,7 +821,7 @@ export default function PracticeSessionScreen() {
         <View style={[styles.center, { paddingHorizontal: pad }]}>
           {error ? <Text style={{ color: colors.danger, fontSize: scaled(15) }}>{error}</Text> : null}
           <Text style={{ color: colors.text, fontSize: scaled(16), textAlign: 'center' }}>
-            Chưa có câu hỏi cho {isIelts ? partLabel(part, exam) : `Part ${part}`} này.
+            {isFullPractice ? 'Chưa có câu hỏi trong đề này.' : `Chưa có câu hỏi cho ${isIelts ? partLabel(part, exam) : `Part ${part}`} này.`}
           </Text>
           <Pressable style={[styles.button, { backgroundColor: colors.accent }, themedButton(colors)]} onPress={exit}>
             <Text style={[styles.buttonText, { color: colors.onAccent, fontSize: scaled(14) }]}>Quay lại</Text>
@@ -816,14 +831,14 @@ export default function PracticeSessionScreen() {
     );
   }
 
-  const retryLabel = isIelts ? `Làm lại ${partLabel(part, exam)}` : `Làm lại Part ${part}`;
+  const retryLabel = isFullPractice ? 'Làm lại cả đề' : isIelts ? `Làm lại ${partLabel(part, exam)}` : `Làm lại Part ${part}`;
   const renderSummary = () => {
     if (!finished || !summary) return null;
     const percent = summary.total ? Math.round((summary.correct / summary.total) * 100) : 0;
     const title = summary.kind === 'wrong'
       ? 'Hoàn thành ôn câu sai!'
       : summary.complete
-        ? `Hoàn thành ${isIelts ? partLabel(part, exam) : `Part ${part}`}!`
+        ? `Hoàn thành ${isFullPractice ? 'cả đề' : isIelts ? partLabel(part, exam) : `Part ${part}`}!`
         : 'Kết quả tạm thời';
     return (
       <View style={[styles.summaryCard, { backgroundColor: colors.surface, borderColor: colors.border }, themedCard(colors, 'hero')]}>
@@ -844,7 +859,7 @@ export default function PracticeSessionScreen() {
             {recordingCompletion
               ? 'Đang lưu lượt luyện…'
               : summary.recordedRuns
-                ? `Đã lưu lượt luyện này • Tổng cộng ${summary.recordedRuns} lần`
+                ? `Đã lưu lượt luyện ${isFullPractice ? 'cả đề' : 'này'} • Tổng cộng ${summary.recordedRuns} lần`
                 : completionError || 'Đang lưu lượt luyện…'}
           </Text>
         ) : null}
@@ -908,9 +923,13 @@ export default function PracticeSessionScreen() {
                   { color: colors.examBlue, fontSize: scaled(18), textTransform: 'uppercase' },
                 ]}
               >
-                {isIelts
-                  ? `${partLabel(part, exam)} — ${part <= 4 ? 'Listening' : 'Reading'}`
-                  : partName(part)}
+                {wrongOnlyAttemptId && runKind === 'wrong'
+                  ? 'Ôn câu sai của bài thi thử'
+                  : isFullPractice
+                    ? 'Luyện cả đề'
+                    : isIelts
+                      ? `${partLabel(part, exam)} — ${part <= 4 ? 'Listening' : 'Reading'}`
+                      : partName(part)}
               </Text>
             </View>
           </View>
@@ -976,29 +995,17 @@ export default function PracticeSessionScreen() {
             /* hàng chưa render — bỏ qua, người dùng tự cuộn */
           }}
           ListHeaderComponent={
-            finished && summary ? (
+            finished && summary || audioParts.length || noAudio ? (
               <View style={styles.listHead}>
-                {renderSummary()}
-                {usePartAudio ? (
-                  <>
-                    <AudioPlayer audioUrl={partMedia[part]} stopKey={`part-${part}`} onError={handleAudioError} />
+                {finished && summary ? renderSummary() : null}
+                {audioParts.map((pp) => (
+                  <View key={pp} style={styles.listHead}>
+                    <AudioPlayer audioUrl={partMedia[pp]} stopKey={`part-${pp}`} onError={handleAudioError} />
                     <Text style={[styles.line, { color: colors.muted, fontSize: scaled(14) }]}>
-                      🎧 Nghe cả {isIelts ? `Section ${part}` : `Part ${part}`}
+                      🎧 Nghe cả {isIelts ? `Section ${pp}` : `Part ${pp}`}{finished ? '' : ' — bấm 1 lần rồi làm hết các câu trong lúc nghe.'}
                     </Text>
-                  </>
-                ) : null}
-              </View>
-            ) : usePartAudio || noAudio ? (
-              <View style={styles.listHead}>
-                {usePartAudio ? (
-                  <>
-                    <AudioPlayer audioUrl={partMedia[part]} stopKey={`part-${part}`} onError={handleAudioError} />
-                    <Text style={[styles.line, { color: colors.muted, fontSize: scaled(14) }]}>
-                      🎧 Nghe cả {isIelts ? `Section ${part}` : `Part ${part}`} — bấm 1 lần rồi làm hết các câu của{' '}
-                      {isIelts ? 'Section' : 'Part'} trong lúc nghe.
-                    </Text>
-                  </>
-                ) : null}
+                  </View>
+                ))}
                 {ieltsNoAudio ? (
                   <Text style={[styles.line, { color: colors.muted, fontSize: scaled(14) }]}>
                     📌 Bộ đề mẫu chưa có audio — bạn vẫn làm bài bình thường.
@@ -1006,7 +1013,7 @@ export default function PracticeSessionScreen() {
                 ) : null}
                 {toeicNoAudio ? (
                   <Text style={[styles.line, { color: colors.muted, fontSize: scaled(14) }]}>
-                    📌 Part này chưa có file audio — bạn vẫn làm bài bình thường.
+                    📌 Đề này chưa có file audio — bạn vẫn làm bài bình thường.
                   </Text>
                 ) : null}
               </View>

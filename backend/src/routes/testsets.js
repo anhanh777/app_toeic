@@ -48,9 +48,8 @@ function progressFor(user, testSet) {
   if (!user) return null;
   const byPartRows = db.getUserProgressByTestSet(user.id, testSet.id);
   const byPartMap = new Map(byPartRows.map((r) => [r.part, r]));
-  const practiceMap = new Map(
-    db.getPracticeSessionStatsByTestSet(user.id, testSet.id).map((r) => [r.part, r])
-  );
+  const practiceStats = db.getPracticeStatsByTestSet(user.id, testSet.id);
+  const practiceMap = new Map(practiceStats.byPart.map((r) => [r.part, r]));
   // Tien do dem theo ROW (answered = so row cau hoi da tra loi) nen mau so
   // cung phai la so row — lay tu countByPartForTestSet. Chi them truong
   // `total` cho de IELTS (de TOEIC: parts van la so row nen frontend dung
@@ -89,7 +88,16 @@ function progressFor(user, testSet) {
   // doc 2 ten nay (interface TestSetProgress) — truoc day backend chi tra
   // `answered`/`correct` nen tien do "Da lam x/y cau" luon hien 0 o moi
   // client. Giu ca 2 ten de tuong thich.
-  return { byPart, answered, correct, answeredTotal: answered, correctTotal: correct, total: testSet.totalQuestions };
+  return {
+    byPart,
+    answered,
+    correct,
+    answeredTotal: answered,
+    correctTotal: correct,
+    total: testSet.totalQuestions,
+    fullPractice: { ...practiceStats.fullPractice, total: testSet.totalQuestions },
+    mock: db.getMockStatsByTestSet(user.id, testSet.id),
+  };
 }
 
 function serializeTestSet(testSet, user) {

@@ -8,7 +8,7 @@ import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-na
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { api, type TestSet } from '../../api';
 import { useExam } from '../../exam';
-import { partLabel, partNameFor, practicePartStatus, practiceSetSummary } from '../../lib';
+import { fullPracticeSummary, mockSummary, partLabel, partNameFor, practicePartStatus, practiceSetSummary } from '../../lib';
 import { CARD_PADDING, horizontalPadding, MAX_CONTENT_WIDTH, RADIUS, SPACING } from '../../layout';
 import { themedBarTrack, themedCard, themedChip, themedButton, useTextSize, useTheme } from '../../theme';
 import { BackButton } from '../../components/BackButton';
@@ -105,6 +105,10 @@ export default function TestSetDetailScreen() {
     },
     [ts, ex],
   );
+  const goFullPractice = useCallback(() => {
+    if (!ts) return;
+    router.push({ pathname: '/session', params: { testSetId: ts.id, part: 'all', exam: ex } });
+  }, [ts, ex]);
   const goMock = useCallback(() => {
     if (!ts) return;
     router.push({ pathname: '/mock', params: { testSetId: ts.id, exam: ex } });
@@ -223,17 +227,21 @@ export default function TestSetDetailScreen() {
               <Text style={[styles.line, { color: colors.accent, fontWeight: '700', fontSize: scaled(14) }]}>
                 {practiceSetSummary(ts, ex)}
               </Text>
+              <Text style={[styles.line, { color: colors.text, fontWeight: '600', fontSize: scaled(14) }]}>
+                {fullPracticeSummary(ts) ?? '📝 Chưa luyện cả đề'}
+              </Text>
+              <Text style={[styles.line, { color: colors.text, fontWeight: '600', fontSize: scaled(14) }]}>
+                {mockSummary(ts, ex) ?? '🏆 Chưa thi thử cả đề'}
+              </Text>
               {isIelts && lr ? (
                 <Text style={[styles.line, { color: colors.muted, fontSize: scaled(14) }]}>
                   🎧 Listening {lr.listening.answered}/{lr.listening.total} câu · 📖 Reading {lr.reading.answered}/
                   {lr.reading.total} câu
                 </Text>
               ) : null}
-              {isIelts ? (
-                <Text style={[styles.line, { color: colors.muted, fontSize: scaled(14) }]}>
-                  ⏱️ Thi thử {fullMinutes} phút · Luyện tập không bấm giờ
-                </Text>
-              ) : null}
+              <Text style={[styles.line, { color: colors.muted, fontSize: scaled(14) }]}>
+                ⏱️ Thi thử {fullMinutes} phút · Luyện cả đề không bấm giờ, chấm + giải thích ngay
+              </Text>
               {ts.missing.length > 0 ? (
                 <View style={[styles.warnBox, { backgroundColor: colors.amberBg }]}>
                   <Text style={[styles.line, { color: colors.amber, fontSize: scaled(14) }]}>
@@ -245,10 +253,18 @@ export default function TestSetDetailScreen() {
               <Pressable
                 style={[styles.button, { backgroundColor: colors.accent }, !ts.totalQuestions && styles.disabled, themedButton(colors)]}
                 disabled={!ts.totalQuestions}
-                onPress={goMock}
+                onPress={goFullPractice}
               >
                 <Text style={[styles.buttonText, { color: colors.onAccent, fontSize: scaled(14) }]}>
-                  {/* Chữ 15 ở cỡ Rất lớn vỡ 2 dòng nên giảm còn 14. */}
+                  📝 Luyện cả đề ({ts.totalQuestions} câu · không bấm giờ)
+                </Text>
+              </Pressable>
+              <Pressable
+                style={[styles.button, { backgroundColor: colors.surfaceMuted }, !ts.totalQuestions && styles.disabled, themedButton(colors)]}
+                disabled={!ts.totalQuestions}
+                onPress={goMock}
+              >
+                <Text style={[styles.buttonText, { color: colors.text, fontSize: scaled(14) }]}>
                   🏆 Thi thử cả đề ({ts.totalQuestions} câu · {fullMinutes} phút)
                 </Text>
               </Pressable>
