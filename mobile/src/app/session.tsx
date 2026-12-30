@@ -57,9 +57,9 @@ type Row =
  * cùng passageText) — đoạn chỉ hiện 1 lần. Số n là SỐ THẬT trong đề;
  * câu gộp list_selection chiếm 2–3 số nên label hiển thị dạng khoảng
  * "11–12". */
-function groupBlocks(questions: Question[], exam: ExamId): Block[] {
+function groupBlocks(questions: Question[], exam: ExamId, allQuestions: Question[] = questions): Block[] {
   const blocks: Block[] = [];
-  const paperNumbers = paperNumbersFor(exam, questions);
+  const paperNumbers = paperNumbersFor(exam, allQuestions);
   questions.forEach((q) => {
     const { n, label } = paperNumbers.get(q.id) ?? { n: realQuestionNumber(exam, q.part, 1), label: `${realQuestionNumber(exam, q.part, 1)}` };
     const last = blocks[blocks.length - 1];
@@ -233,6 +233,19 @@ function buildRows(blocks: Block[], columns: 1 | 2, exam: ExamId): { rows: Row[]
   return { rows, rowByQuestionId };
 }
 
+type PracticeSummary = {
+  kind: 'full' | 'wrong';
+  correct: number;
+  total: number;
+  wrongIds: string[];
+  complete: boolean;
+  recordedRuns?: number;
+};
+
+function newPracticeRunKey(): string {
+  return `run-${Date.now()}-${Math.random().toString(36).slice(2)}-${Math.random().toString(36).slice(2)}`;
+}
+
 export default function PracticeSessionScreen() {
   const params = useLocalSearchParams<{ part?: string; testSetId?: string; exam?: string }>();
   const { exam: ctxExam } = useExam();
@@ -261,8 +274,15 @@ export default function PracticeSessionScreen() {
   const [causeById, setCauseById] = useState<Record<string, string>>({});
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
-  const [score, setScore] = useState({ correct: 0, done: 0 });
   const [finished, setFinished] = useState(false);
+  const [runKind, setRunKind] = useState<'full' | 'wrong'>('full');
+  const [activeQuestionIds, setActiveQuestionIds] = useState<string[] | null>(null);
+  const [summary, setSummary] = useState<PracticeSummary | null>(null);
+  const [recordingCompletion, setRecordingCompletion] = useState(false);
+  const [completionError, setCompletionError] = useState('');
+  const runKeyRef = useRef(newPracticeRunKey());
+  const completionAttemptedKeyRef = useRef('');
+  const startedAtRef = useRef(0);
   // Chế độ chấm: 'instant' = chấm từng câu ngay khi nộp (mặc định, như
   // cũ); 'submit-all' = làm hết rồi nộp 1 lần. Khóa khi đã chọn đáp án
   // câu đầu tiên — không đổi chế độ giữa buổi luyện.
@@ -287,13 +307,22 @@ export default function PracticeSessionScreen() {
     setResultById({});
     setGuessedById({});
     setCauseById({});
-    setScore({ correct: 0, done: 0 });
     setFinished(false);
+    setRunKind('full');
+    setActiveQuestionIds(null);
+    setSummary(null);
+    setCompletionError('');
     setGradingMode('instant');
     setSubmittedAll(false);
     setError(null);
     setTestSetTitle('');
   }
+
+  useEffect(() => {
+    runKeyRef.current = newPracticeRunKey();
+    completionAttemptedKeyRef.current = '';
+    startedAtRef.current = Date.now();
+  }, [sessionKey]);
 
   useEffect(() => {
     if (testSetId) api.testSet(testSetId).then((t) => setTestSetTitle(t.title)).catch(() => undefined);
@@ -322,21 +351,35 @@ export default function PracticeSessionScreen() {
     !isIelts && isListening && !!testSetId && partMediaLoaded && !partMedia[part] && !questions.some((q) => q.audioUrl);
   const noAudio = ieltsNoAudio || toeicNoAudio;
 
-  const blocks = useMemo(() => groupBlocks(questions, exam), [questions, exam]);
+  const visibleQuestions = useMemo(
+    () => (activeQuestionIds && !finished
+      ? questions.filter((q) => activeQuestionIds.includes(q.id))
+      : questions),
+    [questions, activeQuestionIds, finished],
+  );
+  const score = useMemo(() => ({
+    correct: visibleQuestions.filter((q) => resultById[q.id]?.correct).length,
+    done: submittedAll ? visibleQuestions.length : visibleQuestions.filter((q) => resultById[q.id]).length,
+  }), [visibleQuestions, resultById, submittedAll]);
+
+  const blocks = useMemo(
+    () => groupBlocks(visibleQuestions, exam, questions),
+    [visibleQuestions, exam, questions],
+  );
   const { rows, rowByQuestionId } = useMemo(() => buildRows(blocks, columns, exam), [blocks, columns, exam]);
 
   // Đếm số lần mỗi tiêu đề được chọn (matching_headings) để cảnh báo khi
   // 2 câu trong cùng 1 passage chọn trùng 1 tiêu đề.
   const headingCounts = useMemo(() => {
     const counts: Record<string, number> = {};
-    questions.forEach((q) => {
+    visibleQuestions.forEach((q) => {
       if (q.questionType === 'matching_headings') {
         const v = selectedById[q.id];
         if (v) counts[v] = (counts[v] ?? 0) + 1;
       }
     });
     return counts;
-  }, [questions, selectedById]);
+  }, [visibleQuestions, selectedById]);
 
   // Số câu theo số thật (cho chip Part 6 bấm để tới câu hỏi).
   const idByNum = useMemo(() => {
@@ -358,17 +401,17 @@ export default function PracticeSessionScreen() {
 
   // Số câu đã chọn đáp án (cho nút "Nộp tất cả").
   const answeredCount = useMemo(
-    () => questions.filter((q) => selectedById[q.id]).length,
-    [questions, selectedById],
+    () => visibleQuestions.filter((q) => selectedById[q.id]).length,
+    [visibleQuestions, selectedById],
   );
   // Khóa chọn chế độ chấm khi đã chọn đáp án câu đầu tiên.
-  const modeLocked = Object.keys(selectedById).length > 0;
+  const modeLocked = finished || runKind === 'wrong' || visibleQuestions.some((q) => selectedById[q.id]);
 
   // Callback ổn định (dùng ref đọc state mới nhất) để QuestionView memo
   // không bị phá mỗi lần parent re-render.
-  const stateRef = useRef({ selectedById, resultById, questions, gradingMode, nById });
+  const stateRef = useRef({ selectedById, resultById, questions: visibleQuestions, gradingMode, nById, runKind });
   useEffect(() => {
-    stateRef.current = { selectedById, resultById, questions, gradingMode, nById };
+    stateRef.current = { selectedById, resultById, questions: visibleQuestions, gradingMode, nById, runKind };
   });
 
   const handleSelect = useCallback((id: string, v: string) => {
@@ -384,9 +427,36 @@ export default function PracticeSessionScreen() {
     setError(e instanceof Error ? e.message : String(e));
   }, []);
 
+  const buildSummary = useCallback((
+    kind: 'full' | 'wrong',
+    qs: Question[],
+    results: Record<string, AnswerResult> = resultById,
+    submitted = submittedAll,
+  ): PracticeSummary => {
+    const wrongIds = qs.filter((q) => !results[q.id]?.correct).map((q) => q.id);
+    const done = submitted ? qs.length : qs.filter((q) => results[q.id]).length;
+    return {
+      kind,
+      correct: qs.filter((q) => results[q.id]?.correct).length,
+      total: qs.length,
+      wrongIds,
+      complete: qs.length > 0 && done >= qs.length,
+    };
+  }, [resultById, submittedAll]);
+
+  const showSummary = useCallback((
+    kind: 'full' | 'wrong',
+    qs: Question[],
+    results?: Record<string, AnswerResult>,
+    submitted?: boolean,
+  ) => {
+    setSummary(buildSummary(kind, qs, results, submitted));
+    setFinished(true);
+  }, [buildSummary]);
+
   const handleSubmit = useCallback(
     async (id: string) => {
-      const { selectedById: sel, resultById: res, questions: qs, gradingMode: mode } = stateRef.current;
+      const { selectedById: sel, resultById: res, questions: qs, gradingMode: mode, runKind: kind } = stateRef.current;
       // Chế độ nộp tất cả: không có chấm từng câu (nút nộp từng câu đã ẩn).
       if (mode === 'submit-all') return;
       const q = qs.find((x) => x.id === id);
@@ -398,16 +468,19 @@ export default function PracticeSessionScreen() {
       }
       try {
         setSubmittingId(q.id);
-        const r = await api.practiceAnswer(q.id, selected);
+        const r = await api.practiceAnswer(q.id, selected, { wrongReview: kind === 'wrong' });
+        const nextResults = { ...res, [q.id]: r };
         setResultById((m) => ({ ...m, [q.id]: r }));
-        setScore((s) => ({ correct: s.correct + (r.correct ? 1 : 0), done: s.done + 1 }));
+        if (qs.length > 0 && qs.every((item) => nextResults[item.id])) {
+          showSummary(kind, qs, nextResults, false);
+        }
       } catch (e) {
         setError(e instanceof Error ? e.message : String(e));
       } finally {
         setSubmittingId(null);
       }
     },
-    [],
+    [showSummary],
   );
 
   // Nộp tất cả (chế độ 'submit-all'): kiểm tra giới hạn từ TRƯỚC cho
@@ -417,7 +490,8 @@ export default function PracticeSessionScreen() {
   // chừng khi chấm thì dừng; câu đã chấm giữ nguyên kết quả.
   const handleSubmitAll = useCallback(async () => {
     const doSubmit = async () => {
-      const { selectedById: sel, resultById: res, questions: qs, nById: nums } = stateRef.current;
+      const { selectedById: sel, resultById: res, questions: qs, nById: nums, runKind: kind } = stateRef.current;
+      const nextResults = { ...res };
       // (a) Kiểm tra giới hạn từ cho MỌI câu điền từ đã làm — lỗi thì
       // dừng, chưa nộp gì cả.
       for (const q of qs) {
@@ -435,13 +509,11 @@ export default function PracticeSessionScreen() {
       setSubmittingAll(true);
       setSubmitAllProgress({ done: 0, total: answeredCount });
       try {
-        let correct = 0;
         let done = 0;
         for (const q of qs) {
           const r = res[q.id];
           if (r) {
             done += 1;
-            if (r.correct) correct += 1;
           }
         }
         setSubmitAllProgress({ done, total: answeredCount });
@@ -450,14 +522,12 @@ export default function PracticeSessionScreen() {
           if (!v || res[q.id]) continue;
           try {
             const r = await api.practiceAnswer(q.id, v);
+            nextResults[q.id] = r;
             setResultById((m) => ({ ...m, [q.id]: r }));
-            correct += r.correct ? 1 : 0;
             done += 1;
-            setScore({ correct, done });
             setSubmitAllProgress({ done, total: answeredCount });
           } catch (e) {
             setError(e instanceof Error ? e.message : String(e));
-            setScore({ correct, done });
             return;
           }
         }
@@ -469,6 +539,7 @@ export default function PracticeSessionScreen() {
         if (v || res[q.id]) continue;
         try {
           const r = await api.practiceAnswer(q.id, '', { reveal: true });
+          nextResults[q.id] = r;
           setResultById((m) => ({ ...m, [q.id]: r }));
         } catch {
           // giữ nguyên "Chưa làm"
@@ -476,7 +547,7 @@ export default function PracticeSessionScreen() {
       }
       // (c) Xong: câu chưa làm tính là sai trong tổng số.
       setSubmittedAll(true);
-      setScore({ correct, done: qs.length });
+      showSummary(kind, qs, nextResults, true);
       } finally {
         setSubmittingAll(false);
         setSubmitAllProgress(null);
@@ -495,7 +566,87 @@ export default function PracticeSessionScreen() {
       if (!ok) return;
     }
     void doSubmit();
-  }, [confirm]);
+  }, [confirm, showSummary]);
+
+  useEffect(() => {
+    if (finished) {
+      try { listRef.current?.scrollToOffset({ offset: 0, animated: true }); } catch { /* bo qua */ }
+    }
+  }, [finished]);
+
+  const canRecordCompletion = !!(
+    summary?.kind === 'full' && summary.complete && testSetId
+  );
+
+  const recordCompletion = useCallback(async () => {
+    if (!canRecordCompletion || !testSetId) return;
+    const key = runKeyRef.current;
+    if (completionAttemptedKeyRef.current === key) return;
+    completionAttemptedKeyRef.current = key;
+    setRecordingCompletion(true);
+    setCompletionError('');
+    try {
+      const result = await api.completePracticeSession({
+        testSetId,
+        part,
+        exam,
+        unansweredIds: questions.filter((q) => !selectedById[q.id]).map((q) => q.id),
+        durationSec: Math.max(0, Math.round((Date.now() - startedAtRef.current) / 1000)),
+        idempotencyKey: key,
+      });
+      if (runKeyRef.current === key) {
+        setSummary((cur) => (cur ? { ...cur, recordedRuns: result.stats?.completedRuns } : cur));
+      }
+    } catch {
+      if (runKeyRef.current === key) {
+        completionAttemptedKeyRef.current = '';
+        setCompletionError('Chưa lưu được lượt luyện này. Bấm thử lưu lại nhé.');
+      }
+    } finally {
+      setRecordingCompletion(false);
+    }
+  }, [canRecordCompletion, testSetId, part, exam, questions, selectedById]);
+
+  useEffect(() => {
+    if (finished && canRecordCompletion) void recordCompletion();
+  }, [finished, canRecordCompletion, recordCompletion]);
+
+  const retryFullPart = useCallback(() => {
+    setSelectedById({});
+    setResultById({});
+    setGuessedById({});
+    setCauseById({});
+    setSubmittedAll(false);
+    setFinished(false);
+    setSummary(null);
+    setActiveQuestionIds(null);
+    setRunKind('full');
+    setCompletionError('');
+    runKeyRef.current = newPracticeRunKey();
+    completionAttemptedKeyRef.current = '';
+    startedAtRef.current = Date.now();
+    try { listRef.current?.scrollToOffset({ offset: 0, animated: true }); } catch { /* bo qua */ }
+  }, []);
+
+  const redoWrongQuestions = useCallback(() => {
+    const ids = summary?.wrongIds || [];
+    if (!ids.length) return;
+    const idSet = new Set(ids);
+    const drop = <T,>(record: Record<string, T>) => Object.fromEntries(
+      Object.entries(record).filter(([id]) => !idSet.has(id)),
+    ) as Record<string, T>;
+    setSelectedById(drop);
+    setResultById(drop);
+    setGuessedById(drop);
+    setCauseById(drop);
+    setActiveQuestionIds(ids);
+    setRunKind('wrong');
+    setGradingMode('instant');
+    setSubmittedAll(false);
+    setFinished(false);
+    setSummary(null);
+    try { listRef.current?.scrollToOffset({ offset: 0, animated: true }); } catch { /* bo qua */ }
+  }, [summary]);
 
   const scrollToQuestion = useCallback(
     (num: number) => {
@@ -665,48 +816,73 @@ export default function PracticeSessionScreen() {
     );
   }
 
-  if (finished) {
+  const retryLabel = isIelts ? `Làm lại ${partLabel(part, exam)}` : `Làm lại Part ${part}`;
+  const renderSummary = () => {
+    if (!finished || !summary) return null;
+    const percent = summary.total ? Math.round((summary.correct / summary.total) * 100) : 0;
+    const title = summary.kind === 'wrong'
+      ? 'Hoàn thành ôn câu sai!'
+      : summary.complete
+        ? `Hoàn thành ${isIelts ? partLabel(part, exam) : `Part ${part}`}!`
+        : 'Kết quả tạm thời';
     return (
-      <SafeAreaView style={[styles.safe, { backgroundColor: colors.background }]}>
-        <View style={[styles.center, { paddingHorizontal: pad }]}>
-          <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }, themedCard(colors, 'hero')]}>
-            <Text style={[styles.title, { color: colors.text, fontSize: scaled(22) }]}>Hoàn thành!</Text>
-            {testSetTitle ? (
-              <Text style={[styles.line, { color: colors.muted, fontSize: scaled(15) }]}>📚 {testSetTitle}</Text>
-            ) : null}
-            {/* Chữ 24 thay vì 28: "12/40 câu đúng" ở 28 vỡ 2 dòng trên màn 360dp, 35 ở mức Rất lớn càng vỡ */}
-            <Text style={[styles.big, { color: colors.text, fontSize: scaled(24) }]}>
-              {score.correct}/{score.done} câu đúng
-            </Text>
-            <Text style={[styles.line, { color: colors.muted, fontSize: scaled(15) }]}>
-              {score.done ? `Tỉ lệ đúng: ${Math.round((score.correct / score.done) * 100)}%` : ''}
-            </Text>
-            <View style={styles.btnRow}>
-              <Pressable style={[styles.button, styles.flexButton, { backgroundColor: colors.accent }, themedButton(colors)]} onPress={exit}>
-                <Text style={[styles.buttonText, { color: colors.onAccent, fontSize: scaled(14) }]}>
-                  'Chọn đề khác'
-                </Text>
-              </Pressable>
-              {score.done > score.correct ? (
-                <Pressable
-                  style={[styles.button, styles.flexButton, { backgroundColor: colors.surfaceMuted }]}
-                  onPress={() => router.push('/wrong')}
-                >
-                  <Text style={[styles.buttonText, { color: colors.text, fontSize: scaled(14) }]}>Ôn câu sai</Text>
-                </Pressable>
-              ) : null}
-              <Pressable
-                style={[styles.button, styles.flexButton, { backgroundColor: colors.surfaceMuted }]}
-                onPress={() => router.push('/')}
-              >
-                <Text style={[styles.buttonText, { color: colors.text, fontSize: scaled(14) }]}>Về trang chủ</Text>
-              </Pressable>
-            </View>
-          </View>
+      <View style={[styles.summaryCard, { backgroundColor: colors.surface, borderColor: colors.border }, themedCard(colors, 'hero')]}>
+        <Text style={[styles.title, { color: colors.text, fontSize: scaled(20) }]}>{title}</Text>
+        {testSetTitle ? (
+          <Text style={[styles.line, { color: colors.muted, fontSize: scaled(14) }]}>📚 {testSetTitle}</Text>
+        ) : null}
+        <Text style={[styles.big, { color: colors.text, fontSize: scaled(22) }]}>
+          {summary.correct}/{summary.total} câu đúng ({percent}%)
+        </Text>
+        <Text style={[styles.line, { color: colors.muted, fontSize: scaled(14) }]}>
+          {summary.wrongIds.length > 0
+            ? `Còn ${summary.wrongIds.length} câu sai/chưa làm`
+            : 'Không còn câu sai 🎉'}
+        </Text>
+        {summary.kind === 'full' && summary.complete && testSetId ? (
+          <Text style={[styles.line, { color: colors.muted, fontSize: scaled(14) }]}>
+            {recordingCompletion
+              ? 'Đang lưu lượt luyện…'
+              : summary.recordedRuns
+                ? `Đã lưu lượt luyện này • Tổng cộng ${summary.recordedRuns} lần`
+                : completionError || 'Đang lưu lượt luyện…'}
+          </Text>
+        ) : null}
+        <View style={styles.btnRow}>
+          {summary.wrongIds.length > 0 ? (
+            <Pressable style={[styles.button, styles.flexButton, { backgroundColor: colors.accent }, themedButton(colors)]} onPress={redoWrongQuestions}>
+              <Text style={[styles.buttonText, { color: colors.onAccent, fontSize: scaled(14) }]}>
+                Ôn câu sai ngay ({summary.wrongIds.length})
+              </Text>
+            </Pressable>
+          ) : null}
+          {!summary.complete ? (
+            <Pressable
+              style={[styles.button, styles.flexButton, { backgroundColor: colors.surfaceMuted }]}
+              onPress={() => { setFinished(false); setSummary(null); }}
+            >
+              <Text style={[styles.buttonText, { color: colors.text, fontSize: scaled(14) }]}>Tiếp tục làm</Text>
+            </Pressable>
+          ) : null}
+          <Pressable style={[styles.button, styles.flexButton, { backgroundColor: colors.surfaceMuted }]} onPress={retryFullPart}>
+            <Text style={[styles.buttonText, { color: colors.text, fontSize: scaled(14) }]}>{retryLabel}</Text>
+          </Pressable>
+          {completionError ? (
+            <Pressable
+              style={[styles.button, styles.flexButton, { backgroundColor: colors.surfaceMuted }, recordingCompletion && styles.disabled]}
+              disabled={recordingCompletion}
+              onPress={() => void recordCompletion()}
+            >
+              <Text style={[styles.buttonText, { color: colors.text, fontSize: scaled(14) }]}>Thử lưu lại</Text>
+            </Pressable>
+          ) : null}
+          <Pressable style={[styles.button, styles.flexButton, { backgroundColor: colors.surfaceMuted }]} onPress={exit}>
+            <Text style={[styles.buttonText, { color: colors.text, fontSize: scaled(14) }]}>Chọn đề khác</Text>
+          </Pressable>
         </View>
-      </SafeAreaView>
+      </View>
     );
-  }
+  };
 
   return (
     <SafeAreaView edges={['left', 'right', 'bottom']} style={[styles.safe, { backgroundColor: colors.background }]}>
@@ -739,7 +915,7 @@ export default function PracticeSessionScreen() {
             </View>
           </View>
           <Text style={[styles.badge, { color: colors.text, fontSize: scaled(14), borderColor: colors.border }, themedChip(colors)]}>
-            Đã làm {score.done}/{questions.length}
+            Đã làm {score.done}/{visibleQuestions.length}
           </Text>
         </View>
         {error ? <Text style={{ color: colors.danger, fontSize: scaled(14) }}>{error}</Text> : null}
@@ -800,7 +976,19 @@ export default function PracticeSessionScreen() {
             /* hàng chưa render — bỏ qua, người dùng tự cuộn */
           }}
           ListHeaderComponent={
-            usePartAudio || noAudio ? (
+            finished && summary ? (
+              <View style={styles.listHead}>
+                {renderSummary()}
+                {usePartAudio ? (
+                  <>
+                    <AudioPlayer audioUrl={partMedia[part]} stopKey={`part-${part}`} onError={handleAudioError} />
+                    <Text style={[styles.line, { color: colors.muted, fontSize: scaled(14) }]}>
+                      🎧 Nghe cả {isIelts ? `Section ${part}` : `Part ${part}`}
+                    </Text>
+                  </>
+                ) : null}
+              </View>
+            ) : usePartAudio || noAudio ? (
               <View style={styles.listHead}>
                 {usePartAudio ? (
                   <>
@@ -840,23 +1028,34 @@ export default function PracticeSessionScreen() {
               themedChip(colors),
             ]}
           >
-            Đã làm {score.done}/{questions.length} • Đúng {score.correct}
+            Đã làm {score.done}/{visibleQuestions.length} • Đúng {score.correct}
           </Text>
           <Pressable style={[styles.barButton, { borderColor: colors.border }]} onPress={exit}>
             <Text style={{ color: colors.text, fontSize: scaled(14) }}>← Thoát</Text>
           </Pressable>
-          {gradingMode === 'submit-all' && !submittedAll ? (
+          {finished && summary ? (
+            <>
+              {summary.wrongIds.length > 0 ? (
+                <Pressable style={[styles.barButton, { backgroundColor: colors.accent }, themedButton(colors)]} onPress={redoWrongQuestions}>
+                  <Text style={{ color: colors.onAccent, fontSize: scaled(14), fontWeight: '700' }}>Ôn câu sai ngay</Text>
+                </Pressable>
+              ) : null}
+              <Pressable style={[styles.barButton, { borderColor: colors.border }]} onPress={retryFullPart}>
+                <Text style={{ color: colors.text, fontSize: scaled(14), fontWeight: '700' }}>{retryLabel}</Text>
+              </Pressable>
+            </>
+          ) : gradingMode === 'submit-all' && !submittedAll ? (
             <Pressable
               style={[styles.barButton, { backgroundColor: colors.accent }, (answeredCount === 0 || submittingAll) && styles.disabled, themedButton(colors)]}
               disabled={answeredCount === 0 || submittingAll}
               onPress={handleSubmitAll}
             >
               <Text style={{ color: colors.onAccent, fontSize: scaled(14), fontWeight: '700' }}>
-                {submittingAll ? `Đang chấm…${submitAllProgress ? ` ${submitAllProgress.done}/${submitAllProgress.total}` : ''}` : `Nộp tất cả · ${answeredCount}/${questions.length} câu`}
+                {submittingAll ? `Đang chấm…${submitAllProgress ? ` ${submitAllProgress.done}/${submitAllProgress.total}` : ''}` : `Nộp tất cả · ${answeredCount}/${visibleQuestions.length} câu`}
               </Text>
             </Pressable>
           ) : (
-            <Pressable style={[styles.barButton, { backgroundColor: colors.accent }, themedButton(colors)]} onPress={() => setFinished(true)}>
+            <Pressable style={[styles.barButton, { backgroundColor: colors.accent }, themedButton(colors)]} onPress={() => showSummary(runKind, visibleQuestions)}>
               <Text style={{ color: colors.onAccent, fontSize: scaled(14), fontWeight: '700' }}>Xem kết quả</Text>
             </Pressable>
           )}
@@ -886,6 +1085,7 @@ const styles = StyleSheet.create({
   line: { flexWrap: 'wrap' },
   big: { fontWeight: '700', textAlign: 'center' },
   card: { borderWidth: 1, borderRadius: RADIUS.card, padding: SPACING.lg, gap: SPACING.md, width: '100%', alignItems: 'center' },
+  summaryCard: { borderWidth: 1, borderRadius: RADIUS.card, padding: SPACING.lg, gap: SPACING.sm, width: '100%' },
   btnRow: { flexDirection: 'row', gap: SPACING.md, width: '100%', flexWrap: 'wrap' },
   button: { borderRadius: RADIUS.button, paddingVertical: SPACING.md, paddingHorizontal: SPACING.lg, alignItems: 'center', minHeight: 48, justifyContent: 'center' },
   // 3 nút cuối ("Quay lại đề thi" / "Ôn câu sai" / "Về trang chủ") mà

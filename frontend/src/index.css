@@ -233,6 +233,11 @@ hr{border:none; border-top:1px solid var(--border); margin:1.2rem 0}
 .pick-box--selected span{color:var(--ink-soft)}
 .pick-box:disabled{opacity:.55; cursor:not-allowed}
 .pick-box:disabled:hover{border-color:var(--border)}
+.practice-summary{display:flex; align-items:center; justify-content:space-between; gap:1rem; flex-wrap:wrap; margin:0 0 1rem; scroll-margin-top:5rem}
+.practice-summary-main{min-width:min(100%, 320px)}
+.practice-summary-main h3{margin:0 0 .3rem}
+.practice-summary-main p{margin:.2rem 0}
+.practice-summary-actions{margin:0; justify-content:flex-end}
 .stat-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:.7rem; margin:.9rem 0}
 .stat-grid--2{grid-template-columns:repeat(2,1fr)}
 .stat-box{background:var(--surface-soft); border:1px solid var(--border); border-radius:16px; padding:.7rem .9rem}

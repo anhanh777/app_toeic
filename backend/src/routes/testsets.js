@@ -48,6 +48,9 @@ function progressFor(user, testSet) {
   if (!user) return null;
   const byPartRows = db.getUserProgressByTestSet(user.id, testSet.id);
   const byPartMap = new Map(byPartRows.map((r) => [r.part, r]));
+  const practiceMap = new Map(
+    db.getPracticeSessionStatsByTestSet(user.id, testSet.id).map((r) => [r.part, r])
+  );
   // Tien do dem theo ROW (answered = so row cau hoi da tra loi) nen mau so
   // cung phai la so row — lay tu countByPartForTestSet. Chi them truong
   // `total` cho de IELTS (de TOEIC: parts van la so row nen frontend dung
@@ -55,12 +58,30 @@ function progressFor(user, testSet) {
   const rowTotals = testSet.exam === 'ielts'
     ? new Map(db.countByPartForTestSet(testSet.id).map((c) => [c.part, c.count]))
     : null;
-  const byPart = PARTS.map((part) => ({
-    part,
-    answered: byPartMap.get(part)?.answered || 0,
-    correct: byPartMap.get(part)?.correct || 0,
-    ...(rowTotals ? { total: rowTotals.get(part) || 0 } : {}),
-  }));
+  const byPart = PARTS.map((part) => {
+    const practice = practiceMap.get(part);
+    return {
+      part,
+      answered: byPartMap.get(part)?.answered || 0,
+      correct: byPartMap.get(part)?.correct || 0,
+      ...(rowTotals ? { total: rowTotals.get(part) || 0 } : {}),
+      practice: practice ? {
+        completedRuns: practice.completedRuns,
+        latestCorrect: practice.latestCorrect,
+        latestTotal: practice.latestTotal,
+        latestCompletedAt: practice.latestCompletedAt,
+        bestPercent: practice.bestPercent,
+        inProgressAnswered: practice.inProgressAnswered,
+      } : {
+        completedRuns: 0,
+        latestCorrect: null,
+        latestTotal: null,
+        latestCompletedAt: null,
+        bestPercent: null,
+        inProgressAnswered: 0,
+      },
+    };
+  });
   const answered = byPart.reduce((s, p) => s + p.answered, 0);
   const correct = byPart.reduce((s, p) => s + p.correct, 0);
   // total = so row luu san (row-based, khong doi theo paper span).

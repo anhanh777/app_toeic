@@ -11,7 +11,7 @@ const { gradeTypedAnswer, isTypedType, gradeListSelection, isMultiAnswerType, pa
 const router = express.Router();
 
 router.post('/practice/answer', authMiddleware, (req, res) => {
-  const { questionId, selected, reveal } = req.body || {};
+  const { questionId, selected, reveal, context } = req.body || {};
   if (!questionId || (typeof selected !== 'string' && reveal !== true)) {
     return res.status(400).json({ error: 'thieu questionId hoac selected' });
   }
@@ -103,12 +103,18 @@ router.post('/practice/answer', authMiddleware, (req, res) => {
 
   // Luu lich su luyen tap: 1 attempt mode='practice' cho moi cau (de thong ke
   // theo Part / streak / lich su). Diem thi chi tinh tu attempt mode mini/full.
+  // Lam lai cau sai ngay trong buoi luyen: attempt mode rieng de khong
+  // tinh thanh tien do cua mot luot tron Part moi, nhung van luu dap an
+  // moi nhat cho tien do chung cua de.
+  const wrongReview = context === 'wrong-review';
+  const wasWrong = db.hasWrongQuestion(req.user.id, questionId);
   const attempt = db.createAttempt({
     userId: req.user.id,
-    mode: 'practice',
+    mode: wrongReview ? 'practice_wrong' : 'practice',
     part: q.part,
     questionIds: [questionId],
     durationSec: 0,
+    testSetId: q.test_set_id || null,
     exam,
   });
   db.upsertAnswer(attempt.id, questionId, storedSelected, correct, marks, maxMarks);
@@ -123,14 +129,23 @@ router.post('/practice/answer', authMiddleware, (req, res) => {
     listeningScore: null,
     readingScore: null,
     totalScore: null,
-    xpEarned: correct ? 10 : 0,
+    xpEarned: correct ? (wasWrong ? 5 : 10) : 0,
     leaderboardEligible: false,
   });
 
   if (!correct) {
     db.upsertWrongQuestion(req.user.id, questionId);
+  } else if (wasWrong) {
+    // Lam dung lai cau tung sai thi go khoi danh sach cau sai. XP chi +5
+    // nhu on cau sai o trang rieng, tranh farm +10 bang cach lam lai cau
+    // da biet dap an.
+    db.deleteWrongQuestion(req.user.id, questionId);
   }
-  const { xpAwarded } = awardXp(req.user.id, correct ? 10 : 0, 'practice_correct');
+  const { xpAwarded } = awardXp(
+    req.user.id,
+    correct ? (wasWrong ? 5 : 10) : 0,
+    wasWrong ? 'wrong_review_correct' : 'practice_correct'
+  );
 
   // Transcript: CHI script that (ban thu am) cua cau (Part 1/2) hoac
   // script cua doan (Part 3/4/6/7). KHONG fallback ve passage.content /
@@ -154,6 +169,58 @@ router.post('/practice/answer', authMiddleware, (req, res) => {
     transcript,
     xpAwarded,
   });
+});
+
+// Ghi 1 luot luyen tron 1 Part cua 1 de. Client chi gui dinh danh luot +
+// cac cau bo trong khi nop tat ca; diem do server suy ra tu dap an moi
+// nhat (db.completePracticeSession) nen khong tu khai diem duoc.
+router.post('/practice/sessions/complete', authMiddleware, (req, res) => {
+  const { testSetId, part, exam, unansweredIds, durationSec, idempotencyKey } = req.body || {};
+  if (typeof testSetId !== 'string' || !testSetId.trim()) {
+    return res.status(400).json({ error: 'thieu testSetId' });
+  }
+  if (!Number.isInteger(part) || part < 1 || part > 7) {
+    return res.status(400).json({ error: 'part phai tu 1 den 7' });
+  }
+  if (exam !== 'toeic' && exam !== 'ielts') {
+    return res.status(400).json({ error: 'exam phai la toeic hoac ielts' });
+  }
+  if (typeof idempotencyKey !== 'string' || idempotencyKey.trim().length < 8 || idempotencyKey.length > 128) {
+    return res.status(400).json({ error: 'thieu idempotencyKey hop le' });
+  }
+  if (unansweredIds !== undefined && !Array.isArray(unansweredIds)) {
+    return res.status(400).json({ error: 'unansweredIds phai la array' });
+  }
+  const testSet = db.getTestSet(testSetId);
+  if (!testSet) return res.status(404).json({ error: 'khong tim thay bo de' });
+  if ((testSet.exam || 'toeic') !== exam) {
+    return res.status(400).json({ error: 'exam khong khop bo de' });
+  }
+  const isAdmin = req.user && req.user.role === 'admin';
+  if (!testSet.isPublished && !isAdmin) {
+    return res.status(404).json({ error: 'khong tim thay bo de' });
+  }
+  try {
+    const result = db.completePracticeSession({
+      userId: req.user.id,
+      exam,
+      testSetId,
+      part,
+      unansweredIds: unansweredIds || [],
+      durationSec,
+      idempotencyKey: idempotencyKey.trim(),
+    });
+    const stats = db.getPracticeSessionStatsByTestSet(req.user.id, testSetId)
+      .find((row) => row.part === part) || null;
+    return res.status(result.duplicate ? 200 : 201).json({ ...result, stats });
+  } catch (err) {
+    if (err.code === 'IDEMPOTENCY_CONFLICT') return res.status(409).json({ error: err.message });
+    if (err.code === 'INCOMPLETE_PRACTICE_SESSION') {
+      return res.status(409).json({ error: err.message, missingQuestionIds: err.missingQuestionIds || [] });
+    }
+    if (err.code === 'NO_QUESTIONS') return res.status(400).json({ error: err.message });
+    throw err;
+  }
 });
 
 module.exports = router;

@@ -122,6 +122,21 @@ function TranslateBox() {
   );
 }
 
+type PracticeSummary = {
+  kind: 'full' | 'wrong';
+  correct: number;
+  total: number;
+  wrongIds: string[];
+  complete: boolean;
+  recordedRuns?: number;
+};
+
+function newPracticeRunKey(): string {
+  const c = globalThis.crypto;
+  if (c && typeof c.randomUUID === 'function') return c.randomUUID();
+  return `run-${Date.now()}-${Math.random().toString(36).slice(2)}-${Math.random().toString(36).slice(2)}`;
+}
+
 export default function PracticeSession() {
   const [params] = useSearchParams();
   const nav = useNavigate();
@@ -182,6 +197,17 @@ export default function PracticeSession() {
   const [error, setError] = useState<unknown>(null);
   const [loading, setLoading] = useState(true);
   const [finished, setFinished] = useState(false);
+  // Luong moi: ket qua nam ngay trong buoi luyen (khong nhay sang man
+  // hinh trong rieng). runKind='wrong' la dang lam lai chi cac cau sai /
+  // chua lam cua luot vua xong; activeQuestionIds loc to de theo subset do.
+  const [runKind, setRunKind] = useState<'full' | 'wrong'>('full');
+  const [activeQuestionIds, setActiveQuestionIds] = useState<string[] | null>(null);
+  const [summary, setSummary] = useState<PracticeSummary | null>(null);
+  const [recordingCompletion, setRecordingCompletion] = useState(false);
+  const [completionError, setCompletionError] = useState('');
+  const runKeyRef = useRef(newPracticeRunKey());
+  const completionAttemptedKeyRef = useRef('');
+  const summaryRef = useRef<HTMLDivElement>(null);
   // Chế độ chấm: 'instant' (chấm từng câu ngay sau khi nộp, như trước)
   // hoặc 'submit-all' (làm hết rồi bấm "Nộp tất cả" mới chấm 1 lượt).
   // Mặc định instant; khóa chọn chế độ ngay khi đã chọn đáp án đầu tiên.
@@ -205,6 +231,18 @@ export default function PracticeSession() {
     setSubmittedAll(false);
     setElapsed(0);
     setCurrentId(null);
+    setSelectedById({});
+    setResultById({});
+    setGuessedById({});
+    setCauseById({});
+    setFlaggedById({});
+    setFinished(false);
+    setRunKind('full');
+    setActiveQuestionIds(null);
+    setSummary(null);
+    setCompletionError('');
+    runKeyRef.current = newPracticeRunKey();
+    completionAttemptedKeyRef.current = '';
     if (testSetId) api.testSet(testSetId).then(t => setTestSetTitle(t.title)).catch(() => undefined);
     // Luyện cả đề (part = 0) vẫn có Listening nên vẫn tải audio cấp Part.
     if (part <= 4) {
@@ -299,9 +337,12 @@ export default function PracticeSession() {
   };
   const toggleFlag = (q: Question) => setFlaggedById(m => ({ ...m, [q.id]: !m[q.id] }));
   const availableTypes = [...new Set(questions.map(q => q.questionType || 'multiple_choice'))];
-  const visibleQuestions = isIelts && typeFilter
+  const baseQuestions = isIelts && typeFilter
     ? questions.filter(q => (q.questionType || 'multiple_choice') === typeFilter)
     : questions;
+  const visibleQuestions = activeQuestionIds && !finished
+    ? baseQuestions.filter(q => activeQuestionIds.includes(q.id))
+    : baseQuestions;
   // Điểm tính trực tiếp từ kết quả của các câu ĐANG HIỆN (đã lọc) — không
   // giữ state riêng để khỏi lệch khi đổi bộ lọc. Nộp tất cả rồi thì câu
   // chưa làm cũng tính là đã làm (sai).
@@ -373,7 +414,7 @@ export default function PracticeSession() {
   const [scheduleSaved, setScheduleSaved] = useState(false);
   const scheduleSavedKeyRef = useRef<string>('');
   useEffect(() => {
-    if (!scheduleSessionId || !isIelts || !doneCount) return;
+    if (!scheduleSessionId || !isIelts || !doneCount || runKind !== 'full') return;
     if (!finished && !submittedAll) return;
     const where = isFullPractice ? 'cả đề' : partLabel(part, exam);
     const line = `${testSetTitle || 'Đề luyện'} — ${where}: ${correctCount}/${doneCount} câu đúng`;
@@ -399,7 +440,7 @@ export default function PracticeSession() {
         scheduleSavedKeyRef.current = '';
       }
     })();
-  }, [scheduleSessionId, isIelts, finished, submittedAll, doneCount, correctCount, testSetTitle, isFullPractice, part, exam]);
+  }, [scheduleSessionId, isIelts, finished, submittedAll, doneCount, correctCount, testSetTitle, isFullPractice, part, exam, runKind]);
 
   const submit = async (q: Question) => {
     const selected = selectedById[q.id];
@@ -413,7 +454,7 @@ export default function PracticeSession() {
     }
     try {
       setSubmittingId(q.id);
-      const r = await api.practiceAnswer(q.id, selected);
+      const r = await api.practiceAnswer(q.id, selected, { wrongReview: runKind === 'wrong' });
       setResultById(m => ({ ...m, [q.id]: r }));
     } catch (e) { setError(e); } finally { setSubmittingId(null); }
   };
@@ -421,6 +462,123 @@ export default function PracticeSession() {
   // Số thật trong đề của 1 câu (để báo lỗi giới hạn từ đúng câu).
   const questionNumber = (target: Question) => trueNumberById[target.id] ?? realQuestionNumber(exam, target.part, 1);
   const questionLabel = (target: Question) => trueLabelById[target.id] ?? `${questionNumber(target)}`;
+
+  const buildSummary = (kind: 'full' | 'wrong', qs: Question[]): PracticeSummary => {
+    const wrongIds = qs.filter(q => !resultById[q.id]?.correct).map(q => q.id);
+    const done = submittedAll ? qs.length : qs.filter(q => resultById[q.id]).length;
+    return {
+      kind,
+      correct: qs.filter(q => resultById[q.id]?.correct).length,
+      total: qs.length,
+      wrongIds,
+      complete: qs.length > 0 && done >= qs.length,
+    };
+  };
+
+  const showSummary = (kind: 'full' | 'wrong', qs: Question[]) => {
+    stopSpeak();
+    setSummary(buildSummary(kind, qs));
+    setFinished(true);
+  };
+
+  // Cham xong toan bo phan dang hien thi tu hien tong ket ngay trong buoi
+  // (instant: cau cuoi vua cham; submit-all: vua nop xong; on cau sai:
+  // subset vua cham het). To de van nam duoi panel tong ket de xem lai.
+  useEffect(() => {
+    if (loading || finished || submittingAll || !visibleQuestions.length) return;
+    const allGraded = submittedAll || visibleQuestions.every(q => resultById[q.id]);
+    if (allGraded) showSummary(runKind, visibleQuestions);
+    // showSummary doc resultById/submittedAll hien tai; chi kich hoat khi
+    // cac gia tri nay doi.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [loading, finished, submittingAll, visibleQuestions, resultById, submittedAll, runKind]);
+
+  useEffect(() => {
+    if (finished) summaryRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, [finished]);
+
+  const canRecordCompletion = !!(
+    summary?.kind === 'full' && summary.complete && testSetId && !isFullPractice && !typeFilter
+  );
+
+  const recordCompletion = async () => {
+    if (!canRecordCompletion || !testSetId) return;
+    const key = runKeyRef.current;
+    if (completionAttemptedKeyRef.current === key) return;
+    completionAttemptedKeyRef.current = key;
+    setRecordingCompletion(true);
+    setCompletionError('');
+    try {
+      const unansweredIds = questions.filter(q => !selectedById[q.id]).map(q => q.id);
+      const result = await api.completePracticeSession({
+        testSetId,
+        part,
+        exam,
+        unansweredIds,
+        durationSec: elapsed,
+        idempotencyKey: key,
+      });
+      if (runKeyRef.current === key) {
+        setSummary(cur => cur ? { ...cur, recordedRuns: result.stats?.completedRuns } : cur);
+      }
+    } catch {
+      if (runKeyRef.current === key) {
+        completionAttemptedKeyRef.current = '';
+        setCompletionError('Chưa lưu được lượt luyện này. Bấm thử lưu lại nhé.');
+      }
+    } finally {
+      setRecordingCompletion(false);
+    }
+  };
+
+  useEffect(() => {
+    if (finished && canRecordCompletion) void recordCompletion();
+    // recordCompletion tu chong trung bang run key + idempotency server.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [finished, canRecordCompletion]);
+
+  const retryFullPart = () => {
+    stopSpeak();
+    setSelectedById({});
+    setResultById({});
+    setGuessedById({});
+    setCauseById({});
+    setFlaggedById({});
+    setSubmittedAll(false);
+    setFinished(false);
+    setSummary(null);
+    setActiveQuestionIds(null);
+    setRunKind('full');
+    setElapsed(0);
+    setCurrentId(null);
+    setCompletionError('');
+    runKeyRef.current = newPracticeRunKey();
+    completionAttemptedKeyRef.current = '';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const redoWrongQuestions = () => {
+    const ids = summary?.wrongIds || [];
+    if (!ids.length) return;
+    stopSpeak();
+    const idSet = new Set(ids);
+    const drop = <T,>(record: Record<string, T>) => Object.fromEntries(
+      Object.entries(record).filter(([id]) => !idSet.has(id))
+    ) as Record<string, T>;
+    setSelectedById(drop);
+    setResultById(drop);
+    setGuessedById(drop);
+    setCauseById(drop);
+    setActiveQuestionIds(ids);
+    setRunKind('wrong');
+    setGradingMode('instant');
+    setSubmittedAll(false);
+    setFinished(false);
+    setSummary(null);
+    setElapsed(0);
+    setCurrentId(ids[0] || null);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   // Nộp tất cả (chế độ 'submit-all'): chấm lần lượt từng câu đã làm theo
   // thứ tự trong đề; câu chưa làm KHÔNG gọi API (backend trả 400 với đáp
@@ -501,27 +659,6 @@ export default function PracticeSession() {
       </div>
     </div>
   );
-  if (finished) {
-    return (
-      <div className="card card--narrow">
-        <h1>Hoàn thành!</h1>
-        {testSetTitle && <p className="muted">{testSetTitle}{typeFilter ? ` · ${questionTypeName(typeFilter)}` : ''}</p>}
-        <p className="big">{correctCount}/{doneCount} câu đúng</p>
-        <p>{doneCount ? `Tỉ lệ đúng: ${Math.round((correctCount / doneCount) * 100)}%` : ''}</p>
-        {scheduleSessionId && isIelts && (
-          <p>{scheduleSaved
-            ? '✅ Đã tự lưu kết quả này và tick buổi học trong Lịch ôn 6 tháng.'
-            : 'Đang lưu kết quả vào buổi học trong Lịch ôn…'}</p>
-        )}
-        <div className="btn-row">
-          {scheduleSessionId && isIelts
-            ? <><Link className="btn" to="/ielts/schedule">Về Lịch ôn 6 tháng</Link><Link className="btn secondary" to="/wrong">Ôn câu sai</Link></>
-            : <><Link className="btn" to={exitTarget}>Chọn đề khác</Link><Link className="btn secondary" to="/wrong">Ôn câu sai</Link></>}
-        </div>
-      </div>
-    );
-  }
-
   // Câu Reading trắc nghiệm: xếp 2 câu 1 hàng (lưới 2 cột), đáp án 1 dọc.
   const isDuoQuestion = (q: Question) => {
     const t = q.questionType || 'multiple_choice';
@@ -882,7 +1019,7 @@ export default function PracticeSession() {
   // Khóa chọn chế độ chấm khi đã chọn đáp án cho câu nào trong đề hiện
   // tại (chỉ tính câu đang hiện — selectedById cũ của buổi trước không
   // khóa nhầm). Chọn xong thì không đổi chế độ giữa buổi.
-  const modeLocked = visibleQuestions.some(q => selectedById[q.id]);
+  const modeLocked = finished || runKind === 'wrong' || visibleQuestions.some(q => selectedById[q.id]);
   const answeredCount = visibleQuestions.filter(q => selectedById[q.id]).length;
 
   // Ghi chú của buổi hiện tại (theo số câu thật) + ghi chú của câu đang làm.
@@ -927,6 +1064,62 @@ export default function PracticeSession() {
       ? `${part <= 4 ? 'Listening' : 'Reading'} · ${visibleQuestions.length} câu${typeFilter ? ` · ${questionTypeName(typeFilter)}` : ''}`
       : (partName(part).split('—')[1]?.trim() ?? '');
 
+  const retryLabel = isFullPractice ? 'Làm lại cả đề' : isIelts ? `Làm lại ${partLabel(part, exam)}` : `Làm lại Part ${part}`;
+  const renderSummary = () => {
+    if (!finished || !summary) return null;
+    const percent = summary.total ? Math.round((summary.correct / summary.total) * 100) : 0;
+    const title = summary.kind === 'wrong'
+      ? 'Hoàn thành ôn câu sai!'
+      : summary.complete
+        ? `Hoàn thành ${isFullPractice ? 'cả đề' : isIelts ? partLabel(part, exam) : `Part ${part}`}!`
+        : 'Kết quả tạm thời';
+    return (
+      <div className="card practice-summary" ref={summaryRef}>
+        <div className="practice-summary-main">
+          <h3>{title}</h3>
+          <p>
+            <strong>{summary.correct}/{summary.total} câu đúng</strong> ({percent}%)
+            {summary.wrongIds.length > 0
+              ? <> • Còn {summary.wrongIds.length} câu sai/chưa làm</>
+              : <> • Không còn câu sai 🎉</>}
+          </p>
+          {summary.kind === 'full' && summary.complete && testSetId && !isFullPractice && !typeFilter && (
+            <p className="muted">
+              {recordingCompletion
+                ? 'Đang lưu lượt luyện…'
+                : summary.recordedRuns
+                  ? `Đã lưu lượt luyện này • Tổng cộng ${summary.recordedRuns} lần`
+                  : completionError || 'Đang lưu lượt luyện…'}
+            </p>
+          )}
+          {summary.kind === 'full' && summary.complete && typeFilter && (
+            <p className="muted">Đây là lượt luyện theo dạng câu hỏi nên không tính vào số lần luyện trọn {isIelts ? partLabel(part, exam) : `Part ${part}`}.</p>
+          )}
+          {scheduleSessionId && isIelts && summary.kind === 'full' && (
+            <p>{scheduleSaved
+              ? '✅ Đã tự lưu kết quả này và tick buổi học trong Lịch ôn 6 tháng.'
+              : 'Đang lưu kết quả vào buổi học trong Lịch ôn…'}</p>
+          )}
+        </div>
+        <div className="btn-row practice-summary-actions">
+          {summary.wrongIds.length > 0 && (
+            <button className="btn" onClick={redoWrongQuestions}>Ôn câu sai ngay ({summary.wrongIds.length})</button>
+          )}
+          {!summary.complete && (
+            <button className="btn secondary" onClick={() => { setFinished(false); setSummary(null); }}>Tiếp tục làm</button>
+          )}
+          <button className="btn secondary" onClick={retryFullPart}>{retryLabel}</button>
+          {completionError && (
+            <button className="btn secondary" disabled={recordingCompletion} onClick={() => void recordCompletion()}>Thử lưu lại</button>
+          )}
+          {scheduleSessionId && isIelts
+            ? <Link className="btn secondary" to="/ielts/schedule">Về Lịch ôn 6 tháng</Link>
+            : <Link className="btn secondary" to={exitTarget}>Chọn đề khác</Link>}
+        </div>
+      </div>
+    );
+  };
+
   return (
     <div className={`ts-${textLevel} exam-room exam-room--sidelayout${isIelts ? ' exam-room--has-timer' : ''}`}>
       <div className="exam-main">
@@ -943,7 +1136,7 @@ export default function PracticeSession() {
             {isIelts && (
               <label style={{ display: 'inline-flex', alignItems: 'center', gap: '.4rem', fontWeight: 500 }}>
                 Dạng:
-                <select value={typeFilter} onChange={e => setTypeFilter(e.target.value)} aria-label="Lọc theo dạng câu hỏi">
+                <select value={typeFilter} disabled={finished || runKind === 'wrong'} onChange={e => setTypeFilter(e.target.value)} aria-label="Lọc theo dạng câu hỏi">
                   <option value="">Tất cả các dạng</option>
                   {availableTypes.map(t => (
                     <option key={t} value={t}>{questionTypeName(t)}</option>
@@ -996,6 +1189,7 @@ export default function PracticeSession() {
             hlCount={hlCount}
           />
         )}
+        {renderSummary()}
         <div className="paper" ref={paperRef}>
           {renderPaper()}
         </div>
@@ -1012,12 +1206,19 @@ export default function PracticeSession() {
           <span className="progress">Đã làm {doneCount}/{visibleQuestions.length} • Đúng {correctCount}</span>
           <span className="btn-row" style={{ margin: 0 }}>
             <button className="btn secondary btn-sm" onClick={() => { stopSpeak(); nav(exitTarget); }}>← Thoát</button>
-            {gradingMode === 'submit-all' && !submittedAll ? (
+            {finished && summary ? (
+              <>
+                {summary.wrongIds.length > 0 && (
+                  <button className="btn btn-sm" onClick={redoWrongQuestions}>Ôn câu sai ngay</button>
+                )}
+                <button className="btn secondary btn-sm" onClick={retryFullPart}>{retryLabel}</button>
+              </>
+            ) : gradingMode === 'submit-all' && !submittedAll ? (
               <button className="btn btn-sm" disabled={answeredCount === 0 || submittingAll} onClick={() => void submitAll()}>
                 {submittingAll ? (<><span className="ld-spinner" aria-hidden /> Đang chấm…{submitAllProgress ? ` ${submitAllProgress.done}/${submitAllProgress.total}` : ''}</>) : (`Nộp tất cả · ${answeredCount}/${visibleQuestions.length} câu`)}
               </button>
             ) : (
-              <button className="btn btn-sm" onClick={() => { stopSpeak(); setFinished(true); }}>Xem kết quả</button>
+              <button className="btn btn-sm" onClick={() => showSummary(runKind, visibleQuestions)}>Xem kết quả</button>
             )}
           </span>
         </div>
@@ -1047,7 +1248,7 @@ export default function PracticeSession() {
           {isIelts && (
             <label className="room-side-filter">
               Dạng:
-              <select value={typeFilter} onChange={e => setTypeFilter(e.target.value)} aria-label="Lọc theo dạng câu hỏi">
+              <select value={typeFilter} disabled={finished || runKind === 'wrong'} onChange={e => setTypeFilter(e.target.value)} aria-label="Lọc theo dạng câu hỏi">
                 <option value="">Tất cả các dạng</option>
                 {availableTypes.map(t => (
                   <option key={t} value={t}>{questionTypeName(t)}</option>
@@ -1080,12 +1281,19 @@ export default function PracticeSession() {
           <span className="progress">Đã làm {doneCount}/{visibleQuestions.length} • Đúng {correctCount}</span>
           <span className="btn-row" style={{ margin: 0 }}>
             <button className="btn secondary btn-sm" onClick={() => { stopSpeak(); nav(exitTarget); }}>← Thoát</button>
-            {gradingMode === 'submit-all' && !submittedAll ? (
+            {finished && summary ? (
+              <>
+                {summary.wrongIds.length > 0 && (
+                  <button className="btn btn-sm" onClick={redoWrongQuestions}>Ôn câu sai ngay</button>
+                )}
+                <button className="btn secondary btn-sm" onClick={retryFullPart}>{retryLabel}</button>
+              </>
+            ) : gradingMode === 'submit-all' && !submittedAll ? (
               <button className="btn btn-sm" disabled={answeredCount === 0 || submittingAll} onClick={() => void submitAll()}>
                 {submittingAll ? (<><span className="ld-spinner" aria-hidden /> Đang chấm…{submitAllProgress ? ` ${submitAllProgress.done}/${submitAllProgress.total}` : ''}</>) : (`Nộp tất cả · ${answeredCount}/${visibleQuestions.length} câu`)}
               </button>
             ) : (
-              <button className="btn btn-sm" onClick={() => { stopSpeak(); setFinished(true); }}>Xem kết quả</button>
+              <button className="btn btn-sm" onClick={() => showSummary(runKind, visibleQuestions)}>Xem kết quả</button>
             )}
           </span>
         </div>

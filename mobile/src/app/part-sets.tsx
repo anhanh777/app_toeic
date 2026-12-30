@@ -3,7 +3,7 @@
 // (1 Part của 1 đề). Buổi luyện có đúng 1 file audio cấp Part nên
 // nút "Nghe cả Part" trong session hoạt động.
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { router, useLocalSearchParams } from 'expo-router';
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import {
   FlatList,
   Pressable,
@@ -68,10 +68,19 @@ export default function PartSetsScreen() {
     setTestSets([]);
   }
 
-  useEffect(() => {
-    if (!hasExam || !partValid) return;
-    api.testSets(ex).then(setTestSets).catch((e) => setError(e instanceof Error ? e.message : String(e))).finally(() => setLoading(false));
-  }, [ex, hasExam, partValid]);
+  // Tai lai moi lan man nay duoc focus de so lan / dang lam do cap nhat
+  // ngay sau khi vua luyen xong va quay lai chon de.
+  useFocusEffect(
+    useCallback(() => {
+      if (!hasExam || !partValid) return;
+      let alive = true;
+      api.testSets(ex)
+        .then((sets) => { if (alive) setTestSets(sets); })
+        .catch((e) => { if (alive) setError(e instanceof Error ? e.message : String(e)); })
+        .finally(() => { if (alive) setLoading(false); });
+      return () => { alive = false; };
+    }, [ex, hasExam, partValid]),
+  );
 
   const sortedSets = useMemo(() => sortNewestFirst(testSets), [testSets]);
   const pad = horizontalPadding(width);
@@ -85,6 +94,24 @@ export default function PartSetsScreen() {
       const partCount = ts.parts.find((p) => p.part === partNum)?.count ?? 0;
       const total = ts.totalQuestions || 0;
       const disabled = partCount === 0;
+      const progress = ts.progress?.byPart.find((p) => p.part === partNum);
+      const practice = progress?.practice;
+      const rowTotal = progress?.total ?? partCount;
+      const inProgress = Math.min(practice?.inProgressAnswered ?? 0, rowTotal);
+      let status = 'Chưa làm';
+      if (practice && practice.completedRuns > 0) {
+        status = `Đã luyện ${practice.completedRuns} lần`;
+        if (practice.latestCorrect != null && practice.latestTotal != null) {
+          status += ` • Gần nhất ${practice.latestCorrect}/${practice.latestTotal}`;
+        }
+        if (practice.bestPercent != null) status += ` • Cao nhất ${practice.bestPercent}%`;
+        if (inProgress > 0 && inProgress < rowTotal) status += ` • Đang làm lại ${inProgress}/${rowTotal}`;
+        else if (inProgress >= rowTotal && rowTotal > 0) status += ` • Đã làm lại hết ${rowTotal}/${rowTotal}`;
+      } else if (inProgress > 0 && inProgress < rowTotal) {
+        status = `Đang làm dở ${inProgress}/${rowTotal}`;
+      } else if (inProgress >= rowTotal && rowTotal > 0) {
+        status = `Đã làm hết ${rowTotal}/${rowTotal} • Chưa ghi lượt hoàn chỉnh`;
+      }
       return (
         <Pressable
           disabled={disabled}
@@ -108,6 +135,9 @@ export default function PartSetsScreen() {
             {' • '}
             {total} câu cả đề
           </Text>
+          {!disabled ? (
+            <Text style={[styles.line, { color: colors.accent, fontWeight: '700', fontSize: scaled(14) }]}>{status}</Text>
+          ) : null}
           {disabled ? (
             <Text style={[styles.line, { color: colors.muted, fontSize: scaled(14) }]}>Chưa có câu</Text>
           ) : (

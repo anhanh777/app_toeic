@@ -158,6 +158,30 @@ CREATE TABLE IF NOT EXISTS wrong_questions (
   last_wrong_at TEXT,
   PRIMARY KEY (user_id, question_id)
 );
+/* Mot luot luyen tron 1 Part cua 1 de da hoan thanh. Tach khoi attempts
+   (attempts mode='practice' la tung cau) de dem so lan / gan nhat / cao
+   nhat ma khong suy dien tu lich su tung cau. idempotency_key do client
+   sinh cho moi luot; UNIQUE(user_id, idempotency_key) chong ghi trung khi
+   rerender / double click / retry request. last_attempt_id la moc attempt
+   luyen tung cau cuoi cung cua luot nay, dung de biet luot lam lai sau do
+   da cham duoc bao nhieu cau distinct. */
+CREATE TABLE IF NOT EXISTS practice_sessions (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id INTEGER NOT NULL,
+  exam TEXT DEFAULT 'toeic',
+  test_set_id TEXT NOT NULL,
+  part INTEGER NOT NULL,
+  total_questions INTEGER NOT NULL,
+  correct_questions INTEGER NOT NULL,
+  wrong_question_ids TEXT,
+  duration_sec INTEGER,
+  last_attempt_id INTEGER,
+  idempotency_key TEXT NOT NULL,
+  completed_at TEXT NOT NULL,
+  UNIQUE(user_id, idempotency_key)
+);
+CREATE INDEX IF NOT EXISTS idx_practice_sessions_user_set_part
+  ON practice_sessions(user_id, test_set_id, part, completed_at);
 CREATE TABLE IF NOT EXISTS user_vocabulary (
   user_id INTEGER,
   vocab_id TEXT,
@@ -825,6 +849,7 @@ function deleteUser(id) {
     db.prepare('DELETE FROM attempts WHERE user_id = ?').run(id);
     for (const table of [
       'wrong_questions',
+      'practice_sessions',
       'user_vocabulary',
       'xp_events',
       'ielts_profiles',
@@ -1216,6 +1241,7 @@ function deleteTestSet(id) {
          AND id NOT IN (SELECT passage_id FROM questions WHERE passage_id IS NOT NULL)`
       ).run(...passageIds);
     }
+    db.prepare('DELETE FROM practice_sessions WHERE test_set_id = ?').run(id);
     db.prepare('DELETE FROM part_media WHERE test_set_id = ?').run(id);
     const info = db.prepare('DELETE FROM test_sets WHERE id = ?').run(id);
     return info.changes > 0;
@@ -1860,6 +1886,195 @@ function deleteWrongQuestion(userId, questionId) {
     .prepare('DELETE FROM wrong_questions WHERE user_id = ? AND question_id = ?')
     .run(userId, questionId);
   return info.changes > 0;
+}
+
+function hasWrongQuestion(userId, questionId) {
+  return !!db
+    .prepare('SELECT 1 AS ok FROM wrong_questions WHERE user_id = ? AND question_id = ?')
+    .get(userId, questionId);
+}
+
+/* ---------------- practice sessions (luot luyen tron Part) ---------------- */
+
+function mapPracticeSession(row) {
+  if (!row) return null;
+  let wrongQuestionIds = [];
+  try { wrongQuestionIds = JSON.parse(row.wrong_question_ids || '[]'); } catch { wrongQuestionIds = []; }
+  return {
+    id: row.id,
+    userId: row.user_id,
+    exam: row.exam || 'toeic',
+    testSetId: row.test_set_id,
+    part: row.part,
+    totalQuestions: row.total_questions,
+    correctQuestions: row.correct_questions,
+    wrongQuestionIds: Array.isArray(wrongQuestionIds) ? wrongQuestionIds : [],
+    durationSec: row.duration_sec,
+    lastAttemptId: row.last_attempt_id,
+    idempotencyKey: row.idempotency_key,
+    completedAt: row.completed_at,
+  };
+}
+
+function getPracticeSessionByIdempotencyKey(userId, idempotencyKey) {
+  return mapPracticeSession(db
+    .prepare('SELECT * FROM practice_sessions WHERE user_id = ? AND idempotency_key = ?')
+    .get(userId, idempotencyKey));
+}
+
+/**
+ * Ghi 1 luot luyen tron Part. Diem KHONG lay tu client: server suy ra tu
+ * dap an luyen tap moi nhat cua tung cau trong Part. unansweredIds la cac
+ * cau bo trong khi nop tat ca (tinh sai ke ca neu lich su cu tung dung).
+ * Chong dem trung 2 lop: idempotency_key duy nhat theo user, va luot sau
+ * phai co dap an mode='practice' moi cho moi cau khong bo trong (attempt id
+ * lon hon moc cua luot hoan thanh gan nhat) — doi key ma khong lam lai thi
+ * khong tang so lan. Tra { session, duplicate } hoac nem Error co .code.
+ */
+function completePracticeSession({ userId, exam, testSetId, part, unansweredIds, durationSec, idempotencyKey }) {
+  const existing = getPracticeSessionByIdempotencyKey(userId, idempotencyKey);
+  if (existing) {
+    if (existing.testSetId !== testSetId || existing.part !== part || existing.exam !== exam) {
+      const err = new Error('idempotency_key da dung cho luot luyen khac');
+      err.code = 'IDEMPOTENCY_CONFLICT';
+      throw err;
+    }
+    return { session: existing, duplicate: true };
+  }
+  const questions = db
+    .prepare('SELECT id FROM questions WHERE test_set_id = ? AND part = ? ORDER BY id')
+    .all(testSetId, part);
+  if (!questions.length) {
+    const err = new Error('Part nay chua co cau hoi');
+    err.code = 'NO_QUESTIONS';
+    throw err;
+  }
+  const questionIds = questions.map((q) => q.id);
+  const questionIdSet = new Set(questionIds);
+  const unanswered = [...new Set(Array.isArray(unansweredIds) ? unansweredIds : [])]
+    .filter((id) => questionIdSet.has(id));
+  const unansweredSet = new Set(unanswered);
+  const last = db
+    .prepare(`SELECT * FROM practice_sessions
+              WHERE user_id = ? AND test_set_id = ? AND part = ?
+              ORDER BY completed_at DESC, id DESC LIMIT 1`)
+    .get(userId, testSetId, part);
+  const afterAttemptId = last && last.last_attempt_id ? last.last_attempt_id : 0;
+  // Dap an moi nhat cua tung cau (chi mode luyen tap; practice_wrong la
+  // lam lai cau sai trong cung buoi, khong tinh la mot luot tron Part).
+  const answerRows = db
+    .prepare(`SELECT a.question_id AS questionId, a.is_correct AS isCorrect, t.id AS attemptId
+              FROM answers a
+              JOIN attempts t ON t.id = a.attempt_id
+              JOIN questions q ON q.id = a.question_id
+              WHERE t.user_id = ? AND q.test_set_id = ? AND q.part = ?
+                AND t.mode = 'practice' AND a.is_correct IS NOT NULL
+              ORDER BY t.id ASC`)
+    .all(userId, testSetId, part);
+  const latestByQuestion = new Map();
+  const answeredThisRun = new Set();
+  let lastAttemptId = afterAttemptId;
+  for (const row of answerRows) {
+    latestByQuestion.set(row.questionId, row);
+    if (row.attemptId > afterAttemptId) {
+      answeredThisRun.add(row.questionId);
+      if (row.attemptId > lastAttemptId) lastAttemptId = row.attemptId;
+    }
+  }
+  const missing = questionIds.filter((id) => !unansweredSet.has(id) && !answeredThisRun.has(id));
+  if (missing.length) {
+    const err = new Error('Chua lam xong toan bo Part');
+    err.code = 'INCOMPLETE_PRACTICE_SESSION';
+    err.missingQuestionIds = missing;
+    throw err;
+  }
+  let correctQuestions = 0;
+  const wrongQuestionIds = [];
+  for (const id of questionIds) {
+    const latest = latestByQuestion.get(id);
+    if (!unansweredSet.has(id) && latest && latest.isCorrect === 1) correctQuestions += 1;
+    else wrongQuestionIds.push(id);
+  }
+  const completedAt = nowIso();
+  const info = db
+    .prepare(`INSERT INTO practice_sessions
+      (user_id, exam, test_set_id, part, total_questions, correct_questions,
+       wrong_question_ids, duration_sec, last_attempt_id, idempotency_key, completed_at)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+    .run(
+      userId, exam, testSetId, part, questionIds.length, correctQuestions,
+      JSON.stringify(wrongQuestionIds),
+      Number.isInteger(durationSec) && durationSec >= 0 ? durationSec : null,
+      lastAttemptId || null, idempotencyKey, completedAt
+    );
+  return {
+    session: mapPracticeSession(db.prepare('SELECT * FROM practice_sessions WHERE id = ?').get(Number(info.lastInsertRowid))),
+    duplicate: false,
+  };
+}
+
+/**
+ * Thong ke luot luyen theo Part cua 1 de cho 1 user: so lan hoan thanh,
+ * lan gan nhat, ti le cao nhat, va so cau distinct da cham trong luot dang
+ * lam do (dap an mode='practice' sau moc luot hoan thanh gan nhat; chua
+ * tung hoan thanh thi dem tu dau). practice_wrong khong tinh vao dang do.
+ */
+function getPracticeSessionStatsByTestSet(userId, testSetId) {
+  const sessions = db
+    .prepare(`SELECT * FROM practice_sessions
+              WHERE user_id = ? AND test_set_id = ?
+              ORDER BY completed_at ASC, id ASC`)
+    .all(userId, testSetId)
+    .map(mapPracticeSession);
+  const byPart = new Map();
+  for (const session of sessions) {
+    const cur = byPart.get(session.part) || {
+      part: session.part,
+      completedRuns: 0,
+      latestCorrect: null,
+      latestTotal: null,
+      latestCompletedAt: null,
+      bestPercent: null,
+      inProgressAnswered: 0,
+      lastAttemptId: 0,
+    };
+    cur.completedRuns += 1;
+    cur.latestCorrect = session.correctQuestions;
+    cur.latestTotal = session.totalQuestions;
+    cur.latestCompletedAt = session.completedAt;
+    const percent = session.totalQuestions > 0
+      ? Math.round((session.correctQuestions / session.totalQuestions) * 100)
+      : 0;
+    cur.bestPercent = cur.bestPercent == null ? percent : Math.max(cur.bestPercent, percent);
+    cur.lastAttemptId = session.lastAttemptId || cur.lastAttemptId;
+    byPart.set(session.part, cur);
+  }
+  const progressRows = db
+    .prepare(`SELECT q.part AS part, a.question_id AS questionId, MAX(t.id) AS attemptId
+              FROM answers a
+              JOIN attempts t ON t.id = a.attempt_id
+              JOIN questions q ON q.id = a.question_id
+              WHERE t.user_id = ? AND q.test_set_id = ?
+                AND t.mode = 'practice' AND a.is_correct IS NOT NULL
+              GROUP BY q.part, a.question_id`)
+    .all(userId, testSetId);
+  for (const row of progressRows) {
+    const cur = byPart.get(row.part) || {
+      part: row.part,
+      completedRuns: 0,
+      latestCorrect: null,
+      latestTotal: null,
+      latestCompletedAt: null,
+      bestPercent: null,
+      inProgressAnswered: 0,
+      lastAttemptId: 0,
+    };
+    if (row.attemptId > (cur.lastAttemptId || 0)) cur.inProgressAnswered += 1;
+    byPart.set(row.part, cur);
+  }
+  return [...byPart.values()]
+    .sort((a, b) => a.part - b.part)
+    .map(({ lastAttemptId, ...rest }) => rest);
 }
 
 /* ---------------- vocabulary ---------------- */
@@ -3219,6 +3434,7 @@ const USER_DATA_TABLES = [
   'attempts',
   'answers',
   'wrong_questions',
+  'practice_sessions',
   'xp_events',
   'ielts_profiles',
   'error_log',
@@ -3244,6 +3460,7 @@ const AUTOINCREMENT_TABLES = [
   'users',
   'user_words',
   'attempts',
+  'practice_sessions',
   'error_log',
   'xp_events',
   'sessions',
@@ -3265,6 +3482,7 @@ const USER_DATA_REQUIRED_COLUMNS = {
   attempts: ['id', 'user_id'],
   answers: ['attempt_id', 'question_id'],
   wrong_questions: ['user_id', 'question_id'],
+  practice_sessions: ['id', 'user_id', 'test_set_id', 'part', 'idempotency_key', 'completed_at'],
   xp_events: ['id', 'user_id'],
   ielts_profiles: ['user_id'],
   error_log: ['id', 'user_id', 'error_code'],
@@ -3465,6 +3683,9 @@ module.exports = {
   upsertWrongQuestion,
   listWrongQuestions,
   deleteWrongQuestion,
+  hasWrongQuestion,
+  completePracticeSession,
+  getPracticeSessionStatsByTestSet,
   // vocabulary
   countVocabulary,
   listVocabulary,

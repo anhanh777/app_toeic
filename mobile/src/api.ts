@@ -247,11 +247,24 @@ export interface ErrorCode { code: string; skill: string; name: string; }
 export interface WeeklyError { week: string; code: string; count: number; }
 export interface TestSetPartCount { part: number; count: number; }
 export interface TestSetMissing { part: number; missing: number; }
+export interface PracticePartStats {
+  completedRuns: number;
+  latestCorrect: number | null;
+  latestTotal: number | null;
+  latestCompletedAt: string | null;
+  bestPercent: number | null;
+  inProgressAnswered: number;
+}
+export interface PracticeSessionRecord {
+  id: number; exam: string; testSetId: string; part: number;
+  totalQuestions: number; correctQuestions: number; wrongQuestionIds: string[];
+  durationSec?: number | null; completedAt: string;
+}
 export interface TestSetProgress {
   /** byPart[].total (chi co o de IELTS): tong so ROW cau hoi cua Part do —
    * mau so dung cho tien do (answered dem theo row), trong khi parts[].count
    * cua de IELTS la so cau tren de that (paper span). */
-  byPart: { part: number; answered: number; correct: number; total?: number }[];
+  byPart: { part: number; answered: number; correct: number; total?: number; practice?: PracticePartStats }[];
   answeredTotal: number; correctTotal: number;
   /** Ten goc backend tra (gia tri = answeredTotal/correctTotal) — giu de tuong thich. */
   answered?: number; correct?: number;
@@ -351,9 +364,12 @@ export const api = {
   exams: () => req<ExamInfo[]>('/api/exams'),
   bandTable: () => req<IeltsBandTable>('/api/ielts/band-table'),
 
-  practiceAnswer: (questionId: string, selected: string, opts?: { reveal?: boolean }) =>
+  practiceAnswer: (questionId: string, selected: string, opts?: { reveal?: boolean; wrongReview?: boolean }) =>
     req<{ correct: boolean; correctLabel: string; correctText?: string; explanation?: string; transcript?: string; xpAwarded?: number; marks?: number; maxMarks?: number }>(
-      '/api/practice/answer', { method: 'POST', body: JSON.stringify({ questionId, selected, ...(opts?.reveal ? { reveal: true } : {}) }) }),
+      '/api/practice/answer', { method: 'POST', body: JSON.stringify({ questionId, selected, ...(opts?.reveal ? { reveal: true } : {}), ...(opts?.wrongReview ? { context: 'wrong-review' } : {}) }) }),
+  completePracticeSession: (body: { testSetId: string; part: number; exam: string; unansweredIds: string[]; durationSec?: number; idempotencyKey: string }) =>
+    req<{ session: PracticeSessionRecord; duplicate: boolean; stats: PracticePartStats | null }>(
+      '/api/practice/sessions/complete', { method: 'POST', body: JSON.stringify(body) }),
 
   createTest: (mode: 'mini' | 'full', part?: number, durationMinutes = 120, testSetId?: string, exam?: string) =>
     req<{ attemptId: number; testSetId?: string | null; questionIds: string[]; durationSec: number; startedAt: string }>(
