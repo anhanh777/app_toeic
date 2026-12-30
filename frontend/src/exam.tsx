@@ -141,6 +141,83 @@ export function partNameFor(part: number, exam: ExamId | null | undefined): stri
   return `Part ${part}`;
 }
 
+type PracticeProgressRow = NonNullable<TestSet['progress']>['byPart'][number];
+
+/** Trang thai luyen tron 1 Part/Section/Passage — dung chung cho picker
+ * theo Part, the Part trong chi tiet de va tom tat 1 Part tren the bo de.
+ * `fallbackTotal` la so cau tren de that; tien do IELTS dem theo row nen
+ * uu tien progress.total khi backend tra ve. */
+export function practicePartStatus(progress: PracticeProgressRow | undefined, fallbackTotal: number): string {
+  const practice = progress?.practice;
+  const rowTotal = progress?.total ?? fallbackTotal;
+  const inProgress = Math.min(practice?.inProgressAnswered ?? 0, rowTotal);
+  if (practice && practice.completedRuns > 0) {
+    let status = `Đã luyện ${practice.completedRuns} lần`;
+    if (practice.latestCorrect != null && practice.latestTotal != null) {
+      status += ` • Gần nhất ${practice.latestCorrect}/${practice.latestTotal}`;
+    }
+    if (practice.bestPercent != null) status += ` • Cao nhất ${practice.bestPercent}%`;
+    if (inProgress > 0 && inProgress < rowTotal) status += ` • Đang làm lại ${inProgress}/${rowTotal}`;
+    else if (inProgress >= rowTotal && rowTotal > 0) status += ` • Đã làm lại hết ${rowTotal}/${rowTotal}`;
+    return status;
+  }
+  if (inProgress > 0 && inProgress < rowTotal) return `Đang làm dở ${inProgress}/${rowTotal}`;
+  if (inProgress >= rowTotal && rowTotal > 0) {
+    return `Đã làm hết ${rowTotal}/${rowTotal} • Chưa ghi lượt hoàn chỉnh`;
+  }
+  return 'Chưa làm';
+}
+
+/** Tom tat luyen tap tren the 1 bo de. Chi dem luot tron Part da ghi
+ * trong practice_sessions; du lieu cu da lam het nhung chua co session
+ * thi noi ro "chua ghi luot", khong suy dien so lan. */
+export function practiceSetSummary(ts: TestSet, exam: ExamId | null | undefined): string {
+  const unit = exam === 'ielts' ? 'Section/Passage' : 'Part';
+  const available = ts.parts.filter((p) => p.count > 0);
+  if (!available.length) return `Chưa có ${unit} nào để luyện`;
+  const rows = available.map((p) => {
+    const progress = ts.progress?.byPart.find((b) => b.part === p.part);
+    const rowTotal = progress?.total ?? p.count;
+    const inProgress = Math.min(progress?.practice?.inProgressAnswered ?? 0, rowTotal);
+    return { part: p.part, count: p.count, progress, rowTotal, inProgress };
+  });
+  const completed = rows.filter((r) => (r.progress?.practice?.completedRuns ?? 0) > 0);
+  const totalRuns = completed.reduce((sum, r) => sum + (r.progress?.practice?.completedRuns ?? 0), 0);
+  const partial = rows.filter((r) => r.inProgress > 0 && r.inProgress < r.rowTotal);
+  const historicalFull = rows.filter(
+    (r) => (r.progress?.practice?.completedRuns ?? 0) === 0 && r.rowTotal > 0 && r.inProgress >= r.rowTotal,
+  );
+
+  if (completed.length === 1) {
+    const only = completed[0];
+    let summary = `${partLabel(only.part, exam)} ${practicePartStatus(only.progress, only.count).replace(/^Đã luyện/, 'đã luyện')}`;
+    const otherPartial = partial.filter((r) => r.part !== only.part).length;
+    if (otherPartial > 0) summary += ` • Đang làm dở ${otherPartial} ${unit} khác`;
+    if (historicalFull.length > 0) summary += ` • ${historicalFull.length} ${unit} đã làm hết chưa ghi lượt`;
+    return summary;
+  }
+  if (completed.length > 1) {
+    let summary = completed.length === available.length
+      ? `Đã luyện trọn cả ${available.length} ${unit} • Tổng ${totalRuns} lượt`
+      : `Đã luyện trọn ${completed.length}/${available.length} ${unit} • Tổng ${totalRuns} lượt`;
+    const otherPartial = partial.filter((r) => (r.progress?.practice?.completedRuns ?? 0) === 0).length;
+    if (otherPartial > 0) summary += ` • Đang làm dở ${otherPartial} ${unit}`;
+    if (historicalFull.length > 0) summary += ` • ${historicalFull.length} ${unit} đã làm hết chưa ghi lượt`;
+    return summary;
+  }
+  if (partial.length > 0) {
+    let summary = `Đang làm dở ${partial.length} ${unit} • Chưa hoàn thành ${unit} nào`;
+    if (historicalFull.length > 0) summary += ` • ${historicalFull.length} ${unit} đã làm hết chưa ghi lượt`;
+    return summary;
+  }
+  if (historicalFull.length > 0) {
+    return historicalFull.length === available.length
+      ? 'Đã làm hết • Chưa ghi lượt hoàn chỉnh'
+      : `Đã làm hết ${historicalFull.length}/${available.length} ${unit} • Chưa ghi lượt hoàn chỉnh`;
+  }
+  return `Chưa luyện ${unit} nào`;
+}
+
 // ---- Dạng câu hỏi IELTS ----
 
 export const QUESTION_TYPE_NAMES: Record<string, string> = {

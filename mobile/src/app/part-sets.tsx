@@ -20,7 +20,7 @@ import { themedCard, themedButton, useTextSize, useTheme } from '../theme';
 import { BottomNav } from '../components/BottomNav';
 import { BackButton } from '../components/BackButton';
 import { LoadingLine } from '../components/LoadingLine';
-import { partLabel, partNameFor } from '../lib';
+import { partLabel, partNameFor, practicePartStatus } from '../lib';
 import { partName, sectionOf } from '../components/QuestionView';
 
 /** Mới nhất trước: createdAt giảm dần, dự phòng id giảm dần. */
@@ -95,23 +95,7 @@ export default function PartSetsScreen() {
       const total = ts.totalQuestions || 0;
       const disabled = partCount === 0;
       const progress = ts.progress?.byPart.find((p) => p.part === partNum);
-      const practice = progress?.practice;
-      const rowTotal = progress?.total ?? partCount;
-      const inProgress = Math.min(practice?.inProgressAnswered ?? 0, rowTotal);
-      let status = 'Chưa làm';
-      if (practice && practice.completedRuns > 0) {
-        status = `Đã luyện ${practice.completedRuns} lần`;
-        if (practice.latestCorrect != null && practice.latestTotal != null) {
-          status += ` • Gần nhất ${practice.latestCorrect}/${practice.latestTotal}`;
-        }
-        if (practice.bestPercent != null) status += ` • Cao nhất ${practice.bestPercent}%`;
-        if (inProgress > 0 && inProgress < rowTotal) status += ` • Đang làm lại ${inProgress}/${rowTotal}`;
-        else if (inProgress >= rowTotal && rowTotal > 0) status += ` • Đã làm lại hết ${rowTotal}/${rowTotal}`;
-      } else if (inProgress > 0 && inProgress < rowTotal) {
-        status = `Đang làm dở ${inProgress}/${rowTotal}`;
-      } else if (inProgress >= rowTotal && rowTotal > 0) {
-        status = `Đã làm hết ${rowTotal}/${rowTotal} • Chưa ghi lượt hoàn chỉnh`;
-      }
+      const status = practicePartStatus(progress, partCount);
       return (
         <Pressable
           disabled={disabled}

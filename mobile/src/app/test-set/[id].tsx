@@ -1,14 +1,14 @@
 // Chi tiết bộ đề — port của frontend/src/pages/TestSetDetail.tsx.
 // Các Part với số câu + tiến độ; bấm 1 Part → màn luyện của Part đó;
 // nút "Thi thử cả đề" → màn thi thử của đề đó.
-import { useCallback, useEffect, useMemo, useRef, useState, type ElementRef } from 'react';
-import { router, useLocalSearchParams } from 'expo-router';
+import { useCallback, useMemo, useRef, useState, type ElementRef } from 'react';
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { api, type TestSet } from '../../api';
 import { useExam } from '../../exam';
-import { partLabel, partNameFor } from '../../lib';
+import { partLabel, partNameFor, practicePartStatus, practiceSetSummary } from '../../lib';
 import { CARD_PADDING, horizontalPadding, MAX_CONTENT_WIDTH, RADIUS, SPACING } from '../../layout';
 import { themedBarTrack, themedCard, themedChip, themedButton, useTextSize, useTheme } from '../../theme';
 import { BackButton } from '../../components/BackButton';
@@ -50,14 +50,20 @@ export default function TestSetDetailScreen() {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
-    if (!id) return;
-    api
-      .testSet(id)
-      .then(setTs)
-      .catch((e) => setError(e instanceof Error ? e.message : String(e)))
-      .finally(() => setLoading(false));
-  }, [id]);
+  // Tai lai moi lan man nay duoc focus de so luot luyen cap nhat ngay
+  // sau khi luyen 1 Part xong va quay lai chi tiet de.
+  useFocusEffect(
+    useCallback(() => {
+      if (!id) return;
+      let alive = true;
+      api
+        .testSet(id)
+        .then((set) => { if (alive) { setTs(set); setError(null); } })
+        .catch((e) => { if (alive) setError(e instanceof Error ? e.message : String(e)); })
+        .finally(() => { if (alive) setLoading(false); });
+      return () => { alive = false; };
+    }, [id]),
+  );
 
   const ex = (ts?.exam === 'ielts' || ts?.exam === 'toeic' ? ts.exam : ctxExam) ?? 'toeic';
   const isIelts = ex === 'ielts';
@@ -122,7 +128,10 @@ export default function TestSetDetailScreen() {
             {isIelts ? partNameFor(p, ex) : partName(p)}
           </Text>
           <Text style={[styles.pill, { color: colors.muted, fontSize: scaled(12), borderColor: colors.border }, themedChip(colors)]}>{sectionOf(p)}</Text>
-          {prog ? (
+          <Text style={[styles.line, { color: colors.accent, fontWeight: '700', fontSize: scaled(14) }]}>
+            {practicePartStatus(prog, n)}
+          </Text>
+          {prog && prog.answered > 0 ? (
             <>
               <Text style={[styles.line, { color: colors.text, fontSize: scaled(14) }]}>
                 Đã làm {prog.answered}/{rowTotal} câu · đúng {prog.correct}
@@ -133,9 +142,7 @@ export default function TestSetDetailScreen() {
                 </View>
               ) : null}
             </>
-          ) : (
-            <Text style={[styles.line, { color: colors.muted, fontSize: scaled(14) }]}>Chưa làm câu nào ở {partLabel(p, ex)} này</Text>
-          )}
+          ) : null}
           <Pressable
             style={[styles.button, { backgroundColor: colors.accent }, !n && styles.disabled, themedButton(colors)]}
             disabled={!n}
@@ -213,6 +220,9 @@ export default function TestSetDetailScreen() {
                   ]}
                 />
               </View>
+              <Text style={[styles.line, { color: colors.accent, fontWeight: '700', fontSize: scaled(14) }]}>
+                {practiceSetSummary(ts, ex)}
+              </Text>
               {isIelts && lr ? (
                 <Text style={[styles.line, { color: colors.muted, fontSize: scaled(14) }]}>
                   🎧 Listening {lr.listening.answered}/{lr.listening.total} câu · 📖 Reading {lr.reading.answered}/

@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { api, type Attempt, type TestSet } from '../api';
 import { ErrorBox, partName } from '../components';
-import { attemptStatsFor, listeningReadingProgress, partLabel, partNameFor, questionTypeName, useExam } from '../exam';
+import { attemptStatsFor, listeningReadingProgress, partLabel, partNameFor, practicePartStatus, practiceSetSummary, questionTypeName, useExam } from '../exam';
 import { LoadingLine } from '../uiSettings';
 
 export default function TestSetDetail() {
@@ -68,10 +68,11 @@ export default function TestSetDetail() {
           <strong>{p <= 4 ? '🎧' : '📖'} {isIelts ? partNameFor(p, ex) : partName(p)}</strong>{' '}
           <span className="muted" style={{ whiteSpace: 'nowrap' }}>{n} câu</span>
         </p>
-        {prog
-          ? <p className="muted" style={{ margin: 0 }}>Đã làm {prog.answered}/{rowTotal} câu · đúng {prog.correct}</p>
-          : <p className="muted" style={{ margin: 0 }}>Chưa làm câu nào ở {partLabel(p, ex)} này</p>}
-        {prog && rowTotal > 0 && <div className="bar"><i style={{ width: `${Math.round((prog.answered / rowTotal) * 100)}%` }} /></div>}
+        <p style={{ margin: 0, color: 'var(--accent-dark)', fontWeight: 700 }}>{practicePartStatus(prog, n)}</p>
+        {prog && prog.answered > 0 && (
+          <p className="muted" style={{ margin: 0 }}>Đã làm {prog.answered}/{rowTotal} câu · đúng {prog.correct}</p>
+        )}
+        {prog && prog.answered > 0 && rowTotal > 0 && <div className="bar"><i style={{ width: `${Math.round((prog.answered / rowTotal) * 100)}%` }} /></div>}
         <div className="btn-row">
           <button
             className="btn btn-sm"
@@ -96,6 +97,7 @@ export default function TestSetDetail() {
       <ErrorBox error={error} />
       <div className="card">
         <p><span className="stat-num">{total}</span> câu • Đã làm {answered}/{rowTotal} câu ({pct}%) • Đúng {correct} câu</p>
+        <p style={{ color: 'var(--accent-dark)', fontWeight: 700 }}>{practiceSetSummary(ts, ex)}</p>
         <div className="bar green"><i style={{ width: `${pct}%` }} /></div>
         {isIelts && lr && (
           <p className="muted" style={{ marginTop: '.6rem' }}>🎧 Listening {lr.listening.answered}/{lr.listening.total} câu · 📖 Reading {lr.reading.answered}/{lr.reading.total} câu</p>

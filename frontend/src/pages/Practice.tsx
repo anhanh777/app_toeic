@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { api, type Attempt, type PartInfo, type StatsOverview, type TestSet } from '../api';
 import { ErrorBox, partName } from '../components';
-import { attemptStatsFor, groupTestSetsByBook, listeningReadingProgress, partLabel, partNameFor, questionTypeName, testSetStatus, useExam, type SetStatus } from '../exam';
+import { attemptStatsFor, groupTestSetsByBook, listeningReadingProgress, partLabel, partNameFor, practiceSetSummary, questionTypeName, testSetStatus, useExam, type SetStatus } from '../exam';
 import { LoadingLine } from '../uiSettings';
 
 export default function Practice() {
@@ -66,6 +66,7 @@ export default function Practice() {
         {ts.missing.length > 0 && (
           <p style={{ color: 'var(--amber)' }}>⚠️ Chưa đủ câu: {ts.missing.map(m => `${partLabel(m.part, ex)} thiếu ${m.missing} câu`).join(', ')}</p>
         )}
+        <p style={{ margin: 0, color: 'var(--accent-dark)', fontWeight: 700 }}>{practiceSetSummary(ts, ex)}</p>
         {ts.progress ? (
           <div>
             <p className="muted">Đã làm {answered}/{rowTotal} câu ({pct}%)</p>

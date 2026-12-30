@@ -7,7 +7,7 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { api, type TestSet } from '../api';
 import { ErrorBox, partName, sectionOf } from '../components';
-import { groupTestSetsByBook, partLabel, questionTypeName, useExam } from '../exam';
+import { groupTestSetsByBook, partLabel, practicePartStatus, questionTypeName, useExam } from '../exam';
 import { LoadingLine } from '../uiSettings';
 
 export default function PracticePartSets() {
@@ -49,26 +49,7 @@ export default function PracticePartSets() {
     const partCount = ts.parts.find(p => p.part === part)?.count ?? 0;
     const disabled = partCount === 0;
     const progress = ts.progress?.byPart.find(p => p.part === part);
-    const practice = progress?.practice;
-    // IELTS: parts[].count la so cau tren de that, con tien do/luot luyen
-    // dem theo row (cau gop Choose TWO la 1 row) nen mau so lay tu
-    // progress.total khi co. TOEIC hai so nay bang nhau.
-    const rowTotal = progress?.total ?? partCount;
-    const inProgress = Math.min(practice?.inProgressAnswered ?? 0, rowTotal);
-    let status = 'Chưa làm';
-    if (practice && practice.completedRuns > 0) {
-      status = `Đã luyện ${practice.completedRuns} lần`;
-      if (practice.latestCorrect != null && practice.latestTotal != null) {
-        status += ` • Gần nhất ${practice.latestCorrect}/${practice.latestTotal}`;
-      }
-      if (practice.bestPercent != null) status += ` • Cao nhất ${practice.bestPercent}%`;
-      if (inProgress > 0 && inProgress < rowTotal) status += ` • Đang làm lại ${inProgress}/${rowTotal}`;
-      else if (inProgress >= rowTotal && rowTotal > 0) status += ` • Đã làm lại hết ${rowTotal}/${rowTotal}`;
-    } else if (inProgress > 0 && inProgress < rowTotal) {
-      status = `Đang làm dở ${inProgress}/${rowTotal}`;
-    } else if (inProgress >= rowTotal && rowTotal > 0) {
-      status = `Đã làm hết ${rowTotal}/${rowTotal} • Chưa ghi lượt hoàn chỉnh`;
-    }
+    const status = practicePartStatus(progress, partCount);
     const go = () => { if (!disabled) nav(`/practice/session?part=${part}&testSetId=${ts.id}&exam=${exam}${questionType ? `&questionType=${questionType}` : ''}`); };
     return (
       <button

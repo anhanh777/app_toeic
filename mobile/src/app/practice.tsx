@@ -1,7 +1,7 @@
 // Luyện tập — port của frontend/src/pages/Practice.tsx.
 // 2 tab: luyện theo Bộ đề / luyện theo Part (Section/Passage với IELTS).
 import { useCallback, useEffect, useMemo, useRef, useState, type ElementRef } from 'react';
-import { router } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
 import {
   FlatList,
   Pressable,
@@ -19,7 +19,7 @@ import { BottomNav } from '../components/BottomNav';
 import { TabScreen } from '../components/TabScreen';
 import { BackButton } from '../components/BackButton';
 import { LoadingLine } from '../components/LoadingLine';
-import { partLabel, partNameFor } from '../lib';
+import { partLabel, partNameFor, practiceSetSummary } from '../lib';
 import { partName } from '../components/QuestionView';
 
 export default function PracticeScreen() {
@@ -63,10 +63,22 @@ export default function PracticeScreen() {
   }
 
   useEffect(() => {
-    api.testSets(ex).then(setTestSets).catch((e) => setSetsError(e instanceof Error ? e.message : String(e))).finally(() => setSetsLoading(false));
     api.parts(ex).then(setParts).catch((e) => setPartsError(e instanceof Error ? e.message : String(e)));
     api.statsOverview(ex).then(setStats).catch(() => undefined);
   }, [ex]);
+
+  // Tai lai danh sach de moi lan man nay duoc focus de so luot luyen /
+  // dang lam do cap nhat ngay sau khi luyen xong va quay lai.
+  useFocusEffect(
+    useCallback(() => {
+      let alive = true;
+      api.testSets(ex)
+        .then((sets) => { if (alive) { setTestSets(sets); setSetsError(null); } })
+        .catch((e) => { if (alive) setSetsError(e instanceof Error ? e.message : String(e)); })
+        .finally(() => { if (alive) setSetsLoading(false); });
+      return () => { alive = false; };
+    }, [ex]),
+  );
 
   const acc = useCallback(
     (p: number) => stats?.byPart.find((b) => b.part === p),
@@ -142,6 +154,9 @@ export default function PracticeScreen() {
               </Text>
             </View>
           ) : null}
+          <Text style={[styles.line, { color: colors.accent, fontWeight: '700', fontSize: scaled(14) }]}>
+            {practiceSetSummary(ts, ex)}
+          </Text>
           {ts.progress ? (
             <View style={styles.progressWrap}>
               <Text style={[styles.line, { color: colors.text, fontSize: scaled(14) }]}>
